@@ -1,1 +1,0 @@
-/* Use the standard system cursor throughout the portfolio. */
