@@ -64,6 +64,42 @@
 <meta name="twitter:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
 <meta name="twitter:image:alt" content="Марина Ноготкова — UX/UI-дизайнер">
 <meta property="og:url" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/projects/dodo">
+<style id="unified-spacing">
+:root{--space-paragraph:16px;--space-related:16px;--space-component:24px;--space-topic:48px;--space-list:8px;--leading-copy:1.45;--leading-heading:1.25}
+html body .cs-body > * + *{margin-top:var(--space-component)!important}
+html body .cs-sec .cs-body > p + p{margin-top:var(--space-paragraph)!important}
+html body .cs-sec .cs-body > :is(h3,h4){margin-top:var(--space-topic)!important;line-height:var(--leading-heading)}
+html body .cs-sec .cs-body > :is(h3,h4) + *{margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body > h3 + h4{margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body > :first-child{margin-top:0!important}
+html body .cs-sec .cs-body :is(p,li){line-height:var(--leading-copy)}
+html body .cs-sec .cs-body :is(h3,h4){line-height:var(--leading-heading)}
+html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > p + p{margin-top:var(--space-paragraph)!important}
+html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > :is(h3,h4) + p{margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body .solution-item > h3{margin-bottom:0}
+html body .cs-sec .cs-body :is(.solutions-list,.ux-solutions,.flow-scenarios){gap:var(--space-topic)}
+html body .cs-sec .cs-body :is(.cs-list,.system-principles,.persona-tasks,.priority-card ul,.ux-solution ul,.system-card ul,.result-effect ul,.flow-comparison ol) > li + li{margin-top:var(--space-list)}
+html body .cs-sec .cs-body > :is(ul,ol):not([class]) > li + li{margin-top:var(--space-list)}
+html body .cs-sec .cs-body > :is(ul,ol):not([class]){margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body table{line-height:var(--leading-copy)}
+html body .cs-side h2{margin-top:8px;line-height:var(--leading-heading)}
+html body .cs-body{padding-top:0}
+html body .cs-lead{line-height:var(--leading-copy)}
+html body .marina-job-head h3{line-height:var(--leading-heading);margin-top:8px}
+html body .marina-job-role{margin-top:8px;line-height:var(--leading-copy)}
+html body .marina-job-intro{margin-top:var(--space-paragraph);line-height:var(--leading-copy)}
+html body .marina-project-result span{line-height:var(--leading-copy)}
+html body .case-m span{line-height:var(--leading-copy)}
+@media(max-width:760px){:root{--space-paragraph:12px;--space-related:12px;--space-component:20px;--space-topic:32px;--space-list:8px}}
+</style>
+<style id="case-image-placeholders">
+.case-image-placeholder{display:block;width:100%;height:auto;background:#656565;border-radius:16px}
+.kino-step .case-image-placeholder{max-width:185px;margin-inline:auto}
+.dodo-step .case-image-placeholder{max-width:200px;margin-inline:auto}
+.mtc-step > .case-image-placeholder{margin-top:26px}
+.case-material-phone > .case-image-placeholder{width:calc(100% - 2 * clamp(20px, 3vw, 36px));max-width:280px;margin:clamp(20px, 3vw, 36px) auto;border-radius:12px}
+.case-detail-viewport > .case-image-placeholder{width:100%;height:100%;aspect-ratio:auto!important}
+</style>
 </head>
 <body>
 <nav class="dock" aria-label="Навигация">
@@ -83,7 +119,7 @@
     <li><b>85%</b><span>заказов из прямых переходов</span></li>
   </ul>
   <p class="dodo-status"><strong></strong>По аналитике 23 600+ заказов выявила: 85% заказов приходятся на прямые переходы со средним чеком 850 ₽, тогда как из поиска и ВКонтакте средний чек — 3 000 ₽</p>
-  <a class="cs-fig" href="../assets/img/case-material-08.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-08.webp" width="1512" height="982" alt="Иллюстрация портфолио"></a>
+  <div class="cs-fig"><div class="case-image-placeholder" style="aspect-ratio:1512 / 982" aria-hidden="true"></div></div>
 </header>
 
 <section class="dodo-overview" id="dodo-overview" aria-labelledby="dodo-overview-title">
@@ -92,17 +128,17 @@
     <article class="dodo-step">
       <h3>Проверить источник заказа</h3>
       <p>Сформулировала гипотезу блока «С этим покупают» в карточке товара</p>
-      <img src="../assets/img/dodo-cart-detail.png" width="454" height="272" alt="Иллюстрация портфолио">
+      <div class="case-image-placeholder" style="aspect-ratio:454 / 272" aria-hidden="true"></div>
     </article>
     <article class="dodo-step">
       <h3>Сопоставить средний чек</h3>
       <p>Предложила наборы материалов для одной творческой задачи</p>
-      <img src="../assets/img/dodo-swap-detail.png" width="436" height="268" alt="Иллюстрация портфолио">
+      <div class="case-image-placeholder" style="aspect-ratio:436 / 268" aria-hidden="true"></div>
     </article>
     <article class="dodo-step">
       <h3>Выделить точку допродажи</h3>
       <p>Спроектировала порог бесплатной доставки в корзине</p>
-      <img src="../assets/img/dodo-dessert-detail.png" width="440" height="182" alt="Иллюстрация портфолио">
+      <div class="case-image-placeholder" style="aspect-ratio:440 / 182" aria-hidden="true"></div>
     </article>
   </div>
 </section>
@@ -173,9 +209,9 @@
 <section class="cs-sec" id="s6">
   <div class="cs-side"><p class="cs-label">06 · Сценарии и интерфейс</p><h2>Сценарии и интерфейс</h2></div>
   <div class="cs-body">
-    <div class="mx-dec"><div class="mx-dec-t"><em>01</em><h4>Проверить источник заказа</h4><p>Сформулировала гипотезу блока «С этим покупают» в карточке товара</p></div><div class="mx-dec-s"><figure class="case-material case-material-phone"><a href="../assets/img/case-material-10.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-10.webp" width="390" height="844" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: источники заказов</figcaption></figure></div></div>
-    <div class="mx-dec"><div class="mx-dec-t"><em>02</em><h4>Сопоставить средний чек</h4><p>Предложила наборы материалов для одной творческой задачи</p><p class="mx-chips"><span class="mx-chip mx-chip-on">Спроектировала порог бесплатной доставки в корзине</span><span class="mx-chip"></span></p></div><div class="mx-dec-s"><figure class="case-material case-material-phone"><a href="../assets/img/case-material-11.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-11.webp" width="390" height="844" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: средний чек</figcaption></figure></div></div>
-    <div class="mx-dec"><div class="mx-dec-t"><em>03</em><h4>Выделить точку допродажи</h4><p>Подготовила изменения карточки товара и корзины для проверки гипотез</p></div><div class="mx-dec-s"><figure class="case-material case-material-phone"><a href="../assets/img/case-material-09.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-09.webp" width="390" height="920" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure></div></div>
+    <div class="mx-dec"><div class="mx-dec-t"><em>01</em><h4>Проверить источник заказа</h4><p>Сформулировала гипотезу блока «С этим покупают» в карточке товара</p></div><div class="mx-dec-s"><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 844" aria-hidden="true"></div><figcaption>Иллюстрация сценария: источники заказов</figcaption></figure></div></div>
+    <div class="mx-dec"><div class="mx-dec-t"><em>02</em><h4>Сопоставить средний чек</h4><p>Предложила наборы материалов для одной творческой задачи</p><p class="mx-chips"><span class="mx-chip mx-chip-on">Спроектировала порог бесплатной доставки в корзине</span><span class="mx-chip"></span></p></div><div class="mx-dec-s"><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 844" aria-hidden="true"></div><figcaption>Иллюстрация сценария: средний чек</figcaption></figure></div></div>
+    <div class="mx-dec"><div class="mx-dec-t"><em>03</em><h4>Выделить точку допродажи</h4><p>Подготовила изменения карточки товара и корзины для проверки гипотез</p></div><div class="mx-dec-s"><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 920" aria-hidden="true"></div><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure></div></div>
   </div>
 </section>
 
@@ -186,7 +222,7 @@
     <h3>Проверка основного сценария</h3>
     <ul class="mx-req"><li><div><i>Сценарий</i><p>По аналитике 23 600+ заказов выявила: 85% заказов приходятся на прямые переходы со средним чеком 850 ₽, тогда как из поиска и ВКонтакте средний чек — 3 000 ₽</p></div><span class="mx-arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="mx-req-to"><i>Решение</i><p>850 ₽ и 3 000 ₽ — средние чеки разных источников заказов, а не результат A/B-теста допродаж. Эффект предложенных изменений после внедрения не указан</p></div></li></ul>
   </div>
-  <div class="dodo-example"><h3>Что показала проверка</h3><div class="dodo-shots dodo-shots-wide"><figure class="mx-slot" data-slot="dodo-ux-before"><span>Макет для раздела «Источники заказов»</span></figure><figure class="case-material case-material-phone"><a href="../assets/img/case-material-09.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-09.webp" width="390" height="920" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: источники заказов</figcaption></figure></div></div>
+  <div class="dodo-example"><h3>Что показала проверка</h3><div class="dodo-shots dodo-shots-wide"><figure class="mx-slot" data-slot="dodo-ux-before"><span>Макет для раздела «Источники заказов»</span></figure><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 920" aria-hidden="true"></div><figcaption>Иллюстрация сценария: источники заказов</figcaption></figure></div></div>
 </section>
 
 <section class="cs-sec" id="s8">
@@ -210,7 +246,7 @@
 <footer class="badge badge-contact" id="contact">
   <div class="badge-in">
     <div class="id">
-      <img class="avatar" src="../assets/img/marina-portrait.png" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
+      <img class="avatar" src="../assets/img/marina-portrait.png?v=2" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
       <div class="id-text">
         <p class="who">Марина Ноготкова</p>
         <p class="role">UX/UI-дизайнер<span class="nw"></span></p>
@@ -220,8 +256,9 @@
       <a class="btn" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <a class="btn btn-ghost" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <a class="btn-round" href="mailto:marina_designer@inbox.ru" aria-label="Написать на почту"><b>@</b></a>
+          <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div>
-    <p class="contact-mail">UX/UI-дизайнер B2B-сервисов и интернет-магазинов<a href="mailto:marina_designer@inbox.ru"></a></p>
+    
   </div>
 </footer>
 </main>
