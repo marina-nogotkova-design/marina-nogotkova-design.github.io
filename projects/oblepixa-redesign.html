@@ -100,6 +100,42 @@
 <meta name="twitter:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
 <meta name="twitter:image:alt" content="Марина Ноготкова — UX/UI-дизайнер">
 <meta property="og:url" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/projects/mtc">
+<style id="unified-spacing">
+:root{--space-paragraph:16px;--space-related:16px;--space-component:24px;--space-topic:48px;--space-list:8px;--leading-copy:1.45;--leading-heading:1.25}
+html body .cs-body > * + *{margin-top:var(--space-component)!important}
+html body .cs-sec .cs-body > p + p{margin-top:var(--space-paragraph)!important}
+html body .cs-sec .cs-body > :is(h3,h4){margin-top:var(--space-topic)!important;line-height:var(--leading-heading)}
+html body .cs-sec .cs-body > :is(h3,h4) + *{margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body > h3 + h4{margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body > :first-child{margin-top:0!important}
+html body .cs-sec .cs-body :is(p,li){line-height:var(--leading-copy)}
+html body .cs-sec .cs-body :is(h3,h4){line-height:var(--leading-heading)}
+html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > p + p{margin-top:var(--space-paragraph)!important}
+html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > :is(h3,h4) + p{margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body .solution-item > h3{margin-bottom:0}
+html body .cs-sec .cs-body :is(.solutions-list,.ux-solutions,.flow-scenarios){gap:var(--space-topic)}
+html body .cs-sec .cs-body :is(.cs-list,.system-principles,.persona-tasks,.priority-card ul,.ux-solution ul,.system-card ul,.result-effect ul,.flow-comparison ol) > li + li{margin-top:var(--space-list)}
+html body .cs-sec .cs-body > :is(ul,ol):not([class]) > li + li{margin-top:var(--space-list)}
+html body .cs-sec .cs-body > :is(ul,ol):not([class]){margin-top:var(--space-related)!important}
+html body .cs-sec .cs-body table{line-height:var(--leading-copy)}
+html body .cs-side h2{margin-top:8px;line-height:var(--leading-heading)}
+html body .cs-body{padding-top:0}
+html body .cs-lead{line-height:var(--leading-copy)}
+html body .marina-job-head h3{line-height:var(--leading-heading);margin-top:8px}
+html body .marina-job-role{margin-top:8px;line-height:var(--leading-copy)}
+html body .marina-job-intro{margin-top:var(--space-paragraph);line-height:var(--leading-copy)}
+html body .marina-project-result span{line-height:var(--leading-copy)}
+html body .case-m span{line-height:var(--leading-copy)}
+@media(max-width:760px){:root{--space-paragraph:12px;--space-related:12px;--space-component:20px;--space-topic:32px;--space-list:8px}}
+</style>
+<style id="case-image-placeholders">
+.case-image-placeholder{display:block;width:100%;height:auto;background:#656565;border-radius:16px}
+.kino-step .case-image-placeholder{max-width:185px;margin-inline:auto}
+.dodo-step .case-image-placeholder{max-width:200px;margin-inline:auto}
+.mtc-step > .case-image-placeholder{margin-top:26px}
+.case-material-phone > .case-image-placeholder{width:calc(100% - 2 * clamp(20px, 3vw, 36px));max-width:280px;margin:clamp(20px, 3vw, 36px) auto;border-radius:12px}
+.case-detail-viewport > .case-image-placeholder{width:100%;height:100%;aspect-ratio:auto!important}
+</style>
 </head>
 <body>
 <nav class="dock" aria-label="Навигация">
@@ -119,7 +155,7 @@
     <li><b>4 из 5</b><span>оформили заказ без подсказок</span></li>
   </ul>
   <p class="mtc-outcome">Конверсия из карточки товара в корзину выросла с 8,6% до 10,9%. На UX-тесте 4 из 5 покупателей нашли нужный товар и оформили заказ без подсказок<a href="#s7"></a></p>
-  <a class="cs-fig" href="../assets/img/case-material-29.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-29.webp" width="1280" height="832" alt="Иллюстрация портфолио"></a>
+  <div class="cs-fig"><div class="case-image-placeholder" style="aspect-ratio:1280 / 832" aria-hidden="true"></div></div>
 </header>
 
 <section class="mtc-scenario" id="mtc-scenario" aria-labelledby="mtc-scenario-title">
@@ -128,17 +164,17 @@
     <article class="mtc-step">
       <h3>Найти товар в каталоге</h3>
       <p>Перестроила структуру каталога и фильтры, чтобы покупатель мог найти материалы с телефона</p>
-      <img src="../assets/img/mtc-recommendation-detail.png" width="442" height="168" alt="Иллюстрация портфолио">
+      <div class="case-image-placeholder" style="aspect-ratio:442 / 168" aria-hidden="true"></div>
     </article>
     <article class="mtc-step">
       <h3>Выбрать вариант и наличие</h3>
       <p>Спроектировала карточку товара с наличием, вариантами и блоком «С этим покупают»</p>
-      <img src="../assets/img/mtc-usage-detail.png" width="446" height="382" alt="Иллюстрация портфолио">
+      <div class="case-image-placeholder" style="aspect-ratio:446 / 382" aria-hidden="true"></div>
     </article>
     <article class="mtc-step">
       <h3>Проверить корзину</h3>
       <p>В корзине показала порог бесплатной доставки, а оформление заказа разделила на три шага</p>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-51.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-51.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
     </article>
   </div>
 </section>
@@ -181,10 +217,10 @@
   <div class="mtc-shot-group">
     <h3>Карточка товара</h3>
     <div class="mtc-shot-grid mtc-shot-grid-4">
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-25.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-25.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-24.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-24.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-27.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-27.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-26.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-26.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: корзина</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: корзина</figcaption></figure>
     </div>
   </div>
 </section>
@@ -224,10 +260,10 @@
   <div class="mtc-shot-group">
     <h3>Карточка товара</h3>
     <div class="mtc-shot-grid mtc-shot-grid-4">
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-48.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-48.webp" width="390" height="842" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-41.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-41.webp" width="390" height="842" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-46.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-46.webp" width="390" height="842" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-39.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-39.webp" width="390" height="845" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 842" aria-hidden="true"></div><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 842" aria-hidden="true"></div><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 842" aria-hidden="true"></div><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 845" aria-hidden="true"></div><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
     </div>
   </div>
 </section>
@@ -257,14 +293,14 @@
   <div class="cs-body">
     <p>Перестроила структуру каталога и фильтры, чтобы покупатель мог найти материалы с телефона</p>
     <ul class="cs-cards"><li><b>Найти товар в каталоге</b><span>Каталог и фильтры</span></li><li><b>Выбрать вариант и наличие</b><span>Карточка товара</span></li></ul>
-    <div class="case-gallery"><h3>Найти товар в каталоге</h3><div class="case-gallery-grid"><figure class="case-material case-material-phone"><a href="../assets/img/case-material-49.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-49.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure><figure class="case-material case-material-phone"><a href="../assets/img/case-material-50.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-50.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure><figure class="case-material case-material-phone"><a href="../assets/img/case-material-51.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-51.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure></div></div><h3>Выбрать вариант и наличие</h3>
+    <div class="case-gallery"><h3>Найти товар в каталоге</h3><div class="case-gallery-grid"><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure></div></div><h3>Выбрать вариант и наличие</h3>
     <p>Спроектировала карточку товара с наличием, вариантами и блоком «С этим покупают»</p>
     <ul class="mx-channels"><li class="on"><em>Наличие и варианты</em><b>Проверить корзину</b><p>В корзине показала порог бесплатной доставки, а оформление заказа разделила на три шага</p></li><li><em>С этим покупают</em><b>Узнать условия доставки</b><p>Собрала UI-kit и адаптивные макеты для desktop и mobile</p></li><li><em>Корзина</em><b>+2,3 п.п.</b><p>По аналитике продаж и UX-аудиту выделила три барьера на пути к покупке</p></li></ul>
     <div class="mtc-shot-group">
     <h3>Проверить корзину</h3>
     <div class="mtc-shot-grid mtc-shot-grid-2">
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-52.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-52.webp" width="602" height="920" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-53.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-53.webp" width="602" height="920" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: корзина</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:602 / 920" aria-hidden="true"></div><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:602 / 920" aria-hidden="true"></div><figcaption>Иллюстрация сценария: корзина</figcaption></figure>
     </div>
   </div>
   </div>
@@ -275,19 +311,19 @@
   <div class="mtc-shot-group">
     <h3>Узнать условия доставки</h3>
     <div class="mtc-shot-grid mtc-shot-grid-2">
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-33.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-33.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-32.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-32.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
     </div>
   </div>
   <div class="mtc-shot-group">
     <h3>Оформить заказ</h3>
     <div class="mtc-shot-grid mtc-shot-grid-3">
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-34.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-34.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-37.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-37.webp" width="589" height="1280" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: наличие и варианты</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:589 / 1280" aria-hidden="true"></div><figcaption>Иллюстрация сценария: с этим покупают</figcaption></figure>
       <figure class="mx-slot mtc-shot mtc-shot-phone" data-slot="extra-success"><span>Макет для раздела «Каталог и фильтры»</span></figure>
     </div>
   </div>
-<div class="case-gallery"><h3>Вернуться за материалами</h3><div class="case-gallery-grid"><figure class="case-material case-material-phone"><a href="../assets/img/case-material-35.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-35.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: корзина</figcaption></figure><figure class="case-material case-material-phone"><a href="../assets/img/case-material-36.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-36.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: оформление заказа</figcaption></figure></div></div></section>
+<div class="case-gallery"><h3>Вернуться за материалами</h3><div class="case-gallery-grid"><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: корзина</figcaption></figure><figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: оформление заказа</figcaption></figure></div></div></section>
 
 <section class="cs-sec" id="s6b">
   <div class="cs-side"><p class="cs-label">07 · Что удалось проверить</p><h2>Что удалось проверить</h2></div>
@@ -303,8 +339,8 @@
   <div class="mtc-shot-group">
     <h3>Что показала проверка</h3>
     <div class="mtc-shot-grid mtc-shot-grid-2">
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-33.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-33.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
-      <figure class="case-material case-material-phone"><a href="../assets/img/case-material-49.webp" target="_blank" rel="noopener"><img src="../assets/img/case-material-49.webp" width="390" height="848" alt="Иллюстрация портфолио" loading="lazy"></a><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: каталог и фильтры</figcaption></figure>
+      <figure class="case-material case-material-phone"><div class="case-image-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div><figcaption>Иллюстрация сценария: карточка товара</figcaption></figure>
     </div>
   </div>
 </section>
@@ -365,7 +401,7 @@
 <footer class="badge badge-contact" id="contact">
   <div class="badge-in">
     <div class="id">
-      <img class="avatar" src="../assets/img/marina-portrait.png" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
+      <img class="avatar" src="../assets/img/marina-portrait.png?v=2" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
       <div class="id-text">
         <p class="who">Марина Ноготкова</p>
         <p class="role">UX/UI-дизайнер<span class="nw"></span></p>
@@ -375,8 +411,9 @@
       <a class="btn" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <a class="btn btn-ghost" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <a class="btn-round" href="mailto:marina_designer@inbox.ru" aria-label="Написать на почту"><b>@</b></a>
+          <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div>
-    <p class="contact-mail">UX/UI-дизайнер B2B-сервисов и интернет-магазинов<a href="mailto:marina_designer@inbox.ru"></a></p>
+    
   </div>
 </footer>
 </main>
