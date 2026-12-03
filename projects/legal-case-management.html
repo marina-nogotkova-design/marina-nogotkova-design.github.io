@@ -97,6 +97,72 @@ a:has(> img[data-legal-placeholder]),figure:has(img[data-legal-placeholder]){bor
 #options .flow-placeholder{width:100%;aspect-ratio:16/9;background:#656565;border:0;border-radius:20px;margin-top:24px}
 @media(max-width:700px){#options .flow-scenario{padding:20px;border-radius:22px}#options .flow-scenario h3{font-size:20px}#options .flow-scenario p{font-size:16px}#options .flow-scenarios{gap:20px}}
 </style>
+<style>
+#hypotheses .ux-solutions{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+#hypotheses .ux-solution{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
+#hypotheses .ux-solution h3{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.04em;margin:0}
+#hypotheses .ux-solution p{font-size:18px;line-height:1.45;color:#f0edf7;margin:16px 0 0}
+#hypotheses .ux-solution ul{list-style:none;padding:0;margin:12px 0 0;font-size:18px;line-height:1.45;color:#f0edf7}
+#hypotheses .ux-solution li{position:relative;padding-left:1.5em;margin:0}
+#hypotheses .ux-solution li::before{content:"—";position:absolute;left:0}
+#hypotheses .ux-solution li + li{margin-top:8px}
+#hypotheses .ux-solution ul + p,#hypotheses .ux-table + p{margin-top:24px}
+#hypotheses .ux-placeholder{width:100%;aspect-ratio:16/9;background:#656565;border:0;border-radius:20px;margin-top:24px}
+#hypotheses .ux-table{margin-top:16px;border:1px solid #3d3b4a;border-radius:24px;overflow:hidden}
+#hypotheses .ux-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.45;color:#f0edf7}
+#hypotheses .ux-table :is(th,td){padding:16px;text-align:left;vertical-align:top;word-break:normal;overflow-wrap:normal}
+#hypotheses .ux-table thead th{background:rgba(255,255,255,.05);font-weight:600}
+#hypotheses .ux-table tbody th{font-weight:400}
+#hypotheses .ux-table :is(th,td):first-child{width:36%}
+#hypotheses .ux-table tbody tr{border-top:1px solid #3d3b4a}
+@media(max-width:700px){#hypotheses .ux-solution{padding:20px;border-radius:22px}#hypotheses .ux-solution h3{font-size:20px}#hypotheses .ux-solution :is(p,ul){font-size:16px}#hypotheses .ux-solutions{gap:20px}#hypotheses .ux-table table{font-size:14px}#hypotheses .ux-table :is(th,td){padding:8px}#hypotheses .ux-table{border-radius:16px}#hypotheses .ux-table :is(th,td):first-child{width:44%}}
+</style>
+<style>
+#logic .system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;align-items:start}
+#logic .system-card{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
+#logic .system-card h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.03em;margin:0}
+#logic .system-card p{font-size:16px;line-height:1.45;color:#f0edf7;margin:16px 0 0}
+#logic .system-card ul{list-style:none;padding:0;margin:12px 0 0;font-size:16px;line-height:1.45;color:#f0edf7}
+#logic .system-card li{position:relative;padding-left:1.5em;margin:0}
+#logic .system-card li::before{content:"—";position:absolute;left:0}
+#logic .system-card li + li{margin-top:8px}
+#logic .system-card ul + p,#logic .system-table + p{margin-top:24px}
+#logic .system-placeholder{width:100%;aspect-ratio:16/9;background:#656565;border:0;border-radius:20px;margin-top:24px}
+#logic .system-table{margin-top:16px;border:1px solid #3d3b4a;border-radius:20px;overflow-x:auto}
+#logic .system-table table{width:100%;min-width:350px;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.4;color:#f0edf7}
+#logic .system-table :is(th,td){padding:10px 8px;vertical-align:top;text-align:center;word-break:normal;overflow-wrap:normal}
+#logic .system-table :is(th,td):first-child{width:43%;text-align:left}
+#logic .system-table :is(th,td):nth-child(2){width:20%}
+#logic .system-table thead th{background:rgba(255,255,255,.05);font-weight:600}
+#logic .system-table tbody th{font-weight:400}
+#logic .system-table tbody tr{border-top:1px solid #3d3b4a}
+@media(max-width:1100px){#logic .system-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#logic .system-card{padding:20px;border-radius:22px}}
+</style>
+<style>
+#solution .cs-body > ul{list-style:none;padding:0;margin:12px 0 0;max-width:760px;font-size:18px;line-height:1.45;color:#f0edf7}
+#solution .cs-body > ul > li{position:relative;padding-left:1.5em;margin:0}
+#solution .cs-body > ul > li::before{content:"—";position:absolute;left:0}
+#solution .cs-body > ul > li + li{margin-top:8px}
+#solution .cs-body > h3{margin-top:48px}
+#solution .cs-body > h3 + p{margin-top:16px!important}
+@media(max-width:700px){#solution .cs-body > ul{font-size:16px}#solution .cs-body > h3{margin-top:32px}}
+</style>
+<style>
+#results .cs-body > h3{margin-top:48px}
+#results .cs-body > h3 + p{margin-top:16px!important}
+#results .result-metrics,#results .result-effects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+#results :is(.result-metric,.result-effect){min-width:0;background:var(--shell);border-radius:28px;padding:24px}
+#results .result-metric{display:flex;flex-direction:column;justify-content:center;min-height:168px}
+#results :is(.result-metric,.result-effect) h4{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.03em;margin:0}
+#results .result-metric strong{display:block;font-size:clamp(36px,4vw,56px);font-weight:600;line-height:1.1;letter-spacing:-.05em;margin-top:16px}
+#results .result-metric p{font-size:18px;line-height:1.45;color:#f0edf7;margin:8px 0 0}
+#results .result-effect ul{list-style:none;padding:0;margin:16px 0 0;font-size:16px;line-height:1.45;color:#f0edf7}
+#results .result-effect li{position:relative;padding-left:1.5em;margin:0}
+#results .result-effect li::before{content:"—";position:absolute;left:0}
+#results .result-effect li + li{margin-top:8px}
+@media(max-width:700px){#results .cs-body > h3{margin-top:32px}#results .result-metrics,#results .result-effects{grid-template-columns:minmax(0,1fr)}#results :is(.result-metric,.result-effect){padding:20px;border-radius:22px}}
+</style>
 </head>
 <body>
 <nav class="dock" aria-label="Навигация">
@@ -120,7 +186,7 @@ a:has(> img[data-legal-placeholder]),figure:has(img[data-legal-placeholder]){bor
   <a class="cs-fig" data-original-href="../assets/img/ja1fzFrxTxl5D0RhtPnhXjkRIs.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/ja1fzFrxTxl5D0RhtPnhXjkRIs.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="800" alt="Заглушка изображения"></a>
 </header>
 
-<nav class="cs-nav" aria-label="Разделы кейса"><a href="#context">01.&nbsp;Discovery</a><a href="#audit">02.&nbsp;Проблемы</a><a href="#research">03.&nbsp;JTBD</a><a href="#problem">04.&nbsp;Продуктовая стратегия</a><a href="#options">05.&nbsp;User Flow</a><a href="#hypotheses">06.&nbsp;UX/UI решения</a><a href="#logic">07.&nbsp;Системный подход</a><a href="#solution">08.&nbsp;Команда</a><!-- <a href="#test">Проверка</a> --><!-- <a href="#launch">Состав</a> --><a href="#results">09.&nbsp;Результаты</a></nav>
+<nav class="cs-nav" aria-label="Разделы кейса"><a href="#context">01.&nbsp;Discovery</a><a href="#audit">02.&nbsp;Проблемы</a><a href="#research">03.&nbsp;JTBD</a><a href="#problem">04.&nbsp;Продуктовая стратегия</a><a href="#options">05.&nbsp;User Flow</a><a href="#hypotheses">06.&nbsp;UX/UI решения</a><a href="#logic">07.&nbsp;Системный подход</a><a href="#solution">08.&nbsp;Команда</a><a href="#results">09.&nbsp;Результаты</a></nav>
 
 <section class="cs-sec" id="context">
   <div class="cs-side"><p class="cs-label">01 · Discovery</p><h2>Discovery</h2></div>
@@ -219,100 +285,89 @@ a:has(> img[data-legal-placeholder]),figure:has(img[data-legal-placeholder]){bor
 <section class="cs-sec" id="hypotheses">
   <div class="cs-side"><p class="cs-label">06 · UX/UI решения</p><h2>UX/UI решения</h2></div>
   <div class="cs-body">
-    <dl class="mx-table centi-comparison" aria-label="Что измеряли по каждой гипотезе">
-      <div class="mx-tr"><dt>Карточка дела</dt><dd>Собрала документы, сроки и историю в единой карточке дела</dd></div>
-      <div class="mx-tr"><dt>Документы</dt><dd>Спроектировала передачу дела коллеге с сохранением контекста</dd></div>
-      <div class="mx-tr"><dt>Процессуальные сроки</dt><dd>Спроектировала дашборд, на котором руководитель видит статусы всех дел</dd></div>
-      <div class="mx-tr"><dt>История действий</dt><dd>В составе MVP выделила судебный модуль и сценарии работы юриста</dd></div>
-    </dl>
+    <p>При проектировании интерфейса основной акцент сделала на информационной архитектуре и скорости выполнения повседневных задач</p>
+    <div class="ux-solutions">
+      <article class="ux-solution"><h3>6.1&nbsp;Единая карточка судебного дела</h3><p>Карточка становится центральной точкой работы юриста. Я разделила информацию на логические группы:</p><div class="ux-table"><table><thead><tr><th scope="col">Блок</th><th scope="col">Содержание</th></tr></thead><tbody><tr><th scope="row">Идентификация</th><td>Номер дела, суд, стороны, категория спора</td></tr><tr><th scope="row">Финансы</th><td>Сумма требований, основной долг, неустойка, госпошлина</td></tr><tr><th scope="row">Процесс</th><td>Стадия, инстанция, текущий статус</td></tr><tr><th scope="row">Ответственность</th><td>Текущий юрист</td></tr><tr><th scope="row">Сроки</th><td>Судебные заседания, задачи, календарь</td></tr><tr><th scope="row">Документы</th><td>Вложения, договоры, процессуальные документы</td></tr><tr><th scope="row">История</th><td>Движение дела и изменения</td></tr><tr><th scope="row">Коммуникация</th><td>Комментарии и пометки</td></tr></tbody></table></div><p><strong>UX-решение:</strong> объединить ключевую информацию в одной карточке, чтобы юрист мог быстро оценить состояние дела без переходов между разными папками и таблицами</p><p>Дополнительно предусмотрены действия:</p><ul><li>передать дело</li><li>обновить статус</li><li>зафиксировать результат рассмотрения</li><li>добавить комментарий</li><li>выгрузить или распечатать информацию</li></ul><div class="ux-placeholder" role="img" aria-label="Заглушка: Единая карточка судебного дела"></div></article>
+      <article class="ux-solution"><h3>6.2&nbsp;Передача дела между юристами</h3><p>Вместо передачи ссылок через электронную почту предусмотрен отдельный сценарий внутри карточки</p><p><strong>Ключевые решения:</strong></p><ul><li>выбор нового ответственного из списка сотрудников</li><li>возможность добавить комментарий</li><li>подтверждение передачи новым юристом</li><li>автоматическое изменение ответственного после принятия</li><li>сохранение истории предыдущих ответственных</li></ul><div class="ux-placeholder" role="img" aria-label="Заглушка: Передача дела между юристами"></div></article>
+      <article class="ux-solution"><h3>6.3&nbsp;Контроль судебных сроков</h3><p>Для контроля событий предусмотрены:</p><ul><li>встроенный календарь</li><li>отображение судебных заседаний</li><li>список ближайших задач</li><li>цветовая индикация событий</li><li>отдельный блок событий на сегодня, завтра и неделю</li></ul><p><strong>UX-решение:</strong> не перегружать пользователя дополнительными push-уведомлениями о предстоящих событиях. Основная информация о предстоящих событиях доступна непосредственно в рабочем интерфейсе</p><div class="ux-placeholder" role="img" aria-label="Заглушка: Контроль судебных сроков"></div></article>
+      <article class="ux-solution"><h3>6.4&nbsp;Реестр судебных дел</h3><p>Реестр обеспечивает быстрый доступ к судебным делам</p><p>Предусмотренные поля:</p><ul><li>номер дела</li><li>истец и ответчик</li><li>категория спора</li><li>статус</li><li>ответственный юрист</li><li>ближайшее заседание</li><li>результат рассмотрения</li></ul><p>Для MVP предусмотрен базовый поиск по номеру дела и сторонам</p><div class="ux-placeholder" role="img" aria-label="Заглушка: Реестр судебных дел"></div></article>
+      <article class="ux-solution"><h3>6.5&nbsp;Дашборд руководителя</h3><p>Дашборд рассматривается как следующий этап развития продукта, а не обязательная часть MVP</p><p>Показатели:</p><ul><li>общее количество судебных дел</li><li>распределение по категориям и статусам</li><li>количество дел у каждого юриста</li><li>дела, поставленные на контроль</li><li>ближайшие заседания и задачи</li></ul><p>Также предусмотрена возможность постановки задач сотрудникам</p><div class="ux-placeholder" role="img" aria-label="Заглушка: Дашборд руководителя"></div></article>
+      <article class="ux-solution"><h3>6.6&nbsp;Визуальный подход</h3><p>Для продукта выбрала направление корпоративного интерфейса с акцентом на функциональность. Интерфейс должен помогать юристу ориентироваться в большом количестве информации</p><p>Основные принципы:</p><ul><li>табличные представления для работы с большими объёмами данных</li><li>чёткая визуальная иерархия</li><li>компактные информационные блоки</li><li>единообразные статусы</li><li>минимум декоративных элементов</li><li>приоритет читаемости и скорости работы</li></ul><div class="ux-placeholder" role="img" aria-label="Заглушка: Визуальный подход"></div></article>
+    </div>
   </div>
 </section>
 
 <section class="cs-sec" id="logic">
   <div class="cs-side"><p class="cs-label">07 · Системный подход</p><h2>Системный подход</h2></div>
   <div class="cs-body">
-    <p>Собрала документы, сроки и историю в единой карточке дела</p>
-    <ul class="cs-cards cs-3"><li><i>01</i><b>Найти судебное дело</b><span>Карточка дела</span></li><li><i>02</i><b>Проверить документы и срок</b><span>Документы</span></li><li><i>03</i><b>Передать дело коллеге</b><span>Процессуальные сроки</span></li></ul>
-    <h3>Карточка дела</h3>
-    <p>Спроектировала передачу дела коллеге с сохранением контекста</p>
-    
-    <figure class="centi-normalize">
-      <figcaption>Иллюстрация сценария: карточка дела</figcaption>
-      <div class="centi-word-flow"><span>История действий</span><span aria-hidden="true">5 мин</span><strong>Просмотреть историю дела</strong></div>
-    </figure>
-    <h3>Документы</h3>
-    <p>Спроектировала дашборд, на котором руководитель видит статусы всех дел</p>
-    <dl class="mx-table centi-comparison centi-match-example" aria-label="Два варианта показать совпадение">
-      <div class="mx-tr"><dt>Карточка дела</dt><dd>Собрала документы, сроки и историю в единой карточке дела</dd></div>
-      <div class="mx-tr"><dt>Документы</dt><dd>Спроектировала передачу дела коллеге с сохранением контекста</dd></div>
-    </dl>
+    <p>Важно было в интерфейсе создать единую структуру управления судебными делами</p>
+    <div class="system-grid">
+      <article class="system-card">
+        <h3>Единая модель данных</h3>
+        <p>Центральным объектом системы становится судебное дело. Каждое дело имеет собственную карточку, ответственного и историю действий. Это позволяет стандартизировать работу сотрудников и обеспечить единый формат хранения информации</p>
+        <div class="system-placeholder" role="img" aria-label="Заглушка схемы модели данных"></div>
+      </article>
+      <article class="system-card">
+        <h3>Ролевая модель</h3>
+        <p>Предусмотрены две основные роли:</p>
+        <div class="system-table"><table><thead><tr><th scope="col">Возможность</th><th scope="col">Юрист</th><th scope="col">Руководитель</th></tr></thead><tbody><tr><th scope="row">Просмотр собственных дел</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Работа с документами</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Передача дел</th><td>✓</td><td>Контроль</td></tr><tr><th scope="row">Просмотр загрузки коллег</th><td>—</td><td>✓</td></tr><tr><th scope="row">Общая аналитика</th><td>—</td><td>✓</td></tr><tr><th scope="row">Постановка задач</th><td>—</td><td>✓</td></tr></tbody></table></div>
+        <p>Для юристов предусмотрена персональная рабочая область. Руководитель получает доступ к информации по всему отделу</p>
+      </article>
+      <article class="system-card">
+        <h3>Интеграционная архитектура</h3>
+        <p>Поскольку в компании уже используется 1С, я рассматривала Legal Case как отдельный веб-модуль внутри существующей корпоративной экосистемы</p>
+        <p>Предполагаемые интеграции:</p>
+        <ul><li><strong>1С:</strong> доступ к договорам, документам и согласованиям непосредственно из карточки дела</li><li><strong>Судебные информационные системы:</strong> получение актуальной информации о движении дел, заседаниях и статусах</li><li><strong>Корпоративная инфраструктура:</strong> авторизация и управление доступом сотрудников</li></ul>
+        <p>Автоматическая синхронизация с судебными системами — целевая функциональность концепции. Её техническая реализуемость и доступность API требуют отдельного исследования</p>
+      </article>
+      <article class="system-card">
+        <h3>Подготовка к масштабированию</h3>
+        <p>При проектировании закладывается возможность дальнейшего расширения, так как такой подход позволяет развивать продукт без необходимости перестраивать его основную структуру:</p>
+        <ul><li>новые категории судебных споров</li><li>дополнительные поля карточки</li><li>новые статусы и стадии процесса</li><li>расширение аналитики</li><li>новые пользовательские роли</li></ul>
+      </article>
+    </div>
   </div>
 </section>
 
 <section class="cs-sec" id="solution">
   <div class="cs-side"><p class="cs-label">08 · Команда</p><h2>Команда</h2></div>
   <div class="cs-body">
-    <p>Собрала документы, сроки и историю в единой карточке дела</p>
-    <div class="cs-step"><h3><i>01</i>Найти судебное дело</h3><p>Спроектировала передачу дела коллеге с сохранением контекста</p><a class="cs-fig" data-original-href="../assets/img/case-material-04.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-04.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='808'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="808" alt="Заглушка изображения" loading="lazy"></a></div>
-    <div class="cs-step"><h3><i>02</i>Проверить документы и срок</h3><p>Спроектировала дашборд, на котором руководитель видит статусы всех дел</p><a class="cs-fig" data-original-href="../assets/img/case-material-03.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-03.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='761'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="761" alt="Заглушка изображения" loading="lazy"></a></div>
-    <div class="cs-step"><h3><i>03</i>Передать дело коллеге</h3><p>В составе MVP выделила судебный модуль и сценарии работы юриста</p><a class="cs-fig" data-original-href="../assets/img/case-material-06.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-06.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="800" alt="Заглушка изображения" loading="lazy"></a></div>
-    <div class="cs-step"><h3><i>04</i>Просмотреть историю дела</h3><p>Провела анкетирование и интервью с 5 юристами, чтобы разобрать поиск документов, контроль сроков и передачу дел</p><a class="cs-fig" data-original-href="../assets/img/case-material-01.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-01.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="800" alt="Заглушка изображения" loading="lazy"></a></div>
-    <div class="cs-step"><h3><i>05</i>Проверить задачи</h3><p>Мой юридический опыт помог описать реальные обращения, документы и последствия потери контекста</p><a class="cs-fig" data-original-href="../assets/img/case-material-02.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-02.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='844'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="844" alt="Заглушка изображения" loading="lazy"></a></div>
-    <div class="cs-step"><h3><i>06</i>Оценить загрузку отдела</h3><p>Собрала персоны, User Stories и User Story Mapping; по ним определила состав MVP</p><a class="cs-fig" data-original-href="../assets/img/case-material-00.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-00.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="800" alt="Заглушка изображения" loading="lazy"></a></div>
-  </div>
-<div class="case-gallery"><h3>Найти судебное дело</h3><div class="case-gallery-grid"><figure class="case-material case-material-desktop"><a data-original-href="../assets/img/case-material-05.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-05.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='808'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="808" alt="Заглушка изображения" loading="lazy"></a><figcaption>Иллюстрация сценария: карточка дела</figcaption></figure><figure class="case-material case-material-desktop"><a data-original-href="../assets/img/case-material-00.webp" target="_blank" rel="noopener"><img data-legal-placeholder="true" data-original-src="../assets/img/case-material-00.webp" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='800'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="1440" height="800" alt="Заглушка изображения" loading="lazy"></a><figcaption>Иллюстрация сценария: документы</figcaption></figure></div></div></section>
-
-<section class="cs-sec" id="test">
-  <div class="cs-side"><p class="cs-label">09 · Что удалось проверить</p><h2><span class="nw"></span>Что удалось проверить</h2></div>
-  <div class="cs-body">
-    <p>На UX-тесте с 5 юристами поиск информации по делу занял 5 минут вместо 20, а передача дела коллеге — 2 минуты вместо 15<span class="nw"></span></p>
-    <h3>Проверка основного сценария</h3>
-    <ul class="cs-cards cs-3"><li><i>01</i><b>Найти судебное дело</b><span>Карточка дела</span></li><li><i>02</i><b>Проверить документы и срок</b><span>Документы</span></li><li><i>03</i><b>Передать дело коллеге</b><span>Процессуальные сроки</span></li></ul>
-    <h3>Что показала проверка</h3>
-    <p>Численные результаты относятся к UX-тесту с 5 юристами. Здесь показаны результаты проверки прототипа</p>
-    <ul class="cs-fixes"><li><div><b>Просмотреть историю дела</b><span>История действий</span></div><p><i></i>Собрала документы, сроки и историю в единой карточке дела</p></li><li><div><b>Проверить задачи</b><span>Передача дела</span></div><p><i></i>Спроектировала передачу дела коллеге с сохранением контекста</p></li><li><div><b>Оценить загрузку отдела</b><span>Дашборд руководителя</span></div><p><i></i>Спроектировала дашборд, на котором руководитель видит статусы всех дел</p></li></ul>
-    <div class="centi-examples centi-test-shots"><h3>Материалы решения</h3><div class="centi-grid centi-shot-grid"><figure class="centi-test-example"><img data-legal-placeholder="true" data-original-src="../assets/img/centicore-before-skills.png" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='370' height='106'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="370" height="106" alt="Заглушка изображения" loading="lazy"><figcaption>Иллюстрация сценария: карточка дела</figcaption></figure><figure class="centi-test-example"><img data-legal-placeholder="true" data-original-src="../assets/img/centicore-after-skills.png" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='464' height='144'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="464" height="144" alt="Заглушка изображения" loading="lazy"><figcaption>Иллюстрация сценария: документы</figcaption></figure><figure class="centi-test-example"><img data-legal-placeholder="true" data-original-src="../assets/img/centicore-before-empty.png" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='155'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="320" height="155" alt="Заглушка изображения" loading="lazy"><figcaption>Иллюстрация сценария: процессуальные сроки</figcaption></figure><figure class="centi-test-example"><img data-legal-placeholder="true" data-original-src="../assets/img/centicore-after-empty.png" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='466' height='207'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="466" height="207" alt="Заглушка изображения" loading="lazy"><figcaption>Иллюстрация сценария: история действий</figcaption></figure><figure class="centi-test-example"><img data-legal-placeholder="true" data-original-src="../assets/img/centicore-before-save.png" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='297' height='79'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="297" height="79" alt="Заглушка изображения" loading="lazy"><figcaption>Иллюстрация сценария: передача дела</figcaption></figure><figure class="centi-test-example"><img data-legal-placeholder="true" data-original-src="../assets/img/centicore-after-save.png" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='466' height='153'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="466" height="153" alt="Заглушка изображения" loading="lazy"><figcaption>Иллюстрация сценария: дашборд руководителя</figcaption></figure></div></div>
-  </div>
-</section>
-
-<section class="cs-sec" id="launch">
-  <div class="cs-side"><p class="cs-label">10 · Состав спроектированного решения</p><h2>Состав спроектированного решения</h2></div>
-  <div class="cs-body">
-    <p>Собрала документы, сроки и историю в единой карточке дела</p>
-    <dl class="mx-table centi-comparison" aria-label="Что вошло в первый релиз">
-      <div class="mx-tr"><dt>Карточка дела</dt><dd>Собрала документы, сроки и историю в единой карточке дела</dd></div>
-      <div class="mx-tr"><dt>Документы</dt><dd>Спроектировала передачу дела коллеге с сохранением контекста</dd></div>
-      <div class="mx-tr"><dt>Процессуальные сроки</dt><dd>Спроектировала дашборд, на котором руководитель видит статусы всех дел</dd></div>
-    </dl>
+    <p>Отвечала за:</p>
+    <ul><li>исследование пользователей</li><li>анализ текущих процессов</li><li>формирование персон и User Stories</li><li>User Story Mapping</li><li>определение состава MVP</li><li>проектирование пользовательских сценариев</li><li>разработку информационной архитектуры</li><li>Wireframes и UI-дизайн</li><li>подготовку макетов к передаче в разработку</li></ul>
+    <h3>Взаимодействие с пользователями</h3>
+    <p>В процессе исследования взаимодействовала с пятью юристами — представителями целевой аудитории. Полученные данные использовала для определения приоритетных пользовательских задач и формирования структуры продукта.</p>
+    <h3>Подготовка к разработке</h3>
+    <p>В рамках проектирования предусмотрена подготовка:</p>
+    <ul><li>макетов экранов в Figma</li><li>UI-kit и библиотеки компонентов</li><li>состояний интерфейса</li><li>описаний пользовательских сценариев</li><li>спецификаций взаимодействий</li><li>сценариев ошибок и недоступности интеграций</li></ul>
   </div>
 </section>
 
 <section class="cs-sec" id="results">
   <div class="cs-side"><p class="cs-label">09 · Результаты</p><h2>Результаты</h2></div>
   <div class="cs-body">
-    <p>На UX-тесте с 5 юристами поиск информации по делу занял 5 минут вместо 20, а передача дела коллеге — 2 минуты вместо 15</p>
-    <h3>Что изменилось</h3>
-    <p>Численные результаты относятся к UX-тесту с 5 юристами. Здесь показаны результаты проверки прототипа</p>
-    <h3>Как оценивала результат</h3><p>Собрала документы, сроки и историю в единой карточке дела</p><p class="centi-caption">Спроектировала передачу дела коллеге с сохранением контекста</p>
-    <h3>Что спроектировала</h3>
-    <p>Спроектировала дашборд, на котором руководитель видит статусы всех дел</p>
-    <p><a href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener">В составе MVP выделила судебный модуль и сценарии работы юриста</a></p>
-    <p>Провела анкетирование и интервью с 5 юристами, чтобы разобрать поиск документов, контроль сроков и передачу дел</p>
-    <p><a href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener">Мой юридический опыт помог описать реальные обращения, документы и последствия потери контекста</a></p>
-    <h3>Границы оценки</h3>
-    <ul class="centi-grid centi-pair centi-stats" aria-label="Показатели развития ATS"><li><strong>5 мин</strong><p>поиск дела вместо 20 минут</p></li><li><strong>2 мин</strong><p>передача дела вместо 15 минут</p></li><li><strong>5</strong><p>участники исследования и UX-теста</p></li><li><strong>На экране</strong><p>статусы дел для руководителя</p></li></ul>
-    
-    <p class="centi-caption">Собрала персоны, User Stories и User Story Mapping; по ним определила состав MVP</p>
-    <p class="centi-caption">В исследовании системы для юротдела учла опыт юристов двух компаний — Альфа-Лизинга и «Красного&amp;Белого»</p>
-    <h3>Итог для пользователя</h3>
-    <ul class="cs-list"><li>Найти судебное дело</li><li>Проверить документы и срок</li><li>Передать дело коллеге</li><li>Просмотреть историю дела</li></ul>
+    <p>В результате проектирования сформирована концепция внутренней системы управления судебными делами, включающая структуру продукта, пользовательские сценарии, приоритизацию MVP и дизайн основных интерфейсов</p>
+    <p>Основная ценность решения — переход от разрозненной организации работы к единой системе учёта, хранения информации и управления ответственностью</p>
+    <h3>Продуктовый эффект</h3>
+    <p>На основе исходных временных оценок сформировала целевые показатели эффективности</p>
+    <h3>Целевые показатели</h3>
+    <div class="result-metrics">
+      <article class="result-metric"><h4>Ознакомление с делом</h4><strong>−75%</strong><p>20 → 5 минут</p></article>
+      <article class="result-metric"><h4>Передача дела</h4><strong>−87%</strong><p>15 → 2 минуты</p></article>
+      <article class="result-metric"><h4>Подготовка отчётности</h4><strong>−92%</strong><p>60 → 5 минут</p></article>
+      <article class="result-metric"><h4>Управление нагрузкой</h4></article>
+    </div>
+    <h3>Дополнительные эффекты</h3>
+    <div class="result-effects">
+      <article class="result-effect"><h4>Для юристов:</h4><ul><li>снижение времени на поиск документов</li><li>упрощение передачи дел</li><li>сохранение истории работы и контекста</li><li>снижение риска дублирования задач</li><li>более удобный контроль судебных событий</li></ul></article>
+      <article class="result-effect"><h4>Для руководителя:</h4><ul><li>централизованный учёт судебных дел</li><li>прозрачность распределения нагрузки</li><li>возможность контролировать статусы</li><li>сокращение ручного сбора отчётности</li></ul></article>
+    </div>
   </div>
 </section>
 
 <footer class="badge badge-contact" id="contact">
   <div class="badge-in">
     <div class="id">
-      <img data-legal-placeholder="true" class="avatar" data-original-src="../assets/img/marina-portrait.png" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='81' height='81'%3E%3Crect width='100%25' height='100%25' fill='%23656565'/%3E%3C/svg%3E" width="81" height="81" alt="Заглушка изображения" loading="lazy">
+      <img class="avatar" src="../assets/img/marina-portrait.png?v=2" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
       <div class="id-text">
         <p class="who">Марина Ноготкова</p>
         <p class="role">UX/UI-дизайнер<span class="nw"></span></p>
