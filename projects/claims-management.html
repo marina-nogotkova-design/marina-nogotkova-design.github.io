@@ -232,6 +232,26 @@ html body .marina-project-result span{line-height:var(--leading-copy)}
 html body .case-m span{line-height:var(--leading-copy)}
 @media(max-width:760px){:root{--space-paragraph:12px;--space-related:12px;--space-component:20px;--space-topic:32px;--space-list:8px}}
 </style>
+<style id="discovery-conclusion-type">
+.cs .cs-body .discovery-conclusion{font-size:18px}
+.cs .cs-body .discovery-conclusion > :is(i,p){font-family:inherit;font-size:inherit;line-height:1.45;letter-spacing:inherit;font-weight:400;font-style:normal}
+.cs .cs-body .discovery-conclusion > i{font-weight:600}
+@media(max-width:760px){.cs .cs-body .discovery-conclusion{font-size:16px}}
+</style>
+<style id="legal-section-headings">
+html body .cs-side h2.legal-section-title{color:#ba9cff;margin-top:0}
+</style>
+<style id="claims-before-after">
+#s2 .research-before-after{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;min-width:0}
+#s2 .research-note-placeholder{aspect-ratio:16/9;background:#656565;border-radius:20px;display:grid;place-items:center;padding:16px;text-align:center;color:#ff3030;font-size:clamp(16px,2vw,24px);font-weight:700}
+#s2 .problem-continuation{grid-column:2;min-width:0}
+@media(max-width:1100px){#s2 .problem-continuation{grid-column:1/-1}}
+@media(max-width:700px){#s2 .research-before-after{grid-template-columns:1fr}}
+</style>
+<style id="system-full-width">
+#s7 > .system-full-width{grid-column:1/-1;width:100%;margin:0;min-width:0}
+#s7 > .system-full-width .claims-placeholder{width:100%;aspect-ratio:1440/800;background:#656565;border-radius:20px}
+</style>
 </head>
 <body>
 <nav class="dock" aria-label="Навигация">
@@ -245,7 +265,6 @@ html body .case-m span{line-height:var(--leading-copy)}
   <h1>Legal Claims — система управления претензионной работой</h1>
   <p class="cs-lead">Автоматизация досудебной претензионной работы юридического отдела розничной компании. Единое рабочее пространство для обработки заявок, формирования юридических документов и контроля исполнения</p>
   <dl class="cs-meta"><div><dt>Компания</dt><dd>ООО «Килобайт»</dd></div><div><dt>Ниша</dt><dd>LegalTech, внутренний сервис</dd></div><div><dt>Роль</dt><dd>UX/UI Designer</dd></div></dl>
-  <p class="ya-status">Вся претензионная работа юристов в одной карточке со статусами и контролем</p>
   <ul class="cs-metrics ya-metrics">
     <li><b>2 клика</b><span>получение документов по претензии<br>вместо 4 запросов в отделы</span></li>
     <li><b>3 минуты</b><span>сбор и комплектация документов<br>вместо 10 минут</span></li>
@@ -254,34 +273,12 @@ html body .case-m span{line-height:var(--leading-copy)}
   <div class="cs-fig"><div class="claims-placeholder" style="aspect-ratio:2080 / 1170" aria-hidden="true"></div></div>
 </header>
 
-<section class="ya-overview" id="ya-overview" aria-labelledby="ya-overview-title">
-  <h2 id="ya-overview-title">Как устроен сценарий</h2>
-  <div class="ya-steps">
-    <article class="ya-step">
-      <h3>Открыть претензию</h3>
-      <p>Спроектировала единый портал для претензионной работы юридического отдела</p>
-      <figure class="case-material case-material-phone"><div><div class="claims-placeholder" style="aspect-ratio:390 / 848" aria-hidden="true"></div></div><figcaption>Иллюстрация сценария: карточка претензии</figcaption></figure>
-    </article>
-    <article class="ya-step">
-      <h3>Запросить документы</h3>
-      <p>Связала запрос документов с делом и дедлайном</p>
-      <div class="claims-placeholder" style="aspect-ratio:438 / 710" aria-hidden="true"></div>
-    </article>
-    <article class="ya-step">
-      <h3>Указать срок ответа</h3>
-      <p>Предусмотрела статусы по каждому делу и контроль задач</p>
-      <div class="claims-placeholder" style="aspect-ratio:556 / 1206" aria-hidden="true"></div>
-    </article>
-  </div>
-</section>
-
-<nav class="cs-nav" aria-label="Разделы кейса"><a href="#ya-overview">Сценарий</a><a href="#s1">01. Discovery</a><a href="#s2">02. Проблема</a><a href="#s3">03. JTBD</a><a href="#s4">04. Продуктовая стратегия</a><a href="#s5">05. User Flow</a><a href="#s6">06. UX/UI решения</a><a href="#s7">07. Системный подход</a><a href="#s8">08. Работа с командой</a><a href="#s9">09. Результаты</a></nav>
+<nav class="cs-nav" aria-label="Разделы кейса"><a href="#s1">01.&nbsp;Исследование</a><a href="#s2">02.&nbsp;Проблемы</a><a href="#s3">03.&nbsp;JTBD</a><a href="#s4">04.&nbsp;Продуктовая стратегия</a><a href="#s5">05.&nbsp;User Flow</a><a href="#s6">06.&nbsp;UX/UI решения</a><a href="#s7">07.&nbsp;Системный подход</a><a href="#s8">08.&nbsp;Команда</a><a href="#s9">09.&nbsp;Результаты</a></nav>
 
 <section class="cs-sec" id="s1">
-  <div class="cs-side"><p class="cs-label">01. Discovery</p><h2>Discovery</h2></div>
+  <div class="cs-side"><h2 class="legal-section-title">01.&nbsp;Исследование</h2></div>
   <div class="cs-body">
-    <p>Претензионная работа с контрагентами первоначально была распределена между коммерческим и юридическим подразделениями</p>
-    <p>Подготовка претензий менеджерами не обеспечивала необходимой эффективности досудебного урегулирования. Для повышения качества юридических документов весь процесс подготовки претензий передали юридическому отделу. Это увеличило операционную нагрузку на юристов, при этом существующая инфраструктура не была адаптирована к новому объёму задач</p>
+    <p>Претензионная работа была распределена между&nbsp;коммерческим и&nbsp;юридическим подразделениями, что не&nbsp;обеспечивало необходимой эффективности досудебного урегулирования. Передача всего функционала и&nbsp;процесса юристам увеличила операционную нагрузку, а&nbsp;существующая инфраструктура не&nbsp;была адаптирована к&nbsp;новому объёму задач</p>
     <h3>Масштаб</h3>
     <div class="discovery-metrics"><article><strong>8</strong><p>Юристов претензионного отдела</p></article><article><strong>10–15</strong><p>Типовых претензий на юриста в загруженный день</p></article><article><strong>70–80 ₽</strong><p>Стоимость одного почтового отправления</p></article><article><strong>70–80%</strong><p>Споров урегулировались добровольно</p></article></div>
     <h3>Моя роль</h3>
@@ -291,38 +288,40 @@ html body .case-m span{line-height:var(--leading-copy)}
     <div class="discovery-table"><table><thead><tr><th scope="col">Метод</th><th scope="col">Цель</th></tr></thead><tbody><tr><th scope="row">Domain Expertise</th><td>Изучение юридических требований и предметной области</td></tr><tr><th scope="row">Contextual Observation</th><td>Наблюдение за рабочими процессами коллег</td></tr><tr><th scope="row">User Interviews</th><td>Интервью с 2 юристами для проверки выявленных проблем</td></tr><tr><th scope="row">Stakeholder Interview</th><td>Изучение процесса распределения задач с заместителем руководителя</td></tr><tr><th scope="row">Process Mapping</th><td>Анализ существующего процесса AS-IS</td></tr><tr><th scope="row">Quantitative Estimation</th><td>Оценка временных и операционных затрат</td></tr><tr><th scope="row">Usability Testing</th><td>Предварительная проверка ключевого сценария</td></tr></tbody></table></div>
     <h3>Ключевые инсайты</h3>
     <div class="discovery-insights"><article><h4><span>01.</span> Основная нагрузка приходится на повторяющиеся операции</h4><p>Значительную часть работы составляют типовые претензии, не требующие сложного правового анализа</p></article><article><h4><span>02.</span> Проблема заключается не в поиске шаблона, а в его адаптации</h4><p>Юристы вручную заменяют реквизиты, даты, договорные условия и суммы требований</p></article><article><h4><span>03.</span> Фрагментация информации увеличивает время обработки</h4><p>Документы, переписка, договоры и шаблоны находятся в разных системах и папках</p></article><article><h4><span>04.</span> Ручной перенос данных создаёт юридические риски</h4><p>Повторное заполнение однотипных документов повышает вероятность опечаток и ошибок</p></article><article><h4><span>05.</span> Пользователи уже самостоятельно оптимизируют процессы</h4><p>Юристы используют электронную почту для сокращения расходов компании, но существующий процесс отправки требует дополнительных ручных действий</p></article></div>
-    <aside class="cs-call"><i>Вывод</i><p><strong>Автоматизировать операции, а не профессиональные решения.</strong> Юристам необходим инструмент, который сокращает рутинную работу, сохраняя самостоятельность в принятии юридически значимых решений</p></aside>
+    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Автоматизировать операции через инструмент, который сокращает рутинную работу, сохраняя самостоятельность в&nbsp;принятии юридически значимых решений</p></aside>
   </div>
 </section>
 
 <section class="cs-sec" id="s2">
-  <div class="cs-side"><p class="cs-label">02. Проблема</p><h2>Проблема</h2></div>
+  <div class="cs-side"><h2 class="legal-section-title">02.&nbsp;Проблемы</h2></div>
   <div class="cs-body">
     <h3 class="problem-intro">Рост операционной нагрузки без соответствующей оптимизации процессов</h3>
     <p>До появления концепции продукта претензионная работа осуществлялась с использованием нескольких независимых инструментов</p>
-    <figure class="problem-figure"><figcaption>AS-IS</figcaption><div class="claims-placeholder" style="aspect-ratio:16/9" role="img" aria-label="Заглушка схемы AS-IS"></div></figure>
+    </div>
+  <div class="research-before-after"><div class="research-note-placeholder"><span>До (Excel / папки / скриншоты папок)</span></div><div class="research-note-placeholder"><span>После (что стало после)</span></div></div>
+  <div class="cs-body problem-continuation">
     <h3>Основные проблемные точки</h3>
     <div class="problem-table"><table><thead><tr><th scope="col">Проблема</th><th scope="col">Влияние на&nbsp;бизнес</th></tr></thead><tbody><tr><th scope="row">Неполные заявки от менеджеров</th><td>Дополнительные коммуникационные издержки</td></tr><tr><th scope="row">Разрозненное хранение документов</th><td>Увеличение времени обработки</td></tr><tr><th scope="row">Ручное заполнение шаблонов</th><td>Риск ошибок в юридических документах</td></tr><tr><th scope="row">Отсутствие единой библиотеки</th><td>Недостаточная стандартизация</td></tr><tr><th scope="row">Ручной контроль сроков</th><td>Дополнительная операционная нагрузка</td></tr><tr><th scope="row">Бумажная корреспонденция</th><td>Финансовые и временные затраты</td></tr><tr><th scope="row">Отсутствие прозрачных статусов</th><td>Повторные запросы между подразделениями</td></tr></tbody></table></div>
-    <h3>Baseline — исходные показатели</h3>
+    <h3>Исходные показатели</h3>
     <div class="problem-metrics"><article><h4>Сбор документов</h4><strong>≈ 10 мин</strong></article><article><h4>Поиск шаблона</h4><strong>≈ 2 мин</strong></article><article><h4>Подготовка типовой претензии</h4><strong>10–15 мин</strong></article><article><h4>Электронная отправка</h4><strong>3–5 мин</strong></article><article><h4>Нестандартная претензия</h4><strong>30–60+ мин</strong></article></div>
     
-    <h3>Problem Statement</h3>
-    <p>Существующий процесс претензионной работы требует значительного количества ручных операций, связанных со сбором информации, подготовкой документов, коммуникацией между подразделениями и контролем исполнения требований. Это ограничивает производительность юридического отдела и увеличивает операционные расходы компании</p>
-    <aside class="cs-call"><p><strong>Продуктовая задача — обеспечить масштабирование претензионной работы без увеличения штата за счёт автоматизации повторяющихся операций</strong></p></aside>
+    <h3>Проблемы</h3>
+    <p>Юрист собирал первичные документы от&nbsp;бухгалтерии, закупок и&nbsp;эксплуатации по&nbsp;почте и&nbsp;вручную следил за&nbsp;сроками по&nbsp;каждому делу</p>
+    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Продуктовая задача — обеспечить масштабирование претензионной работы без увеличения штата за счёт автоматизации повторяющихся операций</p></aside>
   </div>
 </section>
 
 <section class="cs-sec" id="s3">
-  <div class="cs-side"><p class="cs-label">03. JTBD</p><h2>JTBD</h2></div>
+  <div class="cs-side"><h2 class="legal-section-title">03.&nbsp;JTBD</h2></div>
   <div class="cs-body">
     <p>В продукте выделены три основные пользовательские роли с различными задачами и уровнями доступа</p>
     <div class="jtbd-roles"><article><h3>Юрист</h3><p>Когда мне поступает заявка на подготовку претензии, я хочу получить все необходимые материалы и быстро сформировать юридически корректный документ, чтобы не тратить время на сбор информации и повторяющиеся операции</p></article><article><h3>Менеджер</h3><p>Когда возникает нарушение со стороны контрагента, я хочу передать информацию юристам и отслеживать результат рассмотрения, чтобы контролировать ситуацию без дополнительных звонков и запросов</p></article><article><h3>Руководитель</h3><p>Когда поступают новые заявки, я хочу видеть текущую нагрузку сотрудников и распределять задачи, чтобы обеспечить своевременную обработку претензий</p></article></div>
-    <p class="jtbd-conclusion"><strong>Вывод:</strong> основная работа в отделе — это подготовка, направление и контроль исполнения юридически обоснованной претензии с минимальными операционными затратами</p>
+    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Основная работа в отделе — это подготовка, направление и контроль исполнения юридически обоснованной претензии с минимальными операционными затратами</p></aside>
   </div>
 </section>
 
 <section class="cs-sec" id="s4">
-  <div class="cs-side"><p class="cs-label">04. Продуктовая стратегия</p><h2>Продуктовая стратегия</h2></div>
+  <div class="cs-side"><h2 class="legal-section-title">04.&nbsp;Продуктовая стратегия</h2></div>
   <div class="cs-body">
     <p>Продуктовая стратегия строится вокруг сокращения операционной нагрузки без изменения профессиональной логики юридической работы</p>
     <h3>Стратегические направления</h3>
@@ -336,7 +335,7 @@ html body .case-m span{line-height:var(--leading-copy)}
 </section>
 
 <section class="cs-sec" id="s5">
-  <div class="cs-side"><p class="cs-label">05. User Flow</p><h2>User Flow</h2></div>
+  <div class="cs-side"><h2 class="legal-section-title">05.&nbsp;User Flow</h2></div>
   <div class="cs-body">
     <h3 class="flow-intro">Проектировала полный жизненный цикл претензии</h3>
     <h3>Основной бизнес-процесс (AS-IS)</h3>
@@ -345,38 +344,37 @@ html body .case-m span{line-height:var(--leading-copy)}
       <article><h4><strong>5–6</strong> операций (AS-IS)</h4><ol><li>Запрос документов</li><li>Изучение материалов</li><li>Поиск шаблона</li><li>Ручное редактирование</li><li>Подготовка письма и&nbsp;вложений</li><li>Отправка и&nbsp;сохранение отчёта</li></ol></article>
       <article><h4><strong>3–4</strong> операции (TO-BE)</h4><ol><li>Принятие заявки с&nbsp;документами</li><li>Изучение материалов</li><li>Формирование и&nbsp;проверка претензии</li><li>Отправка из&nbsp;системы</li></ol></article>
     </div>
-    <p class="flow-conclusion"><strong>Вывод:</strong> сокращение сценария достигается за&nbsp;счёт исключения повторных запросов, ручного переноса данных и&nbsp;переключения между независимыми инструментами. При&nbsp;этом правовой анализ и&nbsp;проверка документа остаются обязательными этапами</p>
+    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Сокращение сценария достигается за&nbsp;счёт исключения повторных запросов, ручного переноса данных и&nbsp;переключения между независимыми инструментами. При&nbsp;этом правовой анализ и&nbsp;проверка документа остаются обязательными этапами</p></aside>
   </div>
 </section>
 
 <section class="cs-sec" id="s6">
-<div class="cs-side"><p class="cs-label">06. UX/UI решения</p><h2>UX/UI решения</h2></div>
+<div class="cs-side"><h2 class="legal-section-title">06.&nbsp;UX/UI решения</h2></div>
 <div class="cs-body"><div class="solutions-list">
-<article class="solution-item"><h3>Решение 01. Структурированная заявка</h3><p><strong>Проблема: менеджеры передают неполные данные, из-за&nbsp;чего юристы вынуждены самостоятельно запрашивать документы и&nbsp;уточнять обстоятельства</strong></p><p><strong>Решение: форма регистрации инцидента с&nbsp;обязательными полями, подтверждающими материалами и&nbsp;коммерческим контекстом. Менеджер указывает контрагента, описывает нарушение, прикрепляет документы и&nbsp;при&nbsp;необходимости оставляет контакты ответственных сотрудников. Валидация обязательных полей предотвращает передачу неполной заявки в&nbsp;юридический отдел</strong></p><p><strong>Продуктовый эффект: сокращение дополнительных запросов и&nbsp;времени сбора документов</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 1"></div></figure></article>
+<article class="solution-item"><h3>Решение 01. Структурированная заявка</h3><p><strong>Проблема: менеджеры передают неполные данные, из-за&nbsp;чего юристы вынуждены самостоятельно запрашивать документы и&nbsp;уточнять обстоятельства</strong></p><p><strong>Решение: форма регистрации инцидента с&nbsp;обязательными полями, подтверждающими материалами и&nbsp;коммерческим контекстом. Валидация обязательных полей предотвращает передачу неполной заявки в&nbsp;юридический отдел</strong></p><p><strong>Продуктовый эффект: сокращение дополнительных запросов и&nbsp;времени сбора документов</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 1"></div></figure></article>
 <article class="solution-item"><h3>Решение 02. Единое рабочее пространство юриста</h3><p><strong>Проблема: информация о&nbsp;претензии распределена между&nbsp;электронной почтой, 1С, сетевыми папками и&nbsp;персональными документами</strong></p><p><strong>Решение: единая карточка претензии, объединяющая все необходимые материалы и&nbsp;контекст</strong></p><p><strong>Продуктовый эффект: доступ к&nbsp;материалам в&nbsp;два клика вместо&nbsp;трёх-четырёх запросов в&nbsp;смежные подразделения</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 2"></div></figure></article>
-<article class="solution-item"><h3>Решение 03. Автоматизированное формирование претензии</h3><p><strong>Проблема: ручная адаптация Word-шаблонов занимает 10–15&nbsp;минут и&nbsp;повышает вероятность ошибок</strong></p><p><strong>Решение: структурированная форма с&nbsp;автоматическим заполнением данных, расчётом штрафных санкций и&nbsp;предварительным просмотром документа. Система автоматически подставляет дату, реквизиты контрагента, данные юриста и&nbsp;рассчитывает сумму штрафа на&nbsp;основании выбранного условия договора. Юрист сохраняет контроль над содержанием документа и&nbsp;может редактировать его перед&nbsp;отправкой</strong></p><p><strong>Продуктовый эффект: целевое сокращение времени подготовки типовой претензии с&nbsp;10–15 до&nbsp;5&nbsp;минут</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 3"></div></figure></article>
-<article class="solution-item"><h3>Решение 04. Библиотека юридических шаблонов</h3><p><strong>Проблема: персональные шаблоны юристов не&nbsp;имеют единой структуры и&nbsp;механизма контроля актуальности.</strong></p><p><strong>Решение: централизованная библиотека юридических документов и&nbsp;вспомогательных материалов. Предусмотрены поиск по&nbsp;ключевым словам, фильтрация по&nbsp;договорам, редактирование шаблонов, фиксация автора изменений и&nbsp;восстановление предыдущих версий. Библиотека также позволяет сохранять правовые позиции, ссылки на&nbsp;судебную практику и&nbsp;аргументацию по&nbsp;типовым возражениям контрагентов</strong></p><p><strong>Продуктовый эффект: стандартизация документов и&nbsp;переиспользование накопленной юридической экспертизы</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 4"></div></figure></article>
+<article class="solution-item"><h3>Решение 03. Автоматизированное формирование претензии</h3><p><strong>Проблема: ручная адаптация Word-шаблонов занимает 10–15&nbsp;минут и&nbsp;повышает вероятность ошибок</strong></p><p><strong>Решение: структурированная форма с&nbsp;автоматическим заполнением данных, расчётом штрафных санкций и&nbsp;предварительным просмотром документа. Юрист сохраняет контроль над содержанием документа и&nbsp;может редактировать его перед&nbsp;отправкой</strong></p><p><strong>Продуктовый эффект: целевое сокращение времени подготовки типовой претензии с&nbsp;10–15 до&nbsp;5&nbsp;минут</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 3"></div></figure></article>
+<article class="solution-item"><h3>Решение 04. Библиотека юридических шаблонов</h3><p><strong>Проблема: персональные шаблоны юристов не&nbsp;имеют единой структуры и&nbsp;механизма контроля актуальности.</strong></p><p><strong>Решение: централизованная библиотека юридических документов и&nbsp;вспомогательных материалов</strong></p><p><strong>Продуктовый эффект: стандартизация документов и&nbsp;переиспользование накопленной юридической экспертизы</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 4"></div></figure></article>
 <article class="solution-item"><h3>Решение 05. Интегрированная отправка документов</h3><p><strong>Проблема: электронная отправка требует ручного поиска адреса, подготовки письма, прикрепления документов и&nbsp;сохранения отчёта</strong></p><p><strong>Решение: отправка претензии непосредственно из&nbsp;системы. Отчёт об&nbsp;отправке сохраняется в&nbsp;карточке претензии. При возникновении ошибки доставки система уведомляет юриста и&nbsp;предоставляет альтернативные варианты отправки</strong></p><p><strong>Продуктовый эффект: сокращение ручных действий и&nbsp;расходов на&nbsp;бумажную корреспонденцию при&nbsp;допустимости электронного направления документов</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 5"></div></figure></article>
 <article class="solution-item"><h3>Решение 06. Управление сроками и&nbsp;задачами</h3><p><strong>Проблема: контроль движения претензий осуществляется вручную с&nbsp;использованием персонального календаря</strong></p><p><strong>Решение: интегрированный календарь задач, связанный с&nbsp;карточками претензий. Юрист видит задачи на&nbsp;конкретный день, ближайшие сроки и&nbsp;просроченные действия. Предусмотрена возможность назначать даты контроля и&nbsp;переносить рабочие задачи</strong></p><p><strong>Продуктовый эффект: снижение когнитивной нагрузки и&nbsp;повышение прозрачности текущей работы</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 6"></div></figure></article>
 <article class="solution-item"><h3>Решение 07. Предотвращение ошибок</h3><div class="solution-table"><table><thead><tr><th scope="col">Потенциальная ошибка</th><th scope="col">Интерфейсное решение</th></tr></thead><tbody><tr><td>Неполная заявка</td><td>Валидация обязательных полей и&nbsp;вложений</td></tr><tr><td>Ошибка в&nbsp;реквизитах</td><td>Автоматическое заполнение</td></tr><tr><td>Некорректный расчёт штрафа</td><td>Расчёт по&nbsp;выбранному условию договора</td></tr><tr><td>Неверный получатель</td><td>Подтверждение адресата</td></tr><tr><td>Просроченная доверенность</td><td>Проверка актуальности полномочий</td></tr><tr><td>Потеря незавершённого документа</td><td>Сохранение черновика</td></tr><tr><td>Использование устаревшего шаблона</td><td>История версий</td></tr><tr><td>Ошибка доставки</td><td>Уведомление и&nbsp;повторная отправка</td></tr></tbody></table></div><p>Вместо исправления ошибок после&nbsp;совершения действия интерфейс предусматривает механизмы их&nbsp;предотвращения</p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 7"></div></figure></article>
 </div></div></section>
 
 <section class="cs-sec" id="s7">
-<div class="cs-side"><p class="cs-label">07. Системный подход</p><h2>Системный подход</h2></div>
-<div class="cs-body"><div class="system-intro"><p>В&nbsp;основу проектирования заложена компонентная архитектура, позволяющая поддерживать консистентность интерфейса при&nbsp;расширении функциональности продукта</p><figure><div class="claims-placeholder" role="img" aria-label="Заглушка компонентной архитектуры"></div></figure></div>
-<h3>Принципы системного проектирования</h3><ul class="system-principles"><li>переиспользуемые компоненты, формы и&nbsp;карточки</li><li>единая семантика статусов</li><li>последовательная визуальная иерархия</li><li>умеренная плотность информации</li><li>контекстные быстрые действия</li><li>разграничение прав доступа</li><li>проработка альтернативных состояний интерфейса</li></ul></div></section>
+<div class="cs-side"><h2 class="legal-section-title">07.&nbsp;Системный подход</h2></div>
+<div class="cs-body"><p>В&nbsp;основу проектирования заложена компонентная архитектура, позволяющая поддерживать консистентность интерфейса при&nbsp;расширении функциональности продукта</p>
+<h3>Принципы системного проектирования</h3><ul class="system-principles"><li>переиспользуемые компоненты, формы и&nbsp;карточки</li><li>единая семантика статусов</li><li>последовательная визуальная иерархия</li><li>умеренная плотность информации</li><li>контекстные быстрые действия</li><li>разграничение прав доступа</li><li>проработка альтернативных состояний интерфейса</li></ul></div><figure class="system-full-width"><div class="claims-placeholder" role="img" aria-label="Заглушка компонентной архитектуры"></div></figure></section>
 
 <section class="cs-sec" id="s8">
-<div class="cs-side"><p class="cs-label">08. Работа с командой</p><h2>Работа с командой</h2></div>
+<div class="cs-side"><h2 class="legal-section-title">08.&nbsp;Команда</h2></div>
 <div class="cs-body"><p>В&nbsp;процессе исследования я&nbsp;взаимодействовала с&nbsp;юристами претензионного отдела и&nbsp;заместителем руководителя, отвечающим за&nbsp;организацию и&nbsp;распределение задач. Продуктовые решения принимались самостоятельно с&nbsp;учётом пользовательских потребностей, юридических требований и&nbsp;существующей инфраструктуры компании</p>
 <h3>Юридические и&nbsp;технические ограничения</h3>
 <div class="team-table"><table><thead><tr><th scope="col">Ограничение</th><th scope="col">Влияние на&nbsp;продукт</th></tr></thead><tbody><tr><td>Условия договора об&nbsp;электронной переписке</td><td>Доступность электронного способа отправки</td></tr><tr><td>Срок действия доверенности</td><td>Проверка полномочий сотрудника</td></tr><tr><td>Конфиденциальность</td><td>Разграничение доступа</td></tr><tr><td>Юридическая значимость документов</td><td>Сохранение истории изменений</td></tr><tr><td>Индивидуальные условия договора</td><td>Гибкость параметров формирования претензии</td></tr><tr><td>Ошибки интеграций</td><td>Альтернативные сценарии и&nbsp;обработка ошибок</td></tr></tbody></table></div>
-<h3>Design Handoff</h3><p>Для дальнейшей передачи продукта в&nbsp;разработку предусмотрена подготовка спецификаций компонентов, правил валидации, состояний интерфейса, ролевой модели доступа</p>
 <figure class="team-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка материалов Design Handoff"></div></figure></div></section>
 
-<section class="cs-sec" id="s9"><div class="cs-side"><p class="cs-label">09. Результаты</p><h2>Результаты</h2></div><div class="cs-body">
+<section class="cs-sec" id="s9"><div class="cs-side"><h2 class="legal-section-title">09.&nbsp;Результаты</h2></div><div class="cs-body">
 <p>Проведено UX-тестирование с&nbsp;1 юристом. Проверялись принятие входящей заявки, ознакомление с&nbsp;материалами и&nbsp;формирование типовой претензии</p>
-<div class="result-grid "><article class="result-card"><p>Выполнение сценария</p><strong>1 из&nbsp;1</strong><p>Пользователь самостоятельно сформировал документ</p></article><article class="result-card"><p>Time on Task</p><strong>≈ 10 мин</strong><p>От&nbsp;принятия заявки до&nbsp;формирования претензии</p></article></div>
+<div class="result-grid "><article class="result-card"><p>Выполнение сценария</p><strong>1 из&nbsp;1</strong><p>Пользователь самостоятельно сформировал документ</p></article><article class="result-card"><p>Время выполнения задачи</p><strong>≈ 10 мин</strong><p>От&nbsp;принятия заявки до&nbsp;формирования претензии</p></article></div>
 <h3>Пользовательская обратная связь</h3><p>Пользователь положительно оценил получение структурированной заявки с&nbsp;готовым комплектом документов, понятность сценария формирования претензии и&nbsp;возможность отправки без&nbsp;дополнительных ручных операций</p>
 <div class="result-comparisons"><div class="result-legend"><span>AS-IS</span><span>TO-BE</span></div><article><h4>Сбор и&nbsp;комплектация документов</h4><div class="result-pair"><span>10 мин</span><span aria-hidden="true">→</span><strong>3 мин</strong></div></article><article><h4>Поиск шаблона</h4><div class="result-pair"><span>2 мин</span><span aria-hidden="true">→</span><strong>0,5–1 мин</strong></div></article><article><h4>Подготовка типовой претензии</h4><div class="result-pair"><span>10–15 мин</span><span aria-hidden="true">→</span><strong>5 мин</strong></div></article></div>
 
