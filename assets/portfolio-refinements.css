@@ -159,3 +159,23 @@
 
 .profile-copy .actions{flex-wrap:wrap}
 @media(max-width:410px){.profile-copy .actions{display:grid;grid-template-columns:1fr 1fr;justify-items:center}.profile-copy .actions .btn{width:100%}.profile-copy .btn-round:first-of-type{justify-self:end}.profile-copy .actions a:nth-child(3){justify-self:end}.profile-copy .actions a:nth-child(4){justify-self:start}}
+
+/* Case links share the primary action's hover and press feedback. */
+.home .cases .case .case-go {
+  background:var(--blue);
+  transition:background-color .25s,transform .15s;
+}
+@media (hover:hover) {
+  .home .cases .case .case-go:hover {background:#5724c9}
+  .home .marina-job-projects a:hover .marina-project-link {color:#f4efff;text-decoration:underline;text-underline-offset:4px}
+}
+.home .cases .case:focus-visible .case-go {
+  background:#5724c9;outline:2px solid #c5a7ff;outline-offset:4px;
+}
+.home .cases .case:active .case-go {background:#4920aa;transform:scale(.97)}
+.home .marina-job-projects a:focus-visible .marina-project-link {outline:2px solid #c5a7ff;outline-offset:4px}
+.home .marina-job-projects a:active .marina-project-link {color:#fff;text-decoration:underline}
+@media (prefers-reduced-motion:reduce) {
+  .home .cases .case .case-go {transition:none}
+  .home .cases .case:active .case-go {transform:none}
+}
