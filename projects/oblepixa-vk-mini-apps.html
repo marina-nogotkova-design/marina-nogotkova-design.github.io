@@ -3,133 +3,521 @@
 <head><!-- /frame-runtime -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Облепиха Store — интернет-магазин на платформе VK Mini Apps — Марина Ноготкова</title>
+<title>Облепиха Store — магазин в VK Mini Apps — Марина Ноготкова</title>
 
 
 
 
 
+<meta name="description" content="Как Облепиха Store добавил канал продаж в VK Mini Apps. Исследование, сценарии покупки, UX-тест и проверка реализации">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/marina-favicon-v2.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/marina-favicon-v2.png">
 <link rel="preload" href="../assets/fonts/manrope-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/manrope-var-lat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/case-materials.css"><link rel="stylesheet" href="../assets/portfolio-refinements.css"><style>.profi-cover{margin:44px 0 0}.profi-cover img{width:100%;height:auto;border-radius:32px}.profi-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px}.profi-steps img{max-width:320px}.profi-steps h3{margin-bottom:16px}.profi-flow li{background:var(--shell)}@media(max-width:560px){.profi-steps{grid-template-columns:1fr}}</style><meta property="og:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<link rel="stylesheet" href="../assets/style.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/case-materials.css"><link rel="stylesheet" href="../assets/portfolio-refinements.css?v=contacts-2"><meta property="og:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="668">
 <meta property="og:image:alt" content="Марина Ноготкова — UX/UI-дизайн на основе исследований и аналитики">
-<meta name="twitter:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<meta name="twitter:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta name="twitter:image:alt" content="Марина Ноготкова — UX/UI-дизайнер">
-<meta property="og:url" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/projects/profiru">
-<style id="unified-spacing">
-:root{--space-paragraph:16px;--space-related:16px;--space-component:24px;--space-topic:48px;--space-list:8px;--leading-copy:1.45;--leading-heading:1.25}
-html body .cs-body > * + *{margin-top:var(--space-component)!important}
-html body .cs-sec .cs-body > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body > :is(h3,h4){margin-top:var(--space-topic)!important;line-height:var(--leading-heading)}
-html body .cs-sec .cs-body > :is(h3,h4) + *{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > h3 + h4{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > :first-child{margin-top:0!important}
-html body .cs-sec .cs-body :is(p,li){line-height:var(--leading-copy)}
-html body .cs-sec .cs-body :is(h3,h4){line-height:var(--leading-heading)}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > :is(h3,h4) + p{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body .solution-item > h3{margin-bottom:0}
-html body .cs-sec .cs-body :is(.solutions-list,.ux-solutions,.flow-scenarios){gap:var(--space-topic)}
-html body .cs-sec .cs-body :is(.cs-list,.system-principles,.persona-tasks,.priority-card ul,.ux-solution ul,.system-card ul,.result-effect ul,.flow-comparison ol) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]){margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body table{line-height:var(--leading-copy)}
-html body .cs-side h2{margin-top:8px;line-height:var(--leading-heading)}
-html body .cs-body{padding-top:0}
-html body .cs-lead{line-height:var(--leading-copy)}
-html body .marina-job-head h3{line-height:var(--leading-heading);margin-top:8px}
-html body .marina-job-role{margin-top:8px;line-height:var(--leading-copy)}
-html body .marina-job-intro{margin-top:var(--space-paragraph);line-height:var(--leading-copy)}
-html body .marina-project-result span{line-height:var(--leading-copy)}
-html body .case-m span{line-height:var(--leading-copy)}
-@media(max-width:760px){:root{--space-paragraph:12px;--space-related:12px;--space-component:20px;--space-topic:32px;--space-list:8px}}
-</style>
-<style id="case-image-placeholders">
-.case-image-placeholder{display:block;width:100%;height:auto;background:#656565;border-radius:16px}
-.kino-step .case-image-placeholder{max-width:185px;margin-inline:auto}
-.dodo-step .case-image-placeholder{max-width:200px;margin-inline:auto}
-.mtc-step > .case-image-placeholder{margin-top:26px}
-.case-material-phone > .case-image-placeholder{width:calc(100% - 2 * clamp(20px, 3vw, 36px));max-width:280px;margin:clamp(20px, 3vw, 36px) auto;border-radius:12px}
-.case-detail-viewport > .case-image-placeholder{width:100%;height:100%;aspect-ratio:auto!important}
-</style>
-<style>.cs-hero .vk-hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-hero .vk-hero-metrics li{min-width:0}.cs-hero .vk-hero-metrics li b{color:#BA9CFF;font-size:clamp(24px,2.8vw,34px)}@media(max-width:760px){.cs-hero .vk-hero-metrics{grid-template-columns:1fr}}</style><style>
-html body .cs-side h2.legal-section-title{color:#BA9CFF;margin-top:0}
-.redesign-section .cs-body{min-width:0}
-.redesign-section .cs-body > p+p{margin-top:16px}
-.redesign-section .cs-body > h3{margin-top:48px}
-.redesign-section .cs-body > h3:first-child{margin-top:0}
-.redesign-section .cs-body > h3+p{margin-top:16px}
-.redesign-section .redesign-grid,.redesign-section .redesign-table{margin-top:24px}
-.redesign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.redesign-grid article{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
-.redesign-grid article h4{font-size:20px;line-height:1.25;margin:0 0 16px}
-.redesign-grid article p{margin:0;font-size:18px;line-height:1.45}
-.redesign-grid article strong{display:block;color:#BA9CFF;font-size:clamp(28px,4vw,48px);line-height:1.1;margin-bottom:16px}
-.redesign-grid article h3{margin:0 0 16px}
-.redesign-table{overflow-x:auto;border:1px solid #3d3b4a;border-radius:24px;max-width:100%}
-.redesign-table table{border-collapse:collapse;width:100%;font-size:18px;line-height:1.45}
-.redesign-table :is(th,td){padding:16px;text-align:left;vertical-align:top;border-bottom:1px solid #3d3b4a}
-.redesign-table thead{background:var(--shell)}
-.redesign-table tbody th{font-weight:500}
-.redesign-table tbody tr:last-child :is(th,td){border-bottom:0}
-.redesign-list{padding:0;margin:16px 0 0;list-style:none;font-size:18px;line-height:1.45}
-.redesign-list li{position:relative;padding-left:1.5em}
-.redesign-list li+li{margin-top:8px}
-ul.redesign-list li::before{content:"—";position:absolute;left:0}
-ol.redesign-list{counter-reset:step}
-ol.redesign-list li{counter-increment:step}
-ol.redesign-list li::before{content:counter(step) ".";position:absolute;left:0}
-.redesign-placeholder,.redesign-pair{grid-column:1/-1;min-width:0;width:100%;margin-block:24px}
-.redesign-placeholder{aspect-ratio:1440/800;background:#656565;border-radius:20px;display:grid;place-items:center;padding:16px;text-align:center;color:#ff3030;font-size:clamp(14px,2vw,24px);font-weight:700;overflow-wrap:anywhere}
-.redesign-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.redesign-pair .redesign-placeholder{margin:0}
-#s6.redesign-section > .cs-body{grid-column:2}
-@media(max-width:760px){.redesign-section .cs-body > h3{margin-top:32px}.redesign-section .cs-body > p+p{margin-top:12px}.redesign-grid,.redesign-pair{grid-template-columns:1fr;gap:12px}.redesign-grid article{padding:20px;border-radius:22px}.redesign-grid article p,.redesign-list{font-size:16px}.redesign-table table{font-size:14px;min-width:340px}.redesign-table :is(th,td){padding:10px}.redesign-placeholder{border-radius:16px;margin-block:20px}#s6.redesign-section > .cs-body{grid-column:1/-1}}
-</style><style>.redesign-section>.cs-body:not(:first-of-type){grid-column:2}.redesign-section>.cs-body{min-width:0}.vk-platforms,.vk-delivery{padding:24px;background:var(--shell);border-radius:24px;margin-top:24px}.vk-platforms>div+div{margin-top:16px}.vk-bar-label{display:flex;justify-content:space-between;gap:12px;margin:8px 0}.vk-bar{height:10px;border-radius:10px;background:#494653;overflow:hidden}.vk-bar span{display:block;height:100%;background:#BA9CFF;border-radius:10px}.vk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0}.vk-tabs span{padding:12px 4px;background:var(--shell);border-radius:12px;text-align:center;overflow-wrap:anywhere}.redesign-section .cs-body>.cs-call{margin-top:24px}.cs-hero .vk-cover{margin-top:44px}.vk-cover .redesign-placeholder{margin:0}.redesign-table table:has(th:nth-child(5)){min-width:680px}@media(max-width:760px){.redesign-section>.cs-body:not(:first-of-type){grid-column:1/-1}.vk-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.vk-platforms,.vk-delivery{padding:16px}}</style></head><body>
+<link rel="stylesheet" href="../assets/oblepiha-vk.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-diagrams.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-spacing.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-frames.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-case-layout.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-type.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/artwork.css?v=contacts-2">
+<script src="../assets/artwork.js?v=contacts-2" defer></script>
+</head><body>
 <nav class="dock" aria-label="Навигация">
   <a class="dock-home" href="../index.html" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <a class="dock-link" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener">Резюме</a>
+  <a class="dock-link" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener">Резюме</a>
   <a class="dock-cta" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener">Написать</a>
 </nav>
 <a class="back" href="../index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Назад</span></a>
-<main class="project cs">
-<header class="cs-hero"><h1>Облепиха Store — интернет-магазин на&nbsp;платформе VK&nbsp;Mini Apps</h1><p class="cs-lead">Проектирование дополнительного канала продаж для&nbsp;интернет-магазина материалов для&nbsp;творчества внутри экосистемы ВКонтакте</p><dl class="cs-meta"><div><dt>Компания</dt><dd>Облепиха Store</dd></div><div><dt>Ниша</dt><dd>VK Mini Apps, B2C</dd></div><div><dt>Роль</dt><dd>UX/UI Designer</dd></div></dl><ul class="cs-metrics vk-hero-metrics"><li><b>1,3%&nbsp;→&nbsp;2,1%</b><span>Конверсия в&nbsp;покупку по&nbsp;данным бизнеса</span></li><li><b>95%</b><span>Мобильная аудитория сообщества</span></li></ul><div class="cs-fig vk-cover"><div class="redesign-placeholder" aria-hidden="true"></div></div></header><nav class="cs-nav" aria-label="Разделы кейса"><a href="#s1">01.&nbsp;Исследование</a><a href="#s2">02.&nbsp;Продуктовая проблема</a><a href="#s3">03.&nbsp;JTBD</a><a href="#s4">04.&nbsp;Продуктовая стратегия</a><a href="#s5">05.&nbsp;Пользовательские сценарии</a><a href="#s6">06.&nbsp;UX/UI решения</a><a href="#s7">07.&nbsp;Системный подход</a><a href="#s8">08.&nbsp;Работа с&nbsp;командой</a><a href="#s9">09.&nbsp;Результаты</a></nav>
-<section class="cs-sec redesign-section" id="s1"><div class="cs-side"><h2 class="legal-section-title">01.&nbsp;Исследование</h2></div><div class="cs-body"><p>Облепиха Store — интернет-магазин материалов для&nbsp;творчества с&nbsp;сформированной аудиторией ВКонтакте. Продажи осуществляются через собственный сайт, маркетплейсы и&nbsp;сообщения сообщества</p><p>Для&nbsp;определения потенциала нового канала продаж проанализировала статистику ВКонтакте за&nbsp;2025–2026 годы, данные Shop-Script, существующую бизнес-модель и&nbsp;пользовательские сценарии покупки</p><h3>Аналитика аудитории</h3><div class="redesign-grid"><article><strong>95%</strong><p>Посещения с&nbsp;мобильных устройств</p></article><article><strong>96%</strong><p>Женщины среди пользователей Android</p></article></div><h3>Распределение аудитории по&nbsp;платформам</h3><div class="vk-platforms"><div><div class="vk-bar-label"><span>Android</span><b>74%</b></div><div class="vk-bar"><span style="width:74%"></span></div></div><div><div class="vk-bar-label"><span>iOS</span><b>18%</b></div><div class="vk-bar"><span style="width:18%"></span></div></div><div><div class="vk-bar-label"><span>Мобильная веб-версия</span><b>4,3%</b></div><div class="vk-bar"><span style="width:4.3%"></span></div></div><div><div class="vk-bar-label"><span>Остальные</span><b>3,7%</b></div><div class="vk-bar"><span style="width:3.7%"></span></div></div></div></div><div class="redesign-placeholder" aria-hidden="true"></div><div class="cs-body"><div class="redesign-table"><table><thead><tr><th scope="col">Характеристика</th><th scope="col">Данные</th></tr></thead><tbody><tr><th scope="row">Основная возрастная группа</th><td>35–44&nbsp;года</td></tr><tr><th scope="row">География</th><td>Москва, Санкт-Петербург, Челябинск, Екатеринбург, Самара</td></tr><tr><th scope="row">Целевая аудитория</th><td>Новые и&nbsp;постоянные покупатели</td></tr><tr><th scope="row">Основной способ перехода</th><td>Прямые ссылки</td></tr><tr><th scope="row">Интересы</th><td>Лепка, рукоделие, изготовление изделий ручной работы</td></tr></tbody></table></div><h3>Конкурентный анализ</h3><p>Изучила паттерны мобильного e-commerce и&nbsp;особенности платформы VK Mini Apps по&nbsp;следующим направлениям:</p><ul class="redesign-list"><li>организация каталога и&nbsp;вложенность категорий</li><li>навигация и&nbsp;фильтрация товаров</li><li>структура карточки товара</li><li>оформление заказа и&nbsp;оплата</li><li>использование стандартных компонентов платформы</li></ul><aside class="cs-call"><i>Вывод</i><p>Высокая доля мобильной аудитории и&nbsp;наличие сформированного сообщества ВКонтакте создают предпосылки для&nbsp;развития самостоятельного канала продаж внутри платформы без&nbsp;необходимости разработки отдельного нативного приложения</p></aside></div></section>
-<section class="cs-sec redesign-section" id="s2"><div class="cs-side"><h2 class="legal-section-title">02.&nbsp;Продуктовая проблема</h2></div><div class="cs-body"><p>Бизнес располагает сформированной аудиторией ВКонтакте, но&nbsp;не&nbsp;использует её коммерческий потенциал в&nbsp;полной мере. Для&nbsp;оформления заказа покупатели переходят на&nbsp;основной сайт, маркетплейсы или&nbsp;обращаются в&nbsp;сообщения сообщества</p><div class="redesign-table"><table><thead><tr><th scope="col">Проблема</th><th scope="col">Влияние на&nbsp;бизнес и&nbsp;пользователей</th></tr></thead><tbody><tr><th scope="row">Отсутствие полноценного сценария покупки внутри VK</th><td>Дополнительные переходы между платформами</td></tr><tr><th scope="row">Оформление заказов через сообщения</th><td>Ручная обработка заказов и&nbsp;нагрузка на&nbsp;сотрудников</td></tr><tr><th scope="row">Переход на&nbsp;маркетплейсы</th><td>Зависимость от&nbsp;сторонних каналов продаж</td></tr><tr><th scope="row">Дополнительная авторизация на&nbsp;сайте</th><td>Дополнительные действия при&nbsp;оформлении заказа</td></tr><tr><th scope="row">Ограниченный бюджет бизнеса</th><td>Высокая стоимость разработки нативного приложения</td></tr></tbody></table></div><aside class="cs-call"><i>Цель проекта</i><p>Создать самостоятельный сценарий покупки внутри ВКонтакте, повысить конверсию существующей аудитории и&nbsp;развить дополнительный канал прямых продаж</p></aside></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<section class="cs-sec redesign-section" id="s3"><div class="cs-side"><h2 class="legal-section-title">03.&nbsp;JTBD</h2></div><div class="cs-body"><div class="redesign-table"><table><thead><tr><th scope="col">Пользователь</th><th scope="col">Задача</th><th scope="col">Ожидаемый результат</th></tr></thead><tbody><tr><th scope="row">Новый покупатель</th><td>Когда&nbsp;я вижу интересный товар в&nbsp;публикации, хочу сразу посмотреть его характеристики и&nbsp;купить</td><td>Покупка без&nbsp;перехода на&nbsp;стороннюю платформу</td></tr><tr><th scope="row">Постоянный покупатель</th><td>Когда&nbsp;мне нужны материалы для&nbsp;нового изделия, хочу быстро найти подходящие товары</td><td>Удобный подбор и&nbsp;оформление заказа</td></tr><tr><th scope="row">Владелица магазина</th><td>Когда&nbsp;я продвигаю товары во&nbsp;ВКонтакте, хочу превращать интерес аудитории в&nbsp;покупки</td><td>Рост прямых продаж</td></tr><tr><th scope="row">Сотрудник магазина</th><td>Когда&nbsp;покупатель хочет оформить заказ, хочу получать структурированные данные</td><td>Сокращение ручной обработки заказов</td></tr></tbody></table></div><aside class="cs-call"><i>Основной JTBD</i><p>Когда&nbsp;я нахожу интересный товар во&nbsp;ВКонтакте, я хочу сразу изучить его характеристики, подобрать дополнительные материалы и&nbsp;оформить заказ, не&nbsp;покидая привычную среду</p></aside></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<section class="cs-sec redesign-section" id="s4"><div class="cs-side"><h2 class="legal-section-title">04.&nbsp;Продуктовая стратегия</h2></div><div class="cs-body"><h3>Выбор платформы</h3><p>С&nbsp;учётом аналитики аудитории и&nbsp;финансовых ограничений бизнеса предложила рассмотреть VK Mini Apps как&nbsp;альтернативу разработке отдельного мобильного приложения</p><div class="redesign-table"><table><thead><tr><th scope="col">Критерий</th><th scope="col">Товары VK*</th><th scope="col">Мобильный сайт</th><th scope="col">VK Mini Apps</th><th scope="col">Нативное приложение</th></tr></thead><tbody><tr><th scope="row">Покупка внутри VK</th><td>Ограничена</td><td>Нет</td><td>Предусмотрена</td><td>Нет</td></tr><tr><th scope="row">Гибкость интерфейса</th><td>Низкая</td><td>Высокая</td><td>Высокая</td><td>Высокая</td></tr><tr><th scope="row">Использование профиля VK</th><td>Да</td><td>Зависит от&nbsp;интеграции</td><td>Да</td><td>Зависит от&nbsp;интеграции</td></tr><tr><th scope="row">Установка приложения</th><td>Нет</td><td>Нет</td><td>Нет</td><td>Да</td></tr><tr><th scope="row">Затраты на&nbsp;разработку</th><td>Низкие</td><td>Средние</td><td>Средние</td><td>Высокие</td></tr></tbody></table></div><p>* В&nbsp;рамках существующей конфигурации магазина. Затраты оценивались предварительно</p><aside class="cs-call"><i>Продуктовая гипотеза</i><p>Если предоставить аудитории возможность выбирать товары и&nbsp;оформлять заказы непосредственно внутри ВКонтакте, это позволит снизить барьеры покупки, повысить конверсию и&nbsp;сократить количество заказов через сообщения сообщества</p></aside><h3>Приоритизация функциональности</h3><h3>MVP — основной сценарий покупки</h3><p>Каталог, категории, фильтрация, карточка товара, корзина, оформление заказа, доставка и&nbsp;оплата</p><h3>Дополнительная функциональность</h3><p>Избранное, личный кабинет, история заказов</p><h3>Интеграция и&nbsp;развитие</h3><p>Синхронизация каталога, цен, остатков и&nbsp;заказов с&nbsp;Shop-Script, развитие продуктовой аналитики</p><p>Функциональность повторения предыдущего заказа не&nbsp;вошла в&nbsp;приоритетный сценарий, поскольку покупатели преимущественно подбирают материалы под&nbsp;новые творческие задачи</p></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<section class="cs-sec redesign-section" id="s5"><div class="cs-side"><h2 class="legal-section-title">05.&nbsp;Пользовательские сценарии</h2></div><div class="cs-body"><div class="redesign-grid"><article><h3>AS-IS — существующий сценарий</h3><ol class="redesign-list"><li>Публикация товара ВКонтакте</li><li>Основной сайт</li><li>Сообщения VK</li><li>Маркетплейс</li><li>Выбор и&nbsp;оформление заказа</li></ol></article><article><h3>TO-BE — покупка внутри VK Mini Apps</h3><ol class="redesign-list"><li>Публикация или&nbsp;реклама ВКонтакте</li><li>Прямая ссылка на&nbsp;товар</li><li>Карточка товара в&nbsp;VK Mini Apps</li><li>Добавление товара и&nbsp;продолжение покупок</li><li>Корзина</li><li>Оформление заказа и&nbsp;оплата</li></ol></article></div><h3>Основные сценарии</h3><div class="redesign-table"><table><thead><tr><th scope="col">Сценарий</th><th scope="col">Пользовательский путь</th></tr></thead><tbody><tr><th scope="row">Покупка через каталог</th><td>Каталог → категория → фильтрация → товар → корзина → оформление</td></tr><tr><th scope="row">Покупка из&nbsp;публикации</th><td>Прямая ссылка → карточка товара → корзина → оформление</td></tr><tr><th scope="row">Покупка из&nbsp;избранного</th><td>Избранное → товар → корзина → оформление</td></tr></tbody></table></div><p>Приоритет — сценарий покупки через прямую ссылку, поскольку он позволяет конвертировать интерес к&nbsp;товару непосредственно в&nbsp;покупку внутри ВКонтакте</p></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<section class="cs-sec redesign-section" id="s6"><div class="cs-side"><h2 class="legal-section-title">06.&nbsp;UX/UI решения</h2></div><div class="cs-body"><h3>01. Мобильная информационная архитектура</h3><p>Переработала структуру и&nbsp;вложенность каталога с&nbsp;учётом мобильных паттернов взаимодействия и&nbsp;рекомендаций VKUI</p><p>Основные разделы доступны через нижнюю навигацию, второстепенная функциональность распределена внутри соответствующих разделов</p><h3>Схема нижней навигации</h3><div class="vk-tabs"><span>Каталог</span><span>Избранное</span><span>Корзина</span><span>Профиль</span></div><p>Ценность: быстрый доступ к&nbsp;основным разделам и&nbsp;снижение навигационной нагрузки</p></div><div class="redesign-placeholder" aria-hidden="true"></div><div class="cs-body"><h3>02. Прямой переход к&nbsp;товару</h3><p>Предусмотрела возможность открытия конкретной карточки товара из&nbsp;публикаций, рекламы и&nbsp;прямых ссылок ВКонтакте</p><p>Пользователь может изучить товар, добавить его в&nbsp;корзину и&nbsp;продолжить покупки, не&nbsp;покидая платформу</p><p>Ценность: сокращение пути от&nbsp;возникновения интереса к&nbsp;товару до&nbsp;его добавления в&nbsp;корзину</p></div><div class="redesign-placeholder" aria-hidden="true"></div><div class="cs-body"><h3>03. Карточка товара</h3><p>Сформировала структуру карточки с&nbsp;учётом специфики материалов для&nbsp;творчества:</p><ul class="redesign-list"><li>фотографии и&nbsp;стоимость</li><li>размеры и&nbsp;характеристики</li><li>информация о&nbsp;наличии</li><li>выбор количества</li><li>добавление в&nbsp;корзину и&nbsp;избранное</li></ul><p>Ценность: предоставление информации, необходимой для&nbsp;принятия решения о&nbsp;покупке</p></div><div class="redesign-placeholder" aria-hidden="true"></div><div class="cs-body"><h3>04. Индикатор бесплатной доставки</h3><p>Предусмотрела динамический индикатор, который отображает оставшуюся сумму до&nbsp;получения бесплатной доставки и&nbsp;обновляется при&nbsp;изменении состава корзины</p><div class="vk-delivery"><p>До&nbsp;бесплатной доставки осталось 750&nbsp;₽</p><div class="vk-bar"><span style="width:85%"></span></div><div class="vk-bar-label"><span>4&nbsp;250&nbsp;₽</span><span>5&nbsp;000&nbsp;₽</span></div></div><p>Ценность: прозрачность условий доставки и&nbsp;стимулирование увеличения среднего чека</p></div><div class="redesign-placeholder" aria-hidden="true"></div><div class="cs-body"><h3>05. Упрощённое оформление заказа</h3><p>Спроектировала сценарий оформления заказа с&nbsp;использованием существующего профиля ВКонтакте и&nbsp;возможностью предварительного заполнения доступных пользовательских данных</p><p>Предусмотрела выбор способа доставки, пункта выдачи заказа и&nbsp;оплаты</p><p>Ценность: снижение количества ручных действий при&nbsp;оформлении заказа</p></div><div class="redesign-placeholder" aria-hidden="true"></div><div class="cs-body"><h3>06. Покупка в&nbsp;привычной среде</h3><p>Объединила просмотр товаров, формирование корзины и&nbsp;оформление заказа внутри одной платформы</p><p>Основной сайт сохраняется как&nbsp;самостоятельный канал продаж, а&nbsp;VK Mini Apps дополняет его, предоставляя аудитории сообщества альтернативный способ покупки</p><p>Ценность: превращение интереса к&nbsp;товару, возникшего при&nbsp;просмотре контента ВКонтакте, в&nbsp;покупку внутри той же экосистемы</p></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<section class="cs-sec redesign-section" id="s7"><div class="cs-side"><h2 class="legal-section-title">07.&nbsp;Системный подход</h2></div><div class="cs-body"><h3>Компонентная библиотека</h3><p>В&nbsp;качестве основы интерфейса использовала VKUI — библиотеку стандартных компонентов платформы ВКонтакте</p><p>Отказ от&nbsp;разработки собственной дизайн-системы обусловлен ограниченным бюджетом бизнеса и&nbsp;необходимостью сократить потенциальные затраты на&nbsp;разработку и&nbsp;дальнейшую поддержку продукта</p><h3>Принципы проектирования</h3><ul class="redesign-list"><li>использование стандартных компонентов VKUI</li><li>единые паттерны навигации и&nbsp;взаимодействия</li><li>визуальная согласованность интерфейсов</li><li>переиспользование компонентов</li><li>адаптация под&nbsp;мобильные устройства</li><li>учёт технических ограничений платформы</li></ul><h3>Состояния интерфейса</h3><p>Проработала основные состояния пользовательского сценария, включая успешное оформление заказа и&nbsp;ошибку оплаты</p><h3>Масштабируемость</h3><p>Предусмотрела возможность дальнейшего развития функциональности и&nbsp;интеграции с&nbsp;Shop-Script для&nbsp;централизованного управления каталогом, ценами, остатками и&nbsp;заказами</p></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<section class="cs-sec redesign-section" id="s8"><div class="cs-side"><h2 class="legal-section-title">08.&nbsp;Работа с&nbsp;командой</h2></div><div class="cs-body"><h3>Взаимодействие с&nbsp;бизнесом</h3><p>Инициировала разработку VK Mini Apps на&nbsp;основании аналитики аудитории и&nbsp;бизнес-контекста магазина</p><p>Совместно с&nbsp;владелицей определяла функциональность продукта, согласовывала состав MVP и&nbsp;презентовала проектные решения на&nbsp;каждом этапе</p><h3>Передача в&nbsp;разработку</h3><p>Подготовила и&nbsp;передала разработчикам:</p><ul class="redesign-list"><li>финальные UI-макеты</li><li>интерактивный прототип</li><li>спецификации взаимодействий</li><li>пользовательские сценарии</li><li>состояния интерфейса</li></ul><h3>Работа с&nbsp;ограничениями</h3><p>При проектировании учитывала финансовые ограничения бизнеса, стоимость разработки и&nbsp;дальнейшей поддержки продукта</p><p>Совместно с&nbsp;заказчицей рассматривала варианты подключения оплаты и&nbsp;синхронизации с&nbsp;Shop-Script</p><h3>Дизайн-ревью</h3><p>Проводила дизайн-ревью реализованных интерфейсов, проверяла соответствие проектным решениям и&nbsp;запрашивала у&nbsp;бизнеса данные о&nbsp;продуктовых результатах</p></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<section class="cs-sec redesign-section" id="s9"><div class="cs-side"><h2 class="legal-section-title">09.&nbsp;Результаты</h2></div><div class="cs-body"><h3>UX-тестирование</h3><p>Провела модерируемое юзабилити-тестирование интерактивного прототипа для&nbsp;проверки основного сценария покупки</p><h3>UX-тест</h3><div class="redesign-grid"><article><strong>1 из&nbsp;1</strong><p>Самостоятельно выполнил задачу — без&nbsp;подсказок</p></article></div><h3>Прохождение сценария</h3><p>Участник самостоятельно нашёл товар и&nbsp;завершил сценарий покупки на&nbsp;интерактивном прототипе в&nbsp;течение нескольких минут. Критических затруднений не&nbsp;выявлено, изменения после тестирования не&nbsp;потребовались</p><h3>Продуктовые результаты</h3><div class="redesign-grid"><article><strong>1,3% → 2,1%</strong><p>Конверсия в&nbsp;покупку по&nbsp;данным бизнеса</p></article><article><strong>+61,5%</strong><p>Относительный рост конверсии</p></article></div><h3>Результаты для&nbsp;бизнеса</h3><p>По обратной связи заказчицы:</p><ul class="redesign-list"><li>появились заказы через новый канал продаж — VK Mini Apps</li><li>увеличилось общее количество заказов</li><li>сократилось количество обращений для&nbsp;оформления заказа через сообщения сообщества</li><li>увеличилась доля продаж через мини-приложение</li></ul><h3>Метрики для&nbsp;дальнейшей оценки</h3><div class="redesign-table"><table><thead><tr><th scope="col">Метрика</th><th scope="col">Показатель</th></tr></thead><tbody><tr><th scope="row">Conversion Rate</th><td>Конверсия в&nbsp;покупку</td></tr><tr><th scope="row">AOV</th><td>Средний чек</td></tr><tr><th scope="row">Checkout Completion Rate</th><td>Доля завершённых оформлений заказа</td></tr><tr><th scope="row">VK Mini Apps Revenue Share</th><td>Доля мини-приложения в&nbsp;общем обороте магазина</td></tr></tbody></table></div></div><div class="redesign-placeholder" aria-hidden="true"></div></section>
-<footer class="badge badge-contact" id="contact">
+<main class="project cs vk-case">
+<header class="cs-hero">
+<h1>Облепиха Store — магазин в VK Mini Apps</h1>
+<p class="cs-lead">Покупатель видел в публикации ВКонтакте инструмент для лепки, а на сайте ему приходилось искать этот товар заново. Я спроектировала магазин в VK Mini Apps, где из поста можно сразу открыть нужный товар и оформить заказ</p>
+<figure class="mn-viz" id="vk-entry" data-ink="sky"><ol class="vk-path" role="list"><li>Публикация или реклама</li><li>Карточка товара по прямой ссылке</li><li>Корзина</li><li>Оформление и оплата</li>
+</ol></figure>
+<div class="vk-metrics">
+<div><strong>1,3% → 2,1%</strong><span>Пример расчёта конверсии в покупку</span>
+</div>
+<div><strong>95%</strong><span>Посещений сообщества с мобильных устройств</span>
+</div>
+<div><strong>1 из 1</strong><span>Участник UX‑теста прошёл сценарий без подсказок</span>
+</div>
+</div>
+
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-00" id="maket-06-01">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-20 -20h16v16h-16z M4 -20h16v16h-16z M-20 4h16v16h-16z M4 4h16v16h-16z" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Магазин «Облепиха» во ВКонтакте</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/01.png" alt="Магазин «Облепиха» во ВКонтакте">
+</span>
+</header>
+<nav class="cs-nav" aria-label="Разделы кейса"><a href="#problem">Проблема</a><a href="#research">Аудитория</a><a href="#strategy">Платформа</a><a href="#logic">Сценарии</a><a href="#solution">Решения</a><a href="#system">Разработка</a><a href="#results">Результаты</a><a href="#next">Дальше</a></nav>
+<section class="cs-sec" id="problem">
+<div class="mn-copy">
+<div class="cs-side">
+<p class="cs-label">01 · Проблема</p><h2>Почему я начала с публикации</h2>
+</div>
+<div class="cs-body">
+<p>У магазина уже были сайт, маркетплейсы и активное сообщество. Если покупатель хотел уточнить детали и заказать товар прямо во ВКонтакте, он писал в сообщения. Сотрудник вручную собирал данные заказа. Я предложила дать покупателю возможность оформить заказ прямо из публикации</p>
+<dl class="vk-facts">
+<div><dt>Задача</dt><dd>Создать самостоятельный канал прямых продаж внутри ВКонтакте и повысить конверсию существующей аудитории</dd>
+</div>
+<div><dt>Роль</dt><dd>UX/UI‑дизайнер в e‑commerce, B2C</dd>
+</div>
+<div><dt>Вклад</dt><dd>Я изучила аналитику, вместе с владелицей выбрала платформу и состав первой версии, спроектировала интерфейс, проверила прототип и провела дизайн‑ревью</dd>
+</div>
+</dl>
+<table class="vk-table">
+<caption>Где усложнялась покупка</caption>
+<thead>
+<tr><th scope="col">Ограничение</th><th scope="col">Последствие</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Покупка за пределами VK</th><td data-heading="Последствие">Дополнительные переходы между платформами</td>
+</tr>
+<tr><th scope="row">Заказы через сообщения</th><td data-heading="Последствие">Ручная обработка и нагрузка на сотрудников</td>
+</tr>
+<tr><th scope="row">Продажи на маркетплейсах</th><td data-heading="Последствие">Зависимость от сторонних каналов</td>
+</tr>
+<tr><th scope="row">Авторизация на сайте</th><td data-heading="Последствие">Дополнительное действие при оформлении</td>
+</tr>
+<tr><th scope="row">Ограниченный бюджет</th><td data-heading="Последствие">Высокая стоимость отдельного нативного приложения</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<figure class="mn-viz" id="vk-route" data-ink="violet"><div class="mn-duo"><div class="mn-tile"><b><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M12 6v6l4 2"/></svg>Через каталог</b><div class="mn-walk"><span>Найти каталог</span><span>Выбрать категорию</span><span>Найти товар из поста</span><span>Открыть карточку</span></div></div><div class="mn-tile mn-hot"><b><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M8 12l3 3 6-6"/></svg>По прямой ссылке</b><div class="mn-walk"><span>Перейти по ссылке в посте</span><span>Проверить товар в карточке</span></div></div></div></figure>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-01" id="maket-06-02">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-22 -17h44v29h-27l-10 9v-9h-7z M-11 -6h22 M-11 2h15" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Публикация с товаром в сообществе</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/02.png" alt="Публикация с товаром в сообществе">
+</span>
+</section>
+<section class="cs-sec" id="research">
+<div class="mn-copy">
+<div class="cs-side">
+<p class="cs-label">02 · Исследование</p><h2>Как покупатели приходят в магазин</h2>
+</div>
+<div class="cs-body">
+<p>Я изучила статистику сообщества за 2025–2026 годы и данные Shop‑Script. Большинство посещений сообщества приходилось на телефоны, а в магазин часто переходили по прямым ссылкам. Поэтому я начала с мобильной карточки товара</p>
+</div>
+</div><figure class="mn-viz" id="mobile-share" data-ink="sky"><div class="mn-ring"><div class="mn-donut" style="--fill:95%"><strong>95%</strong></div><div><b>Посещения с мобильных устройств</b><span class="mn-sub">Покупатель мог перейти из публикации сразу к товару, минуя главную страницу магазина</span></div></div></figure><figure class="mn-viz" id="vk-devices" aria-label="Посещения по устройствам" data-ink="sky">
+
+<ul role="list" class="vk-bars"><li><span>Android</span><span class="vk-bar" aria-hidden="true"><i style="width:74%"></i></span><b>74%</b></li><li><span>iOS</span><span class="vk-bar" aria-hidden="true"><i style="width:18%"></i></span><b>18%</b></li><li><span>Мобильная веб-версия</span><span class="vk-bar" aria-hidden="true"><i style="width:4.3%"></i></span><b>4,3%</b></li><li><span>Остальные</span><span class="vk-bar" aria-hidden="true"><i style="width:3.7%"></i></span><b>3,7%</b></li>
+</ul>
+<p class="mn-sub">Среди пользователей Android 96% — женщины</p>
+</figure>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-02" id="maket-06-03">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-23 20h46 M-15 10v-14 M0 10v-30 M15 10v-20"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Статистика посещений сообщества</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/03.png" alt="Статистика посещений сообщества">
+</span>
+<div class="mn-copy">
+<div class="cs-side"><h2>Кто выбирает материалы в VK</h2></div>
+<div class="cs-body">
+<dl class="vk-facts">
+<div><dt>Возраст</dt><dd>Основная группа — 35–44 года</dd>
+</div>
+<div><dt>География</dt><dd>Москва, Санкт-Петербург, Челябинск, Екатеринбург, Самара</dd>
+</div>
+<div><dt>Аудитория</dt><dd>Новые и постоянные покупатели, которые занимаются лепкой, рукоделием и изготовлением изделий ручной работы</dd>
+</div>
+</dl>
+<article>
+<h3>Что важно показать при первом переходе</h3>
+<p>Я сравнила мобильные каталоги, фильтры и оформление заказа с возможностями VKUI. Если первая страница, которую видит человек, — карточка, то прямо здесь ему нужно понять размер, наличие и цену товара, а затем решить, брать его или продолжить подбор</p>
+</article>
+<article>
+<h3>Что нужно покупателям и команде</h3>
+<p>Один и тот же переход из поста решает разные задачи. Новому покупателю важно разобраться, что за инструмент перед ним. Постоянному — быстро собрать материалы для следующей работы</p>
+<dl class="vk-facts">
+<div><dt>Новый покупатель</dt><dd>Посмотреть характеристики товара из публикации и сразу купить его в VK</dd>
+</div>
+<div><dt>Постоянный покупатель</dt><dd>Быстро подобрать материалы для нового изделия и оформить заказ</dd>
+</div>
+<div><dt>Владелица магазина</dt><dd>Превратить интерес к публикациям в прямые продажи</dd>
+</div>
+<div><dt>Сотрудник магазина</dt><dd>Получать структурированные данные заказа и сократить ручную обработку</dd>
+</div>
+</dl>
+</article>
+</div>
+</div>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-03" id="maket-06-04">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M9 -9a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M-18 19a18 14 0 0 1 36 0" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Сценарии новых и постоянных покупателей</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/04.png" alt="Сценарии новых и постоянных покупателей">
+</span>
+</section>
+<section class="cs-sec" id="strategy">
+<div class="mn-copy">
+<div class="cs-side">
+<p class="cs-label">03 · Выбор платформы</p><h2>Почему выбрали VK Mini Apps</h2>
+</div>
+<div class="cs-body">
+<p>Я сравнила 4 способа открыть магазин. У сайта уже был каталог, но покупателю приходилось выходить из VK. Для отдельного приложения понадобились бы бюджет на разработку и ещё один шаг для покупателя — установка</p>
+<p>В разделе «Товары VK» у нас было меньше свободы в оформлении заказа. Вместе с владелицей мы выбрали VK Mini Apps. Так я могла спроектировать свой путь от карточки до оплаты и использовать доступные данные профиля VK</p>
+<table class="vk-table">
+<caption>Покупка внутри VK и затраты</caption>
+<thead>
+<tr><th scope="col">Формат</th><th scope="col">Покупка внутри VK</th><th scope="col">Затраты</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Товары VK</th><td data-heading="Покупка внутри VK">Ограничена</td><td data-heading="Затраты">Низкие</td>
+</tr>
+<tr><th scope="row">Мобильный сайт</th><td data-heading="Покупка внутри VK">Нет</td><td data-heading="Затраты">Средние</td>
+</tr>
+<tr><th scope="row">VK Mini Apps</th><td data-heading="Покупка внутри VK">Предусмотрена</td><td data-heading="Затраты">Средние</td>
+</tr>
+<tr><th scope="row">Нативное приложение</th><td data-heading="Покупка внутри VK">Нет</td><td data-heading="Затраты">Высокие</td>
+</tr>
+</tbody>
+</table>
+<table class="vk-table">
+<caption>Гибкость интерфейса, профиль и установка</caption>
+<thead>
+<tr><th scope="col">Формат</th><th scope="col">Гибкость</th><th scope="col">Профиль VK</th><th scope="col">Установка</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Товары VK</th><td data-heading="Гибкость">Низкая</td><td data-heading="Профиль VK">Да</td><td data-heading="Установка">Нет</td>
+</tr>
+<tr><th scope="row">Мобильный сайт</th><td data-heading="Гибкость">Высокая</td><td data-heading="Профиль VK">Зависит от интеграции</td><td data-heading="Установка">Нет</td>
+</tr>
+<tr><th scope="row">VK Mini Apps</th><td data-heading="Гибкость">Высокая</td><td data-heading="Профиль VK">Да</td><td data-heading="Установка">Нет</td>
+</tr>
+<tr><th scope="row">Нативное приложение</th><td data-heading="Гибкость">Высокая</td><td data-heading="Профиль VK">Зависит от интеграции</td><td data-heading="Установка">Да</td>
+</tr>
+</tbody>
+</table>
+<p class="vk-note">«Товары VK» оценивала в существующей конфигурации магазина. Затраты — предварительная оценка</p>
+<article>
+<h3>Какую идею я хотела проверить</h3>
+<p>Если открыть товар прямо из публикации и дать возможность оплатить его внутри VK, больше покупателей смогут завершить заказ самостоятельно. Я ожидала, что при этом сотрудникам придётся реже оформлять покупки через сообщения</p>
+</article>
+<article>
+<h3>Что мы выбрали для первой версии</h3>
+<dl class="vk-facts">
+<div><dt>Основной сценарий</dt><dd>Каталог, категории, фильтры, карточка товара, корзина, оформление, доставка и оплата</dd>
+</div>
+<div><dt>Дополнительные функции</dt><dd>Избранное, личный кабинет и история заказов</dd>
+</div>
+<div><dt>Интеграция и развитие</dt><dd>Синхронизация каталога, цен, остатков и заказов с Shop-Script, развитие продуктовой аналитики</dd>
+</div>
+</dl>
+<h3>Почему в приоритете покупка из поста</h3>
+<p>В раннем варианте я проработала повтор заказа в 2 шага из истории покупок. Он удобен, когда мастеру нужны те же материалы в том же составе</p>
+<p>Для нового изделия мастер часто собирает другой набор. Поэтому приоритет мы с владелицей отдали покупке из публикации, а историю заказов оставили в профиле</p>
+</article>
+</div>
+</div>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-04" id="maket-06-05">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-23 -18h46v36h-46z M-23 -7h46 M-12 0h10 M-12 8h21 M14 -13h1" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Магазин внутри VK Mini Apps</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/05.png" alt="Магазин внутри VK Mini Apps">
+</span>
+</section>
+<section class="cs-sec" id="logic">
+<div class="mn-copy">
+<div class="cs-side">
+<p class="cs-label">04 · Сценарии</p><h2>Куда ведёт ссылка из публикации</h2>
+</div>
+<div class="cs-body">
+<p>Если в публикации показан конкретный инструмент, я веду покупателя прямо к нему. Если мастер пока только выбирает материалы, он может начать с каталога или вернуться к тому, что сохранил в избранном</p>
+</div>
+</div><div class="vk-comparison">
+<div>
+<h3>Было</h3>
+<ol class="vk-path" role="list"><li>Публикация ВКонтакте</li>
+<li>Сайт, сообщения сообщества или маркетплейс</li>
+<li>Выбор товара или обсуждение заказа</li><li>Оформление заказа</li></ol>
+</div>
+<div>
+<h3>В мини-приложении</h3>
+<ol class="vk-path" role="list"><li>Публикация или реклама ВКонтакте</li><li>Карточка товара по прямой ссылке</li><li>Добавление товара в корзину</li><li>Оформление и оплата в VK Mini Apps</li>
+</ol>
+</div>
+</div><div class="mn-more">
+<h3>Другие точки входа</h3>
+<div class="vk-comparison">
+<div>
+<h4>Из каталога</h4>
+<ol class="vk-path" role="list"><li>Каталог</li><li>Категория и фильтры</li><li>Карточка товара</li><li>Корзина и оформление</li>
+</ol>
+</div>
+<div>
+<h4>Из избранного</h4>
+<ol class="vk-path" role="list"><li>Избранное</li><li>Карточка товара</li><li>Корзина и оформление</li>
+</ol>
+</div>
+</div>
+</div>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-05" id="maket-06-06">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-5 -6l10-10a10 10 0 0 1 14 14l-10 10 M5 6l-10 10a10 10 0 0 1-14-14l10-10 M-9 9l18-18" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Переход из публикации в карточку товара</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/06.png" alt="Переход из публикации в карточку товара">
+</span>
+</section>
+<section class="cs-sec" id="solution">
+<div class="mn-copy">
+<div class="cs-side">
+<p class="cs-label">05 · Решения</p><h2>От выбора товара до корзины</h2>
+</div>
+<div class="cs-body">
+<article>
+<h3>Каталог и нижняя навигация</h3>
+<p>Я вынесла в нижнее меню разделы, между которыми покупатель переходит, пока собирает заказ. Фильтры оставила в каталоге, а историю заказов — в профиле</p>
+
+<p>Например, мастер может отложить один инструмент в избранное, посмотреть другие варианты и вернуться к нему без повторного поиска</p>
+</article><article>
+<h3>Что видно в карточке товара</h3>
+<ul class="vk-list" role="list"><li>Фотографии и цена</li><li>Размеры и характеристики</li><li>Информация о наличии</li><li>Выбор количества</li><li>Добавление в корзину или избранное</li>
+</ul>
+<p>В публикации покупатель уже видел готовую работу. Теперь ему нужно сверить размер инструмента, проверить наличие и выбрать количество. Всё это я собрала на одном экране</p>
+
+</article>
+</div>
+</div><figure class="mn-viz" id="vk-nav" aria-label="Разделы магазина" data-ink="sky"><ul class="vk-tabs" role="list"><li>Каталог</li><li>Избранное</li><li>Корзина</li><li>Профиль</li>
+</ul></figure><span class="mn-frame" data-kind="vk" data-mockup="vk-1" id="maket-06-07">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-14 -25h28q5 0 5 5v40q0 5-5 5h-28q-5 0-5-5v-40q0-5 5-5z M-5 -19h10 M-3 19h6 M-10 -6l20 6-20 8 4-8z" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Карточка товара в VK Mini Apps</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/07.png" alt="Карточка товара в VK Mini Apps">
+</span>
+<div class="mn-copy">
+<div class="cs-side"><h2>Стоимость доставки</h2></div>
+<div class="cs-body">
+<article>
+
+<p>Я показала, сколько нужно добавить к заказу, чтобы получить бесплатную доставку. При изменении количества товаров сумма пересчитывается</p>
+
+
+</article>
+</div>
+</div><figure class="vk-delivery">
+<div><strong>В условном примере до бесплатной доставки осталось 450 ₽</strong><progress value="2550" max="3000" aria-label="Сумма корзины относительно порога бесплатной доставки"></progress>
+<div class="vk-progress-labels"><span>2 550 ₽</span><span>3 000 ₽</span>
+</div>
+</div>
+</figure>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-07" id="maket-06-08">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-24 -18h6l7 26h28l6-19h-39 M-6 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M16 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Пересчёт суммы до бесплатной доставки</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/08.png" alt="Пересчёт суммы до бесплатной доставки">
+</span>
+<div class="mn-copy">
+<div class="cs-side"><h2>Как оформить заказ</h2></div>
+<div class="cs-body">
+<article>
+
+<p>Доступные данные я предложила подставлять из профиля VK. Покупателю остаётся проверить их, выбрать доставку и способ оплаты</p>
+
+<dl class="vk-facts">
+<div><dt>Заказ оформлен</dt><dd>Покупатель видит подтверждение заказа</dd>
+</div>
+<div><dt>Ошибка оплаты</dt><dd>Покупатель видит, что платёж не прошёл</dd>
+</div>
+</dl>
+
+</article>
+</div>
+</div><figure class="mn-viz" id="vk-checkout" data-ink="sky"><ol class="vk-path" role="list"><li>Проверить данные</li><li>Выбрать доставку и пункт выдачи</li><li>Выбрать способ оплаты</li>
+</ol></figure><span class="mn-frame" data-kind="vk" data-mockup="vk-2" id="maket-06-09">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-29 -20h9l6 28h31l7-19h-41 M-12 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M9 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Выбор доставки и оплата</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/09.png" alt="Выбор доставки и оплата">
+</span>
+<div class="mn-copy">
+<div class="cs-side"><h2>Какие изменения мы ожидали</h2></div>
+<div class="cs-body">
+<article>
+
+<table class="vk-table">
+<caption>Проблема → решение → ожидаемый эффект</caption>
+<thead>
+<tr><th scope="col">Проблема</th><th scope="col">Решение</th><th scope="col">Ожидаемый эффект</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">После публикации нужно сменить площадку</th><td data-heading="Решение">Прямая ссылка на карточку и покупка внутри VK</td><td data-heading="Ожидаемый эффект">Короче путь от интереса к покупке</td>
+</tr>
+<tr><th scope="row">Данные приходится вводить вручную</th><td data-heading="Решение">Доступные данные из профиля VK</td><td data-heading="Ожидаемый эффект">Меньше ручных действий при оформлении</td>
+</tr>
+<tr><th scope="row">Заказы из сообщений обрабатывают сотрудники</th><td data-heading="Решение">Оформление внутри мини-приложения</td><td data-heading="Ожидаемый эффект">Меньше заказов через сообщения</td>
+</tr>
+</tbody>
+</table>
+<p>Основной сайт продолжает работать как самостоятельный канал продаж. Мини-приложение добавляет способ покупки для аудитории сообщества</p>
+</article>
+</div>
+</div>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-09" id="maket-06-10">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-24 -16h48v32h-48z M-24 -5h48 M-15 7h10" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Данные покупателя при оформлении заказа</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/10.png" alt="Данные покупателя при оформлении заказа">
+</span>
+</section>
+<section class="cs-sec" id="system">
+<div class="mn-copy">
+<div class="cs-side">
+<p class="cs-label">06 · Разработка</p><h2>Как подготовила проект к разработке</h2>
+</div>
+<div class="cs-body">
+<article>
+<h3>Компоненты VKUI</h3>
+<p>Чтобы уложиться в бюджет, я взяла за основу библиотеку VKUI. Для навигации и типовых действий подошли готовые компоненты. Отдельно я описала то, что зависело от магазина, — выбор вариантов товара, расчёт доставки и состояния заказа</p>
+<ul class="vk-list" role="list"><li>Единые паттерны навигации и взаимодействия</li><li>Визуальная согласованность и переиспользование компонентов</li><li>Адаптация под мобильные устройства и ограничения платформы</li>
+</ul>
+</article>
+<article>
+<h3>Работа с владелицей и разработчиками</h3>
+<p>Вместе с владелицей я определила состав первой версии. С разработчиками обсудила, как подключить оплату и синхронизировать цены, остатки и заказы с Shop‑Script. Если в публикации осталась ссылка на товар, для покупателя особенно важно видеть его актуальную доступность</p>
+
+<p>Я передала макеты, интерактивный прототип и описание действий на каждом шаге, включая успешную оплату и ошибку. На дизайн‑ревью сверила реализованные экраны с макетами</p>
+</article>
+</div>
+</div>
+<figure class="mn-viz" id="vk-delivery-path" data-ink="sky"><ol class="vk-path" role="list"><li>Согласование MVP</li><li>Передача материалов</li><li>Дизайн‑ревью реализации</li><li>Запрос продуктовых данных</li>
+</ol></figure>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-10" id="maket-06-11">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-20 -20h16v16h-16z M4 -20h16v16h-16z M-20 4h16v16h-16z M4 4h16v16h-16z" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Компоненты VKUI и их состояния</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/11.png" alt="Компоненты VKUI и их состояния">
+</span>
+</section>
+<section class="cs-sec" id="results">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">07 · Результаты</p><h2>Что получилось у покупателя и магазина</h2></div>
+<div class="cs-body"><article>
+<h3>Модерируемый UX‑тест прототипа</h3>
+<div class="vk-metrics">
+<div><strong>1 из 1</strong><span>Участник нашёл товар и завершил покупку без подсказок</span>
+</div>
+</div>
+<p>Участник прошёл весь путь за несколько минут. В этой сессии я не увидела препятствий для оформления заказа</p>
+</article><article>
+<h3>Что отметила владелица магазина</h3>
+<ul class="vk-list" role="list"><li>Появились заказы через VK Mini Apps</li><li>Общее количество заказов увеличилось</li><li>Обращений для оформления через сообщения стало меньше</li><li>Доля продаж через мини-приложение увеличилась</li>
+</ul>
+</article></div>
+</div>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-11" id="maket-06-12">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-17 -18h34v39h-34z M-8 -21h16v7h-16z M-8 3l6 6 10-12" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Оформление заказа в прототипе</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/12.png" alt="Оформление заказа в прототипе">
+</span>
+</section>
+<section class="cs-sec" id="next">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">08 · Что дальше</p><h2>Где покупатель останавливается</h2></div>
+<div class="cs-body"><p>На первой проверке с прототипом работал 1 участник. Дальше я бы проверила покупку с телефона у новых посетителей, которые переходят по ссылке из публикации</p><p>Чтобы оценить покупку из публикации, я бы отдельно посмотрела, сколько людей открыли карточку по ссылке, добавили товар в корзину и оплатили заказ. Так можно увидеть, на каком шаге покупатели останавливаются, и выбрать сценарий для следующей проверки</p><article>
+<h3>Как сравнить конверсию в покупку</h3>
+<p>Для сравнения я бы взяла одинаковые по длине периоды и посчитала долю уникальных посетителей магазина, которые оплатили заказ. На примере ниже видно, как отличается изменение в процентных пунктах от относительного роста</p>
+<div class="vk-metrics">
+<div><strong>1,3% → 2,1%</strong><span>Условный пример расчёта</span>
+</div>
+<div><strong>+0,8 п.п.</strong><span>Абсолютный прирост</span>
+</div>
+<div><strong>+61,5%</strong><span>Относительный рост</span>
+</div>
+</div>
+</article><article>
+<h3>Что отслеживать дальше</h3>
+<table class="vk-table">
+<caption>Метрики развития канала</caption>
+<thead>
+<tr><th scope="col">Метрика</th><th scope="col">Что показывает</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Conversion Rate</th><td data-heading="Что показывает">Конверсия в покупку</td>
+</tr>
+<tr><th scope="row">AOV</th><td data-heading="Что показывает">Средний чек</td>
+</tr>
+<tr><th scope="row">Checkout Completion Rate</th><td data-heading="Что показывает">Доля завершённых оформлений заказа</td>
+</tr>
+<tr><th scope="row">VK Mini Apps Revenue Share</th><td data-heading="Что показывает">Доля мини-приложения в общем обороте магазина</td>
+</tr>
+</tbody>
+</table>
+</article></div>
+</div>
+<span class="mn-frame" data-kind="vk" data-mockup="vk-block-12" id="maket-06-13">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-23 20h46 M-15 10v-14 M0 10v-30 M15 10v-20"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Этапы покупки для проверки конверсии</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/06-vk/13.png" alt="Этапы покупки для проверки конверсии">
+</span>
+</section><footer class="badge badge-contact" id="contact">
   <div class="badge-in">
     <div class="id">
-      <img class="avatar" src="../assets/img/marina-portrait.png?v=2" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
+      <img class="avatar" src="../assets/img/marina-violet.png" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
       <div class="id-text">
         <p class="who">Марина Ноготкова</p>
-        <p class="role">UX/UI-дизайнер<span class="nw"></span></p>
+        <p class="role">UX/UI‑дизайнер<span class="nw"></span></p>
       </div>
     </div>
     <div class="actions">
       <a class="btn" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-      <a class="btn btn-ghost" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <a class="btn btn-ghost" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <a class="btn-round" href="mailto:marina_designer@inbox.ru" aria-label="Написать на почту"><b>@</b></a>
-          <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div>
-    
   </div>
 </footer>
 </main>
 <script>(function(){var links=[].slice.call(document.querySelectorAll('.cs-nav a')),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.setAttribute('aria-current','true');var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}}})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.cs-sec').forEach(function(s){io.observe(s)})})();</script>
 <script src="../assets/cursor.js?v=standard-2" defer></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61312680c061f7f',t:'MTc5NTgwMjg0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61312680c061f7f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script defer src="../assets/marina-diagrams.js?v=contacts-2"></script>
+</body>
 </html>

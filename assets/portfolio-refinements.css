@@ -62,15 +62,100 @@
  .folder-hero .badge-hero::after { left: 152px; right: 28px; }
 }
 
-/* Approved hero variant 2c */
-.home .badge-hero .hero-main{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
-.home .badge-hero .id{display:flex;gap:16px;justify-content:flex-start;align-self:flex-start}
-.home .badge-hero .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover}
-.home .badge-hero .id-text{text-align:left}
-.home .badge-hero h1{margin:36px 0 0;font-size:52px;line-height:1.15;text-align:left}
-.home .badge-hero .lead{max-width:720px;margin:20px 0 0;text-align:left;font-size:19px;line-height:1.5}
-.home .badge-hero .actions{align-self:flex-start;justify-content:flex-start;gap:8px;flex-wrap:wrap}
-.home .badge-hero .btn{font-size:16px;padding-left:20px}
-.home .badge-hero .btn i{width:44px;height:44px}
-.home .badge-hero .btn-round{width:56px;height:56px}
-@media(max-width:760px){.home .badge-hero h1{font-size:32px}.home .badge-hero .lead{font-size:19px}}
+/* Home — profile and project results */
+.dock[hidden] { display:none }
+.home .folder-hero .lanyard { height:clamp(60px,9svh,96px) }
+.home .badge-hero { width:1200px; padding-top:18px }
+.home .badge-hero .badge-in {
+  display:grid;
+  grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);
+  gap:clamp(52px,6vw,84px);
+  padding:clamp(48px,5vw,72px) clamp(38px,4.3vw,58px);
+  border-radius:40px;
+}
+.profile-copy { align-self:center }
+.profile-id { display:flex; align-items:center; gap:clamp(16px,1.6vw,24px) }
+.profile-id .avatar { width:clamp(84px,8.2vw,104px); height:auto; object-fit:contain; margin:0; background:#251e37 }
+.profile-id h1 { margin:0; font-size:clamp(34px,3.72vw,48px); line-height:1.1; font-weight:620; letter-spacing:-.045em }
+.profile-role { font-size:clamp(18px,1.65vw,22px); margin-top:10px; line-height:1.25; color:#c7adff; letter-spacing:-.025em }
+.profile-role span { padding-inline:.17em }
+.profile-copy .lead { margin:30px 0 0; font-size:clamp(17px,1.48vw,19px); line-height:1.53; letter-spacing:-.015em; color:#c5c2d0; text-wrap:balance }
+.profile-copy .actions { margin-top:36px; flex-direction:row; align-items:center; gap:10px }
+.profile-copy .btn { height:54px; padding:0 5px 0 20px; gap:16px; font-size:16px; font-weight:500; white-space:nowrap }
+.profile-copy .btn i { width:44px; height:44px }
+.profile-copy .btn-round { width:54px; height:54px }
+.profile-results {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(24px,3vw,48px);
+  align-self:center;
+}
+.profile-results li { display:grid; align-content:start; gap:12px; padding:32px 0 8px }
+.profile-results li:nth-child(-n+2) { border-bottom:1px solid #34313f; padding:8px 0 32px }
+.profile-results b { font-weight:550; font-size:clamp(34px,3.45vw,46px); letter-spacing:-.045em; line-height:1.12 }
+.profile-results span { color:#bbb7ca; font-size:clamp(15px,1.3vw,17px); line-height:1.4; max-width:17ch; text-wrap:balance }
+@media (max-width:1050px) {
+  .home .badge-hero .badge-in { grid-template-columns:1fr; gap:40px; padding:40px }
+  .profile-results { grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; border-top:1px solid #34313f; padding-top:32px }
+  .profile-results li,.profile-results li:nth-child(-n+2) { padding:0; border:none; gap:10px }
+  .profile-results b { font-size:clamp(30px,3.6vw,36px) }
+  .profile-id h1 { font-size:clamp(36px,5vw,48px) }
+  .profile-copy .lead { max-width:64ch; margin-top:24px; font-size:18px }
+  .profile-copy .actions { margin-top:28px }
+}
+@media (max-width:760px) {
+  .home .folder-hero .lanyard { height:44px }
+  .home .badge-hero { padding-top:12px }
+  .home .badge-hero .badge-in { padding:30px clamp(18px,5vw,32px); border-radius:32px; gap:30px }
+  .profile-results { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 16px; padding-top:28px }
+  .profile-results span { font-size:15px }
+  .profile-id { gap:14px }
+  .profile-id .avatar { width:clamp(74px,20vw,88px) }
+  .profile-id h1 { font-size:clamp(27px,5.6vw,36px) }
+  .profile-role { font-size:clamp(14px,3.75vw,18px); margin-top:7px }
+  .profile-copy .lead { margin-top:22px; font-size:16px; line-height:1.52 }
+  .profile-copy .actions { margin-top:24px; gap:8px!important }
+  .profile-copy .btn { gap:10px; height:48px; padding:0 4px 0 16px; font-size:15px }
+  .profile-copy .btn i { width:40px; height:40px }
+  .profile-copy .btn-round { width:48px; height:48px }
+}
+@media (max-width:525px) {
+  .profile-id h1 { font-size:clamp(27px,7.9vw,36px); max-width:7em; line-height:1.03 }
+  .profile-copy .action-prefix,.profile-copy .btn i { display:none }
+  .profile-copy .btn { justify-content:center; padding:0 6px; flex:1 }
+  .profile-copy .btn:first-child { flex:1.25 }
+  .profile-results b { font-size:clamp(24px,7.4vw,32px) }
+  .profile-results span { font-size:14px }
+}
+@media (max-width:374px) {
+  .home .badge-hero .badge-in { padding:24px 14px; gap:24px }
+  .profile-id .avatar { width:64px }
+  .profile-id { gap:10px }
+  .profile-role { font-size:13px }
+  .profile-role span { padding:0 }
+  .profile-results { gap:22px 12px; padding-top:22px }
+  .profile-copy .btn { font-size:14px }
+}
+@media (min-width:1051px) and (max-height:780px) {
+  .home .home-intro ~ .concepts { margin-top:clamp(96px,14svh,110px) }
+}
+
+/* Keep each design decision with the title it explains. */
+.home .case-summary {
+  margin-top:14px;
+  color:#ccc8d9;
+  font-size:clamp(15px,1.28vw,17px);
+  line-height:1.5;
+  letter-spacing:-.015em;
+  text-wrap:pretty;
+}
+.home .case-info .case-ms:has(> :last-child:nth-child(2)) {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.home .case-m span { text-wrap:pretty }
+@media(max-width:370px) {
+  .home .case-info .case-ms { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+
+.profile-copy .actions{flex-wrap:wrap}
+@media(max-width:410px){.profile-copy .actions{display:grid;grid-template-columns:1fr 1fr;justify-items:center}.profile-copy .actions .btn{width:100%}.profile-copy .btn-round:first-of-type{justify-self:end}.profile-copy .actions a:nth-child(3){justify-self:end}.profile-copy .actions a:nth-child(4){justify-self:start}}

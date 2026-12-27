@@ -1,0 +1,61 @@
+/* Project-specific illustrations for the working copy. */
+.mn-frame {
+  --tone:#bc9fff;
+  color:var(--tone);
+  display:grid; place-content:center; justify-items:center;
+  text-align:center; min-width:0; width:100%; margin:0;
+  background:radial-gradient(ellipse at 50% 39%,color-mix(in srgb,var(--tone) 12%,transparent),transparent 72%),color-mix(in srgb,var(--tone) 6%,#17151f);
+  padding:clamp(22px,3vw,44px) 18px;
+  border:0; border-radius:clamp(18px,2.3vw,32px);box-shadow:none;
+  container-type:inline-size; overflow:hidden; line-height:1.35;
+}
+.mn-frame[data-kind=store]{--tone:#ffba80}
+.mn-frame[data-kind=lease]{--tone:#94c9ff}
+.mn-frame[data-kind=claim]{--tone:#f7a1b6}
+.mn-frame[data-kind=kit]{--tone:#86e2c6}
+.mn-frame[data-kind=vk]{--tone:#a5baff}
+.mn-frame .mn-sketch{display:block;width:clamp(120px,44cqw,245px);height:auto;max-width:100%;margin:0 auto clamp(12px,3cqw,22px)}
+.mn-frame .mn-scope{font-size:clamp(13px,2.6cqw,15px);font-weight:500;letter-spacing:.005em;color:var(--tone);margin:0}
+.mn-frame .mn-screen{display:block;font-weight:550;font-size:clamp(17px,4.1cqw,25px);letter-spacing:-.025em;color:#f5f1fb;max-width:28ch;line-height:1.25;margin-top:6px;text-wrap:balance}
+.project.cs .cs-body .mn-frame {margin-top:clamp(26px,3vw,44px);min-height:clamp(240px,30vw,380px)}
+.project.cs .cs-body .mn-frame .mn-sketch{width:clamp(108px,32cqw,190px)}
+.project.cs .cs-hero .mn-frame {margin-top:var(--mn-break);min-height:clamp(280px,32vw,435px)}
+.project.cs .cs-body .mn-frame+p {margin-top:32px}
+.project.cs .mn-frame,.project.cs .cs-side [id] {scroll-margin-top:115px}
+.project.cs .cs-side .old-position {position:absolute;top:0}
+.project.cs .cs-body .mn-viz:first-child {margin-top:0}
+.home .cases[data-v="3"] .case-cover.mn-frame {align-self:stretch;height:auto;aspect-ratio:auto}
+@media(max-width:760px){
+  .home .cases[data-v="3"] .case-cover.mn-frame{min-height:210px;aspect-ratio:1.65}
+  .home .cases[data-v="3"] .case-cover.mn-frame .mn-sketch{width:clamp(110px,37cqw,195px)}
+  .project.cs .cs-hero .mn-frame {min-height:232px}
+}
+.project.cs .legal-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));max-width:960px}
+.project.cs .legal-metrics li b{white-space:nowrap}
+.mn-times{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:32px}
+.mn-times div{display:grid;gap:12px;align-content:start}
+.mn-times span{font-size:16px;color:#c9c5d6}
+.mn-times b{color:#c8adff;font-weight:550;font-size:clamp(29px,3.6vw,46px);letter-spacing:-.045em}
+@media(max-width:760px){
+  .project.cs .legal-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project.cs .legal-metrics>li:nth-child(3){grid-column:1/-1}
+  .mn-times{gap:24px 12px}
+  .mn-times span{font-size:14px}
+  .mn-times b{font-size:clamp(22px,6vw,30px)}
+}
+.project.cs .mn-times+p {margin-top:32px}
+@media(max-width:1100px){
+  .project.cs .cs-side:has(.old-position){position:relative;top:auto}
+}
+
+/* Case media always occupy a separate row, even when a gallery has multiple screens. */
+.project.cs :is(.case-gallery-grid, .cs-gallery, .centi-grid, .ya-shots, .mx-slots, .story-refs, .cs-shots, .cs-figs, .court-grid, .mn-screens) {
+  grid-template-columns:minmax(0,1fr);grid-auto-flow:row;flex-direction:column;column-count:1
+}
+.project.cs :is(.cs-body, .cs-hero, article, .cs-step, .cs-fig, .case-gallery-grid, .mn-screens) > :is(.mn-frame, .cs-fig, .mn-viz, img, picture, video, figure) {
+  grid-column:1/-1;float:none;clear:both;max-width:100%;min-width:0
+}
+.project.cs :is(.cs-body, .cs-hero, article, .cs-step, .cs-fig, .case-gallery-grid, .mn-screens) > :is(img, picture, video, .cs-fig) {
+  display:block;width:100%;height:auto
+}
+.project.cs :is(.cs-body, .cs-hero, article, .cs-step, .cs-fig, .mn-screens) > :is(.mn-frame, img, picture, video, figure) + :is(.mn-frame, img, picture, video, figure) {margin-top:clamp(24px,3vw,44px)}

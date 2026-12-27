@@ -1,0 +1,268 @@
+/* One type scale for the portfolio. The approved profile has its own scale. */
+:root {
+  --type-title:clamp(26px,min(8.35vw,3.5vw + 15px),52px);
+  --type-section:clamp(24px,1.35vw + 15px,30px);
+  --type-sub:clamp(19px,1vw + 11px,22px);
+  --type-copy:clamp(16px,.5vw + 13px,18px);
+  --type-lead:clamp(17px,.6vw + 14px,20px);
+  --type-caption:14px;
+  --type-figure:clamp(28px,4.2vw,54px);
+  --type-gap:clamp(18px,1.75vw,24px);
+  --type-muted:#c3bfd1;
+}
+.project :is(.cs-hero,.gal-head) h1,
+.project.cs .cs-side h2,.project.cs .cs-body :is(h3,h4),
+.home :is(.case-h,.marina-job-head h3,.marina-project-name,.marina-project-result b),
+.project-concepts .marina-concept h2 {
+  font-family:inherit;font-weight:600;letter-spacing:-.032em;line-height:1.2;
+  hyphens:manual;overflow-wrap:normal;word-break:normal;text-wrap:balance;
+}
+.project :is(.cs-hero,.gal-head) h1 {
+  font-size:var(--type-title);line-height:1.1;letter-spacing:-.04em
+}
+.project.cs .cs-side h2,.project-concepts .marina-concept h2{font-size:var(--type-section)}
+.project.cs .cs-body h3,.home .marina-project-result b {font-size:var(--type-sub);line-height:1.27;letter-spacing:-.025em}
+.project.cs .cs-body h4,.home .marina-project-name {font-size:var(--type-copy);line-height:1.35;letter-spacing:-.018em}
+.project.cs :is(.cs-body,.cs-hero) :is(p,dd,li,td,th),
+.home :is(.case-summary,.marina-job-intro,.marina-project-result span),
+.project.cs .mn-viz .mn-walk span {text-wrap:pretty}
+.project.cs .cs-body,.project.cs .cs-body>p,.project.cs .cs-body article>p,
+.project.cs .cs-hero .cs-lead {
+  font-size:var(--type-copy);line-height:1.56;letter-spacing:-.012em;font-weight:480;
+}
+.project.cs .cs-body>p,.project.cs .cs-body article>p {max-width:35.5em;color:#e6e3ee}
+.project.cs .cs-hero .cs-lead {max-width:39em;font-size:var(--type-lead);line-height:1.5;color:#d1cddc}
+.project.cs .cs-body p+p {margin-top:var(--type-gap)}
+.project.cs .cs-body article>h3 {margin-bottom:12px}
+.project.cs .cs-body :is(h3,h4)+p {margin-top:12px!important}
+.project.cs .cs-body .mn-anchor:first-child+* {margin-top:0}
+.project.cs .cs-label,.project.cs .cs-call i,.project.cs .cs-fixes li>p i,.project.cs .cs-cards i {
+  font:600 var(--type-caption)/20px Manrope,sans-serif;letter-spacing:.008em
+}
+.project.cs .cs-side .cs-label+h2 {margin-top:12px}
+.project.cs .cs-side .cs-label {text-wrap:balance}
+.project.cs .cs-body .cs-call p {text-wrap:pretty;line-height:1.43;letter-spacing:-.019em}
+.project.cs .cs-body :is(.cs-cards,.cs-fixes) b,.project.cs .vk-facts dt {
+  font-size:var(--type-copy);line-height:1.3;letter-spacing:-.02em;font-weight:600;text-wrap:balance
+}
+.project.cs .cs-body :is(.cs-cards,.cs-fixes) span,.project.cs .cs-body .cs-fixes li>p,.project.cs .vk-facts dd {
+  font-size:clamp(15px,1vw + 5px,16px);line-height:1.5;letter-spacing:-.008em;text-wrap:pretty
+}
+.project.cs .cs-body :is(.cs-cards,.cs-fixes) span {color:var(--type-muted)}
+.project.cs .cs-hero .cs-meta dt,.project.cs .mn-viz figcaption,.project.cs .mn-frame .mn-scope,
+.project.cs .cs-body .vk-note,.home .marina-period {
+  font-size:var(--type-caption);line-height:1.45;letter-spacing:0;font-weight:500
+}
+.project.cs .cs-hero .cs-meta dd {font-size:clamp(15px,1.4vw,16px);letter-spacing:-.01em;line-height:1.4;font-weight:520}
+.project.cs .cs-hero .cs-metrics b,.home .case-m b,.project.cs .vk-metrics strong {
+  font-size:var(--type-figure);letter-spacing:-.04em;line-height:1.12;font-weight:560;white-space:nowrap
+}
+.project.cs .cs-hero .cs-metrics span,.project.cs .vk-metrics span,.home .case-m span {
+  font-size:clamp(15px,1.35vw,16px);line-height:1.43;font-weight:500;letter-spacing:-.01em;
+  color:var(--type-muted);margin-top:9px;max-width:31ch;text-wrap:pretty
+}
+.project.cs .cs-hero .legal-metrics:has(li:nth-child(3)) span {max-width:25ch}
+.project.cs .mn-viz .mn-tile b,.project.cs .mn-viz .mn-sub,.mn-frame .mn-screen {text-wrap:balance}
+.project.cs .mn-viz :is(.mn-sub,.mn-walk,.mn-source) {letter-spacing:-.008em}
+.project.cs .mn-viz figcaption {color:#bab4cd}
+.project.cs .mn-frame .mn-screen {font-size:clamp(17px,2.4cqw,24px);line-height:1.3}
+@media(min-width:1101px) {
+  .project.cs .cs-side:has(.cs-label)+.cs-body {padding-top:35px}
+  .project.cs .cs-side:not(:has(.cs-label))+.cs-body {padding-top:3px}
+}
+@media(max-width:1100px) {
+  .project.cs .cs-sec,.project.cs .cs-sec>.mn-copy{row-gap:24px}
+  .project.cs .cs-side h2 {max-width:31ch}
+  .project.cs .cs-sec:has(>.mn-copy){row-gap:clamp(36px,5vw,54px)}
+}
+@media(max-width:760px){
+  .project.cs .cs-sec,.project.cs .cs-sec>.mn-copy{row-gap:18px}
+  .project.cs .cs-side .cs-label+h2{margin-top:8px}
+  .project.cs .cs-hero .cs-metrics b{font-size:clamp(28px,8.6vw,36px)}
+  .project.cs .cs-hero .cs-metrics span {margin-top:6px}
+  .project.cs .cs-hero .story-numbers span {max-width:36ch}
+  .project.cs .cs-meta dd {text-wrap:balance}
+}
+
+/* Home page, project summaries and contact details */
+.home :is(.concepts-head h2,.marina-exp-heading){font-size:clamp(27px,3vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.16}
+.home .case-h,.home .marina-job-head h3{font-size:clamp(22px,2.6vw,28px)}
+.home .case-info .case-summary,.home :is(.marina-job-intro,.marina-job-role,.marina-project-result span){
+  font-size:clamp(15px,1.32vw,17px);line-height:1.5;letter-spacing:-.01em;font-weight:480
+}
+.home .case-info .case-summary {margin-top:12px}
+.home .marina-project-result span,.home .marina-job-intro {font-size:clamp(15px,1.25vw,16px);color:var(--type-muted)}
+.home .case-m b {font-size:clamp(23px,2.16vw,28px)}
+.home .case-m span {font-size:var(--type-caption);margin-top:7px;line-height:1.4}
+.home .case-info .case-ms{align-items:start;column-gap:16px}
+.home .case-info .case-m {min-width:0}
+.home .marina-job-projects a {gap:12px}
+.home .marina-project-result{gap:6px}
+.home .marina-project-link {font-size:15px;line-height:1.4;letter-spacing:-.008em}
+.badge-contact .who {font-size:var(--type-sub);font-weight:600;letter-spacing:-.028em;line-height:1.2;text-wrap:balance}
+.badge-contact .role,.badge-contact .contact-mail {font-size:15px;font-weight:500;line-height:1.4;letter-spacing:-.01em;color:var(--type-muted)}
+@media(max-width:1100px) {
+  .home .case-info .case-ms {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home .case-ms .case-m:nth-child(3):last-child {grid-column:1/-1}
+}
+@media(max-width:410px) {
+  .home .case-info .case-ms{column-gap:12px}
+  .home .case-info .case-m b {font-size:clamp(21px,6vw,24px)}
+  .badge-contact .badge-in {padding-inline:12px}
+}
+
+/* VK has comparison tables and an additional level of subheadings. */
+.project.cs .vk-facts dd {margin-top:8px;color:#d3cfde}
+.project.cs .vk-metrics strong {font-size:clamp(24px,2.5vw,36px)}
+.project.cs .cs-body .vk-metrics strong {font-size:clamp(23px,2.05vw,29px)}
+.project.cs .vk-metrics span {font-size:15px}
+.project.cs .vk-metrics>div {min-width:0}
+.project.cs .vk-table {font-size:15px;line-height:1.47;letter-spacing:-.008em}
+.project.cs .vk-table caption {font-size:var(--type-copy);font-weight:600;letter-spacing:-.02em;margin-bottom:14px;text-wrap:balance}
+.project.cs .vk-table :is(th,td) {hyphens:manual;overflow-wrap:normal;padding:14px 12px}
+.project.cs .vk-table th {font-weight:600}
+.project.cs .vk-table td {color:#d4cfde}
+.project.cs .vk-table .vk-note {font-size:var(--type-caption)}
+@media(max-width:700px) {
+  .project.cs .vk-table,.project.cs .vk-table :is(caption,tbody,tr,td,th){display:block;width:100%}
+  .project.cs .vk-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .project.cs .vk-table tbody tr {padding-block:16px;border-bottom:1px solid #393641}
+  .project.cs .vk-table tbody tr:first-child {padding-top:0}
+  .project.cs .vk-table tbody :is(th,td){padding:0;border:0}
+  .project.cs .vk-table tbody th {font-size:16px;text-wrap:pretty}
+  .project.cs .vk-table tbody td {margin-top:10px}
+  .project.cs .vk-table tbody td::before {content:attr(data-heading);display:block;font-size:14px;line-height:1.4;color:#b8a5e0;margin-bottom:2px}
+}
+
+/* A comparison of the same decisions in both checkout flows. */
+.project.cs .cs-hero .cs-metrics:has(>li:only-child) {grid-template-columns:1fr}
+.project.cs .cs-hero .cs-metrics>li:only-child {display:flex;flex-direction:row;gap:22px;align-items:center}
+.project.cs .cs-hero .cs-metrics>li:only-child span {max-width:40ch;margin:0}
+.project.cs .cs-hero .cs-metrics>li:only-child b {flex:none}
+.mn-checkout {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(42px,6cqw,76px);
+  width:min(100%,848px);margin-inline:auto
+}
+.mn-checkout>div {display:grid;grid-template-rows:subgrid;grid-row:span 4;min-width:0}
+.mn-checkout h2 {font-size:var(--type-sub);line-height:1.24;font-weight:600;letter-spacing:-.024em;padding-bottom:4px}
+.mn-checkout ol {display:contents;list-style:none}
+.mn-checkout li {
+  position:relative;font-size:var(--type-copy);line-height:1.45;font-weight:480;letter-spacing:-.012em;
+  padding:16px 0;display:flex;align-items:center;color:var(--type-muted)
+}
+.mn-checkout li+li {border-top:1px solid #332f3c}
+.mn-checkout li:last-child {padding-bottom:0}
+.mn-checkout>div:last-child h2 {color:var(--glow)}
+.mn-checkout>div:last-child li {color:var(--text)}
+.mn-checkout>div:first-child li::after {
+  content:"";position:absolute;left:calc(100% + clamp(21px,3cqw,38px));width:20px;height:12px;
+  transform:translateX(-50%);background:#92899f;clip-path:polygon(0 44%,85% 44%,62% 8%,68% 0,100% 50%,68% 100%,62% 92%,85% 56%,0 56%)
+}
+@supports not (grid-template-rows:subgrid) {
+  .mn-checkout>div {grid-template-rows:auto repeat(3,1fr)}
+}
+@container(max-width:650px) {
+  .mn-checkout {grid-template-columns:1fr;row-gap:32px}
+  .mn-checkout>div {grid-template-rows:auto;grid-row:auto}
+  .mn-checkout>div:first-child li::after {display:none}
+  .mn-checkout li {padding-block:11px}
+}
+.project.cs .mn-viz .mn-ring {width:min(100%,790px);margin-inline:auto}
+.project.cs .mn-viz .mn-plot,.project.cs .mn-viz .mn-durations {width:min(100%,900px);margin-inline:auto}
+.project.cs .mn-viz .mn-ring>div:last-child {max-width:48ch}
+.project.cs .mn-viz .mn-barrow b {white-space:nowrap}
+.project.cs .cs-hero>.mn-frame {margin-top:var(--mn-break)}
+.project.cs .cs-sec>.mn-frame:has(.mn-phones),.project.cs .cs-hero>.mn-frame:has(.mn-phones) {aspect-ratio:3/2}
+.project.cs .cs-sec>.mn-frame:has(.mn-sketch),.project.cs .cs-hero>.mn-frame:has(.mn-sketch) {aspect-ratio:16/10}
+.project.cs .cs-body .vk-facts+h3 {margin-top:var(--mn-break)}
+@media(min-width:761px) and (max-width:1100px) {
+  .project.cs .cs-nav,.project.cs.vk-case .cs-nav {max-width:calc(100% - 134px);margin-right:0;top:16px;flex-wrap:nowrap;overflow-x:auto}
+}
+@media(max-width:760px){
+  :root {--mn-section:clamp(72px,18vw,94px);--mn-break:clamp(32px,8vw,44px)}
+  .project.cs .cs-nav,.project.cs.vk-case .cs-nav {
+    position:sticky;top:calc(10px + env(safe-area-inset-top));max-width:calc(100% - 56px);margin:30px 0 0 auto;
+    padding:3px;display:flex;flex-wrap:nowrap;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none
+  }
+  .project.cs .cs-nav a,.project.cs.vk-case .cs-nav a {height:40px;min-height:40px;padding-inline:13px;line-height:1.25;font-size:14px}
+  .project.cs :is(.cs-sec,.cs-sec:target,.mn-frame,.mn-viz,.cs-side [id],.cs-body [id]) {scroll-margin-top:calc(80px + env(safe-area-inset-top))}
+  .project.cs .cs-nav+.cs-sec {margin-top:44px}
+  .project.cs .cs-sec:has(>.mn-copy){row-gap:var(--mn-break)}
+  .project.cs .cs-sec>.mn-copy:not(:first-child){margin-top:24px}
+  .project.cs .cs-body :is(.cs-call,.cs-cards,.cs-fixes) {max-width:100%;min-width:0}
+  .project.cs .cs-body .cs-fixes li>div {padding:10px 12px 4px}
+  .project.cs .cs-body .cs-fixes li>p {padding:15px 12px}
+  .project.cs .cs-body .cs-cards li {padding:20px}
+  .project.cs .cs-hero .cs-metrics>li:only-child {flex-direction:column;gap:7px;align-items:start}
+  .project.cs .cs-hero .cs-meta {gap:16px 18px}
+  .project.cs .cs-hero .cs-meta>div {gap:3px}
+  .project.cs .cs-hero .cs-metrics {margin-top:30px!important;gap:22px 14px}
+  .project.cs .mn-frame .mn-screen {line-height:1.28;max-width:min(100%,26ch);font-size:clamp(16px,4.5cqw,20px)}
+  .project.cs .mn-frame .mn-scope {font-size:13px}
+  .project.cs :is(.cs-sec,.cs-hero)>.mn-frame {padding:20px 14px;min-height:228px}
+  .project.cs :is(.cs-sec,.cs-hero)>.mn-frame:has(.mn-phones) {min-height:260px}
+  .project.cs .mn-frame .mn-phones {width:clamp(164px,58cqw,310px);margin-bottom:14px}
+  .project.cs .mn-frame .mn-sketch {width:clamp(134px,43cqw,220px);margin-bottom:12px}
+  .project.cs .mn-viz .mn-ring {gap:19px}
+  .project.cs .mn-viz .mn-ring .mn-sub {margin-top:7px;text-wrap:pretty}
+  .project.cs .mn-viz .mn-ring .mn-donut {width:clamp(125px,36cqw,155px)}
+  .project.cs .mn-viz .mn-ring .mn-donut strong {font-size:clamp(25px,7.7cqw,32px)}
+  .project.cs .vk-facts, .project.cs .vk-metrics {gap:12px}
+  .project.cs :is(.vk-facts,.vk-metrics)>div {padding:18px}
+  .project.cs .cs-side h2 {text-wrap:balance}
+  .project.cs .cs-hero h1 {font-size:clamp(26px,8.35vw,38px)}
+  .project.cs .cs-hero .cs-lead {margin-top:18px}
+  body .dock:not([hidden]) {height:54px;max-width:calc(100% - 20px);bottom:calc(10px + env(safe-area-inset-bottom));padding:5px;gap:4px}
+  .dock :is(.dock-home,.dock-link,.dock-cta) {height:44px;font-size:15px}
+  .dock .dock-home {width:44px}
+  .home .case-info .case-ms {row-gap:18px}
+  .home .cases[data-v="3"] .case-ms .case-m:nth-child(3):last-child {display:flex;align-items:center;gap:12px}
+  .home .case-ms .case-m:nth-child(3):last-child span {margin:0;text-wrap:pretty}
+  .home .marina-period {text-wrap:balance}
+  .project-concepts .gal {gap:clamp(56px,14vw,84px)}
+  .project-concepts .marina-concept h2 {margin-bottom:16px}
+  .home .marina-job-projects a {gap:10px}
+  .home .marina-job {padding:22px 20px}
+  .home .case-info .case-h {line-height:1.21}
+  .badge-contact .badge-in {padding-block:16px 32px}
+}
+@media(max-width:380px){
+  .project.cs .cs-hero .cs-meta>div {grid-template-columns:82px minmax(0,1fr);gap:8px}
+  .project.cs .cs-hero .cs-meta {row-gap:12px}
+  .project.cs .cs-hero .cs-meta dd {text-wrap:pretty}
+  .project.cs .cs-hero .cs-metrics.legal-metrics {grid-template-columns:1fr}
+  .project.cs .cs-hero .legal-metrics li {display:grid;grid-template-columns:44% 1fr;gap:8px;align-items:center}
+  .project.cs .cs-hero .legal-metrics li b {font-size:clamp(22px,7.25vw,27px)}
+  .project.cs .cs-hero .legal-metrics li span {margin:0;font-size:14px}
+  .home .concepts-head h2 {font-size:clamp(22px,6.45vw,25px)}
+}
+
+/* Keep the project in view while reading on a phone. */
+@media(max-width:760px) {
+  body:has(.project) .dock:not([hidden]) {
+    position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;left:auto;bottom:auto;transform:none;
+    padding:3px;height:46px;gap:2px;max-width:calc(100% - 78px)
+  }
+  body:has(.project) .dock .dock-home {display:none}
+  body:has(.project) .dock .dock-link {height:40px;padding-inline:16px}
+  body:has(.project) .dock .dock-cta {height:40px;padding-inline:19px}
+  body:has(.project) .back {top:calc(10px + env(safe-area-inset-top));left:10px;width:46px;height:46px;display:grid;place-items:center;padding:0;gap:0}
+  body:has(.project) .back span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body:has(.project) .back svg {width:19px;height:19px}
+  .project.cs,.project.project-concepts {padding-top:calc(84px + env(safe-area-inset-top));padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  .project.cs .cs-hero .cs-lead {text-wrap:pretty}
+  .project.cs .cs-nav {width:calc(100% - 56px)}
+  .project.cs .cs-hero .mn-frame,.project.cs .cs-sec>.mn-frame {border-radius:20px}
+  .project.cs .mn-viz .mn-walk span {line-height:1.44}
+  .project.cs .mn-viz .mn-checkout li {text-wrap:pretty}
+  .project.cs .mn-viz .mn-ring>div:last-child {max-width:100%}
+}
+@media(min-width:381px) and (max-width:520px) {
+  .project.cs .cs-hero .cs-meta {grid-template-columns:1fr;row-gap:11px}
+  .project.cs .cs-hero .cs-meta>div {grid-template-columns:88px minmax(0,1fr);gap:10px}
+  .project.cs .cs-hero .cs-meta dd {text-wrap:pretty}
+  .project.cs .cs-hero .cs-metrics.legal-metrics:has(li:nth-child(3)) {grid-template-columns:1fr}
+  .project.cs .cs-hero .legal-metrics:has(li:nth-child(3)) li {display:grid;grid-template-columns:42% 1fr;gap:10px;align-items:center}
+  .project.cs .cs-hero .legal-metrics:has(li:nth-child(3)) li b {font-size:clamp(25px,7.5vw,32px)}
+  .project.cs .cs-hero .legal-metrics:has(li:nth-child(3)) li span {margin:0}
+}

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Облепиха Store — UX-аудит и допродажи — Марина Ноготкова</title>
-<meta name="description" content="Разобрала продажи по источникам, нашла различия в среднем чеке и спроектировала допродажи в карточке товара и корзине">
+<meta name="description" content="Чтобы сделать один цветок из глины, мастеру нужны инструменты, которые подходят друг другу по форме и размеру. В «Облепихе» их приходилось искать в разных разделах. Я изучила продажи и спроектировала подбор комплекта прямо в карточке товара">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Облепиха Store — UX-аудит и допродажи — Марина Ноготкова">
-<meta property="og:description" content="Разобрала продажи по источникам, нашла различия в среднем чеке и спроектировала допродажи в карточке товара и корзине">
+<meta property="og:description" content="Чтобы сделать один цветок из глины, мастеру нужны инструменты, которые подходят друг другу по форме и размеру. В «Облепихе» их приходилось искать в разных разделах. Я изучила продажи и спроектировала подбор комплекта прямо в карточке товара">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/marina-favicon-v2.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/marina-favicon-v2.png">
 <link rel="preload" href="../assets/fonts/manrope-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/manrope-var-lat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=contacts-2">
 <style>
 .cs-hero .dodo-metrics { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 .dodo-status { max-width:65ch; margin-top:20px; line-height:1.45; }
@@ -56,344 +56,261 @@
 }
 </style>
 <link rel="stylesheet" href="../assets/case-materials.css">
-<meta property="og:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<meta property="og:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="668">
 <meta property="og:image:alt" content="Марина Ноготкова — UX/UI-дизайн на основе исследований и аналитики">
-<meta name="twitter:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<meta name="twitter:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta name="twitter:image:alt" content="Марина Ноготкова — UX/UI-дизайнер">
-<meta property="og:url" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/projects/dodo">
-<style id="unified-spacing">
-:root{--space-paragraph:16px;--space-related:16px;--space-component:24px;--space-topic:48px;--space-list:8px;--leading-copy:1.45;--leading-heading:1.25}
-html body .cs-body > * + *{margin-top:var(--space-component)!important}
-html body .cs-sec .cs-body > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body > :is(h3,h4){margin-top:var(--space-topic)!important;line-height:var(--leading-heading)}
-html body .cs-sec .cs-body > :is(h3,h4) + *{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > h3 + h4{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > :first-child{margin-top:0!important}
-html body .cs-sec .cs-body :is(p,li){line-height:var(--leading-copy)}
-html body .cs-sec .cs-body :is(h3,h4){line-height:var(--leading-heading)}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > :is(h3,h4) + p{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body .solution-item > h3{margin-bottom:0}
-html body .cs-sec .cs-body :is(.solutions-list,.ux-solutions,.flow-scenarios){gap:var(--space-topic)}
-html body .cs-sec .cs-body :is(.cs-list,.system-principles,.persona-tasks,.priority-card ul,.ux-solution ul,.system-card ul,.result-effect ul,.flow-comparison ol) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]){margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body table{line-height:var(--leading-copy)}
-html body .cs-side h2{margin-top:8px;line-height:var(--leading-heading)}
-html body .cs-body{padding-top:0}
-html body .cs-lead{line-height:var(--leading-copy)}
-html body .marina-job-head h3{line-height:var(--leading-heading);margin-top:8px}
-html body .marina-job-role{margin-top:8px;line-height:var(--leading-copy)}
-html body .marina-job-intro{margin-top:var(--space-paragraph);line-height:var(--leading-copy)}
-html body .marina-project-result span{line-height:var(--leading-copy)}
-html body .case-m span{line-height:var(--leading-copy)}
-@media(max-width:760px){:root{--space-paragraph:12px;--space-related:12px;--space-component:20px;--space-topic:32px;--space-list:8px}}
+<style>
+.cs-metrics.story-numbers{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}
+.story-numbers li{display:flex;flex-direction:column;align-items:flex-start}
+.story-numbers span{max-width:42ch;font-weight:500;font-size:16px;line-height:1.4}
+.cs-body .cs-call i,.cs-body .cs-fixes i{color:#c3aaff}
+.cs-side h2,.cs-body h3,.cs-hero h1{text-wrap:balance;overflow-wrap:anywhere}
+.cs-body p,.cs-body span,.story-numbers span,.cs-lead{text-wrap:pretty}
+.cs-nav a[aria-current]{background:#45385a}
+.cs-sec{scroll-margin-top:108px}
+@media(min-width:1101px) and (max-height:790px){
+ .cs{padding-top:90px}
+ .cs-hero .cs-meta,.cs-hero .story-numbers,.cs-nav{margin-top:24px}
+ .cs-hero .cs-lead{margin-top:16px;max-width:890px}
+}
+@media(max-width:760px){
+ .cs-meta{column-gap:16px;row-gap:6px}
+ .cs-meta div{background:none;border-radius:0;min-height:0;padding:0;gap:6px}
+ .cs-meta dd{font-weight:500}
+ .cs-hero .story-numbers,.cs-nav{margin-top:24px}
+}
+@media(max-width:365px){.cs-hero h1{font-size:28px}}
+@media(max-width:760px){
+ .cs-metrics.story-numbers{grid-template-columns:minmax(0,1fr);gap:10px}
+ .story-numbers li{padding:20px 22px}
+ .story-numbers span{font-size:15px}
+ .cs-sec{scroll-margin-top:120px}
+ .cs-side h2{font-size:26px}
+ .cs-hero h1{hyphens:auto}
+}
 </style>
-<style id="case-image-placeholders">
-.case-image-placeholder{display:block;width:100%;height:auto;background:#656565;border-radius:16px}
-.kino-step .case-image-placeholder{max-width:185px;margin-inline:auto}
-.dodo-step .case-image-placeholder{max-width:200px;margin-inline:auto}
-.mtc-step > .case-image-placeholder{margin-top:26px}
-.case-material-phone > .case-image-placeholder{width:calc(100% - 2 * clamp(20px, 3vw, 36px));max-width:280px;margin:clamp(20px, 3vw, 36px) auto;border-radius:12px}
-.case-detail-viewport > .case-image-placeholder{width:100%;height:100%;aspect-ratio:auto!important}
-</style>
-<style id="legal-cover-metrics">
-.cs-hero .cs-metrics.legal-cover-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:none;padding:0;list-style:none}
-.cs-hero .legal-cover-metrics li{min-width:0;background:var(--shell)}
-.cs-hero .legal-cover-metrics li b{color:#ba9cff}
-@media(max-width:760px){.cs-hero .cs-metrics.legal-cover-metrics{grid-template-columns:1fr}}
-</style><style id="legal-section-headings">
-html body .cs-side h2.legal-section-title{color:#ba9cff;margin-top:0}
-</style><style id="audit-content-layout">
-.audit-placeholder{grid-column:1/-1;width:100%;aspect-ratio:1440/800;background:#656565;border-radius:20px;display:grid;place-items:center;text-align:center;padding:24px;color:#ff3030;font-size:clamp(16px,2.2vw,28px);font-weight:700;box-sizing:border-box}
-.audit-continuation{grid-column:2;min-width:0}
-.audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
-.audit-grid.audit-pair{grid-column:1/-1;width:100%;margin:0}.audit-pair .audit-placeholder{grid-column:auto}
-.audit-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.audit-card{background:var(--shell);border-radius:24px;padding:24px;min-width:0;margin:0 0 16px}
-.audit-grid .audit-card{margin:0}.audit-card h4{font-size:20px;margin:0 0 12px}.audit-metric b{font-size:clamp(24px,3vw,38px);color:#ba9cff;line-height:1.1;letter-spacing:-.04em}.audit-card p{margin:12px 0 0}
-.audit-table{border:1px solid #3d3b4a;border-radius:20px;overflow-x:auto;margin:16px 0}.audit-table table{border-collapse:collapse;width:100%;min-width:420px;font-size:16px;line-height:1.45}.audit-table th,.audit-table td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid #3d3b4a}.audit-table th{background:rgba(255,255,255,.05)}.audit-table tr:last-child td{border-bottom:0}
-.cs-body .audit-list{list-style:none;padding:0}.audit-list li{position:relative;padding-left:1.5em}.audit-list li:before{content:"—";position:absolute;left:0}
-.cs-body .audit-conclusion i,.cs-body .audit-conclusion p{font-size:inherit;font-style:normal;font-weight:400}.cs-body .audit-conclusion i{font-weight:600}
-.audit-bars{display:grid;gap:16px;margin:24px 0}.audit-bars div{display:grid;grid-template-columns:1fr auto;gap:8px}.audit-bars i{grid-column:1/-1;display:block;height:12px;border-radius:8px;background:#ba9cff}.audit-bars b{color:#ba9cff}
-@media(max-width:1100px){.audit-continuation{grid-column:1/-1}}@media(max-width:760px){.audit-grid{grid-template-columns:1fr}.audit-placeholder{padding:16px;min-height:140px}.audit-card{padding:20px}.audit-table table{font-size:14px}}
-</style><style id="audit-cleanup">.audit-grid.audit-audience{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}.audit-grid.audit-loyalty{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch;gap:16px}.audit-loyalty .audit-card{display:flex;flex-direction:column;justify-content:flex-start;padding:24px;min-width:0}.audit-loyalty .audit-card b{display:block;line-height:1.15}.cs-body .audit-loyalty .audit-card p{margin:12px 0 0;line-height:1.45}.audit-audience .audit-card{padding:24px}@media(max-width:760px){.audit-grid.audit-loyalty{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-loyalty .audit-card,.audit-audience .audit-card{padding:20px}}@media(max-width:420px){.audit-grid.audit-loyalty,.audit-grid.audit-audience{grid-template-columns:1fr}}</style></head>
+<link rel="stylesheet" href="../assets/marina-diagrams.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-spacing.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-frames.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-case-layout.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-type.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/artwork.css?v=contacts-2">
+<script src="../assets/artwork.js?v=contacts-2" defer></script>
+</head>
 <body>
 <nav class="dock" aria-label="Навигация">
   <a class="dock-home" href="../index.html" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <a class="dock-link" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener">Резюме</a>
+  <a class="dock-link" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener">Резюме</a>
   <a class="dock-cta" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener">Написать</a>
 </nav>
 <a class="back" href="../index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Назад</span></a>
 <main class="project cs">
-<header class="cs-hero">
-  <h1>Oblepixa Store —<br>UX-аудит интернет-магазина и&nbsp;развитие механик допродаж</h1>
-  <p class="cs-lead">Повышение конкурентоспособности собственного интернет-магазина на&nbsp;фоне перехода покупателей на&nbsp;маркетплейсы через&nbsp;оптимизацию покупательского сценария и&nbsp;развитие механик комплексной покупки</p>
-  <dl class="cs-meta"><div><dt>Компания</dt><dd>Облепиха Store</dd></div><div><dt>Ниша</dt><dd>E-commerce, B2C</dd></div><div><dt>Роль</dt><dd>UX/UI Designer</dd></div></dl>
-  <ul class="cs-metrics centi-hero-metrics legal-cover-metrics"><li><b>6</b><span>исследованных конкурентов</span></li><li><b>8</b><span>продуктовых гипотез</span></li><li><b>7</b><span>интерфейсных решений</span></li></ul>
-  
-  <div class="cs-fig"><div class="case-image-placeholder" style="aspect-ratio:1512 / 982" aria-hidden="true"></div></div>
+<header class="cs-hero" id="dodo-overview">
+<h1>Облепиха Store — <span style="white-space:nowrap">UX‑аудит</span> и допродажи</h1>
+<p class="cs-lead">Чтобы сделать один цветок из глины, мастеру нужны инструменты, которые подходят друг другу по форме и размеру. В «Облепихе» их приходилось искать в разных разделах. Я изучила продажи и спроектировала подбор комплекта прямо в карточке товара</p>
+<dl class="cs-meta"><div><dt>Компания</dt><dd>Облепиха Store</dd></div><div><dt>Ниша</dt><dd>E‑commerce, B2C</dd></div><div><dt>Роль</dt><dd>UX/UI‑дизайнер</dd></div></dl>
+<ul class="cs-metrics story-numbers"><li><b>23 600+</b><span>заказов в отчёте Shop-Script с 2021 года</span></li><li><b>85%</b><span>заказов из прямых переходов</span></li></ul>
+<figure class="mn-viz" id="leaf-set" data-ink="peach"><div class="mn-leaves"><div class="mn-tile"><svg class="mn-leaf" viewBox="0 0 144 144" aria-hidden="true"><path d="M28 112C16 65 47 19 123 16C119 77 94 121 28 112Z" fill="#47374a" stroke="#ffbf88" stroke-width="3"/><path d="M35 105C27 65 54 31 114 24C108 77 89 110 35 105Z" fill="#1c1927" stroke="#ffbf88" stroke-width="1.5"/></svg><b>Каттер</b><span class="mn-sub">Вырезает контур</span></div><span aria-hidden="true">+</span><div class="mn-tile"><svg class="mn-leaf" viewBox="0 0 144 144" aria-hidden="true"><path d="M28 112C16 65 47 19 123 16C119 77 94 121 28 112Z" fill="#614762" stroke="#e8caea" stroke-width="3"/><path d="M16 129Q72 55 112 27M36 104L36 70M49 87L50 47M67 67L74 36M36 104L74 101M50 86L95 81M69 65L103 57" stroke="#e8caea" fill="none" stroke-linecap="round" stroke-width="2.8"/></svg><b>Вайнер</b><span class="mn-sub">Создаёт фактуру</span></div><span aria-hidden="true">→</span><div class="mn-tile"><svg class="mn-leaf" viewBox="0 0 144 144" aria-hidden="true"><path d="M28 112C16 65 47 19 123 16C119 77 94 121 28 112Z" fill="#8ce8ce" stroke="#123e3d" stroke-width="3"/><path d="M16 129Q72 55 112 27M36 104L36 70M49 87L50 47M67 67L74 36M36 104L74 101M50 86L95 81M69 65L103 57" stroke="#123e3d" fill="none" stroke-linecap="round" stroke-width="2.8"/></svg><b>Готовый лист</b><span class="mn-sub">Контур и прожилки</span></div></div></figure>
+
+<span class="mn-frame" data-kind="kit" data-mockup="kit-block-00" id="maket-05-01">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M0 -22l21 11v22l-21 11-21-11v-22z M0 22v-22l21-11 M0 0l-21-11 M-10 -16l20 11v9" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Комплект инструментов для лепки</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/01.png" alt="Комплект инструментов для лепки">
+</span>
 </header>
+<nav class="cs-nav" aria-label="Разделы кейса"><a href="#s1">Задача</a><a href="#s2">Аналитика</a><a href="#s3">Проблемы</a><a href="#s4">Решение</a><a href="#s5">Комплекты</a><a href="#s6">Корзина</a><a href="#s7">Результат</a><a href="#s9">Дальше</a></nav>
+<section id="s1" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">01 · Задача</p><h2>Зачем покупать на сайте, если есть маркетплейсы</h2></div>
+<div class="cs-body">
+<p>Владелица «Облепихи» сократила ассортимент и сосредоточилась на инструментах собственного производства. Основная часть продаж перешла на маркетплейсы, а сайт сохранил прежнюю структуру каталога</p>
+<p>Владелица сама ведёт магазин. Давать каждому покупателю консультацию по подбору инструментов сложно, а расширять ассортимент она не планировала</p>
+<p>Я решила проверить, сможет ли сайт помочь мастеру с конкретной задачей. Например, он уже выбрал каттер для листа и хочет понять, каким вайнером получится сделать прожилки на заготовке именно такого размера</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-block-01" id="maket-05-02">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-20 -20h16v16h-16z M4 -20h16v16h-16z M-20 4h16v16h-16z M4 4h16v16h-16z" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Ассортимент инструментов на сайте магазина</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/02.png" alt="Ассортимент инструментов на сайте магазина">
+</span>
+</section>
+<section id="s2" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">02 · Аналитика</p><h2>Что подсказала разница в среднем чеке</h2></div>
+<div class="cs-body">
+<p>Я разобрала отчёт Shop‑Script за всё время работы магазина. На прямые переходы пришлось 85% заказов, а средний чек у этого канала оказался самым низким. Меня заинтересовало, что происходит, когда человек приходит за конкретным товаром</p>
 
+<p>По отчёту нельзя установить причину разницы в чеках или полностью отделить продажи сайта от маркетплейсов. Поэтому я вернулась к карточкам товаров с вопросом, сможет ли мастер подобрать второй инструмент, если первый уже выбран</p>
+</div>
+</div>
+<figure class="mn-viz" id="direct-share" data-ink="mint"><div class="mn-ring"><div class="mn-donut" style="--fill:85%"><strong>85%</strong></div><div><b>Заказы из прямых переходов</b><span class="mn-sub">В отчёте магазина более 23 600 заказов с 2021 года</span></div></div></figure>
+<figure class="mn-viz" id="average-check" aria-label="Средний чек по каналам в Shop‑Script" data-ink="peach"><div class="mn-plot"><div class="mn-barrow"><span>Средний чек при прямом переходе</span><b>850 ₽</b><div class="mn-track" aria-hidden="true"><i style="width:28.3333%"></i></div></div><div class="mn-barrow"><span>Средний чек из поиска и ВКонтакте</span><b>3 000 ₽</b><div class="mn-track" aria-hidden="true"><i style="width:100%"></i></div></div></div></figure>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-block-02" id="maket-05-03">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-23 20h46 M-15 10v-14 M0 10v-30 M15 10v-20"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Средний чек в отчёте Shop‑Script</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/03.png" alt="Средний чек в отчёте Shop‑Script">
+</span>
+</section>
+<section id="s3" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">03 · Проблемы в карточках</p><h2>Где мастеру приходилось сверять размеры вручную</h2></div>
+<div class="cs-body">
+<p>Я прошла путь от каталога до корзины на примере молда, вайнера и каттеров. Мне было важно понять, можно ли по самой карточке проверить совместимость и добавить подходящую пару в заказ</p>
+<ul class="cs-fixes"><li><div><b>Каталог</b><span>Каттер задаёт контур листа, а вайнер передаёт фактуру. Они лежали в разных разделах</span></div><p><i>Что предложила</i>Связать инструменты для одного изделия прямо в карточке товара</p></li><li><div><b>Характеристики</b><span>В карточке каттеров сразу видны общие габариты, а размер самих элементов нужно искать в описании</span></div><p><i>Что предложила</i>Показать рабочие размеры и материал рядом с ценой и наличием</p></li><li><div><b>Рекомендации</b><span>В блоке «С этим товаром покупают» встречались недоступные позиции. Было непонятно, какие инструменты подходят друг другу</span></div><p><i>Что предложила</i>Отдельно показать товары в наличии, совместимые по назначению и размеру</p></li></ul>
+</div>
+</div>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-block-03" id="maket-05-04">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-23 -18h18v36h-18z M5 -18h18v36h-18z M-17 -9h6 M11 -9h6"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Размеры каттера и вайнера в исходных карточках</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/04.png" alt="Размеры каттера и вайнера в исходных карточках">
+</span>
+</section>
+<section class="cs-sec" id="s4">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">04 · Выбор решения</p><h2>Что предложить мастеру первым</h2></div>
+<div class="cs-body"><p>Разница в среднем чеке подсказала, где искать проблему. А в карточках я увидела, почему рекомендация может оказаться бесполезной. Если размеры не совпадают, второй инструмент не поможет сделать изделие</p>
+<p>Поэтому сначала я предложила показывать совместимую пару рядом с основным инструментом. Для корзины оставила другой вопрос — пригодится ли мастеру что-то ещё, если до бесплатной доставки не хватает небольшой суммы</p></div>
+</div>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-block-04" id="maket-05-05">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-5 -6l10-10a10 10 0 0 1 14 14l-10 10 M5 6l-10 10a10 10 0 0 1-14-14l10-10 M-9 9l18-18" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Подбор инструментов по форме и размеру</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/05.png" alt="Подбор инструментов по форме и размеру">
+</span>
+</section>
+<section id="s5" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">05 · Комплекты</p><h2>Как предложить комплект, если часть уже есть</h2></div>
+<div class="cs-body">
+<p>Я сравнила, как специализированные магазины группируют инструменты. В «Облепихе» одного соседства товаров в рекомендациях было мало. Мастеру нужно знать, получится ли у него сделать конкретный лист с помощью этой пары</p>
+<aside class="cs-call"><i>Пример с листом</i><p>Я предложила показывать в карточке каттера подходящий по форме и размеру вайнер. Если у мастера уже есть такой вайнер, он берёт только каттер. Если нужны оба инструмента, всю пару можно добавить одним действием</p></aside>
+<p>Для магазина это виртуальный комплект из существующих товаров. Владелице не нужно заранее собирать наборы и хранить их отдельно</p>
+</div>
+</div>
+<figure class="mn-viz" id="bundle" data-ink="mint"><div class="mn-lane" style="--n:3" data-count="3"><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></svg><b>Выбрать каттер</b><span class="mn-sub">Контур листа</span></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 1 0-7l3-3a5 5 0 1 1 7 7l-2 2m-4-1a5 5 0 0 1 0 7l-3 3a5 5 0 1 1-7-7l2-2"/></svg><b>Проверить пару</b><span class="mn-sub">Совпадают форма и размер</span></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7m4 2V6a4 4 0 0 1 8 0v3"/></svg><b>Собрать комплект</b><span class="mn-sub">Каттер и подходящий вайнер</span></div></div></figure>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-s5" id="maket-05-06">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-19 17Q-32 -20 22 -23Q25 26 -19 17Z M-26 24L12 -12 M-6 4v-15 M-13 11L4 10 M3 -3l10 -1" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Карточка товара с подбором пары</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/06.png" alt="Карточка товара с подбором пары">
+</span>
+</section>
+<section id="s6" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">06 · Корзина</p><h2>Зачем нужны рекомендации ещё и в корзине</h2></div>
+<div class="cs-body">
+<p>В карточке мастер решает, подойдут ли инструменты друг другу. Пока он сравнивает варианты, переход в корзину после каждого добавления прерывал бы подбор. Поэтому я оставила короткое уведомление и дала мастеру самому решить, когда открыть корзину</p>
+<p>В корзине вопрос уже другой — стоит ли добавить что-нибудь к заказу ради бесплатной доставки. Я показала, сколько до неё осталось, а рядом предложила недорогие дополнения к выбранным инструментам. Покупатель может сопоставить суммы и решить, нужен ли ему ещё один товар</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-s6" id="maket-05-07">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-29 -20h9l6 28h31l7-19h-41 M-12 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M9 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Рекомендации в корзине</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/07.png" alt="Рекомендации в корзине">
+</span>
+</section>
+<section class="cs-sec" id="s7">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">07 · Результат аудита</p><h2>Какие изменения я предложила магазину</h2></div>
+<div class="cs-body"><p>Я подготовила 2 сценария. В карточке мастер может купить один инструмент или добавить совместимую пару. В корзине он видит, сколько осталось до бесплатной доставки, и может добавить подходящее дополнение</p>
+<p>Оба сценария используют существующий ассортимент. Для владелицы это означает, что идею комплекта можно проверить без закупки новых товаров и отдельного хранения наборов</p></div>
+</div>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-block-07" id="maket-05-08">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-24 -18h6l7 26h28l6-19h-39 M-6 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M16 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Состав заказа и сумма до бесплатной доставки</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/08.png" alt="Состав заказа и сумма до бесплатной доставки">
+</span>
+</section>
+<section id="s9" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><span id="s8" aria-hidden="true"></span><p class="cs-label">08 · Что дальше</p><h2>Как оценить пользу допродаж</h2></div>
+<div class="cs-body">
+<p>После запуска я бы проверяла каждую гипотезу отдельно. Для этого выбрала показатели, по которым можно увидеть, что изменилось в составе заказа и как часто покупатели завершают оформление</p>
+<ul class="cs-cards"><li><b>Совместимые инструменты</b><span>Доля заказов с подходящим дополнением среди заказов с основным инструментом</span></li><li><b>Готовые комплекты</b><span>Количество позиций в заказе и средний чек</span></li><li><b>Рекомендации в корзине</b><span>Доля заказов с товаром, который покупатель добавил из рекомендаций в корзине</span></li><li><b>Бесплатная доставка</b><span>Доля заказов, достигших порога, и доля покупателей, завершивших оформление</span></li></ul>
+<p>Я бы начала с подбора пары в карточке. Одной группе показала бы совместимые инструменты, другой оставила бы прежнюю карточку. Сравнила бы, как часто покупают пару и какая доля покупателей оплачивает заказ. Если средний чек вырастет, а завершённых покупок станет меньше, пользу для магазина придётся оценить по выручке на посетителя</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="kit" data-mockup="kit-block-08" id="maket-05-09">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-23 -18h18v36h-18z M5 -18h18v36h-18z M-17 -9h6 M11 -9h6"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Варианты карточки для проверки рекомендаций</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/05-komplekty/09.png" alt="Варианты карточки для проверки рекомендаций">
+</span>
+</section>
 
-
-<nav class="cs-nav" aria-label="Разделы кейса"><a href="#audit1">01.&nbsp;Исследование</a><a href="#audit2">02.&nbsp;Анализ коммерческих данных</a><a href="#audit3">03.&nbsp;Продуктовая проблема</a><a href="#audit4">04.&nbsp;JTBD</a><a href="#audit5">05.&nbsp;UX аудит</a><a href="#audit6">06.&nbsp;Анализ конкурентов</a><a href="#audit7">07.&nbsp;Направления развития продукта</a><a href="#audit8">08.&nbsp;User Flow</a><a href="#audit9">09.&nbsp;UX/UI решения</a><a href="#audit10">10.&nbsp;Команда</a><a href="#audit11">11.&nbsp;Результаты</a></nav>
-
-<section class="cs-sec" id="audit1"><div class="cs-side"><h2 class="legal-section-title">01.&nbsp;Исследование</h2></div><div class="cs-body"><p>Oblepixa Store — специализированный интернет-магазин материалов и&nbsp;инструментов для&nbsp;лепки. Ранее ассортимент насчитывал около 2&nbsp;000 товарных позиций. После&nbsp;изменения бизнес-стратегии магазин сфокусировался на&nbsp;более маржинальных категориях, сохранив структуру сайта от&nbsp;предыдущей бизнес-модели</p>
-<h3>Бизнес-контекст</h3>
-<p>Покупатели всё чаще выбирают маркетплейсы благодаря привычным сценариям покупки, удобной доставке и&nbsp;регулярным акциям. Основным каналом реализации продукции стали маркетплейсы, а&nbsp;собственный интернет-магазин теряет коммерческую значимость</p>
-<p>Дополнительными проблемами стали отсутствие SEO-оптимизации после&nbsp;смены домена в&nbsp;2022 году и&nbsp;технические ограничения сервисов доставки, препятствующие завершению покупки</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>−69,3%</b><p>Среднемесячный оборот собственных витрин</p></article><article class="audit-card audit-metric"><b>−63,6%</b><p>Среднемесячное количество заказов</p></article><article class="audit-card audit-metric"><b>−15,7%</b><p>Средний чек</p></article></div>
-
-<p>Стратегическая задача бизнеса — вернуть покупателей в&nbsp;собственный интернет-магазин и&nbsp;снизить зависимость от&nbsp;маркетплейсов</p>
-<h3>Ограничения</h3>
-<ul class="audit-list"><li>сокращённый ассортимент</li><li>ограниченные операционные ресурсы — бизнесом управляет один человек</li><li>отсутствие выделенной продуктовой команды</li><li>ограниченный доступ к&nbsp;поведенческой аналитике</li><li>возможности существующей платформы Shop-Script</li></ul>
-<h3>Моя роль</h3>
-<p>Проанализировала коммерческие показатели, провела UX-аудит и&nbsp;конкурентный анализ, сформировала продуктовые гипотезы и&nbsp;спроектировала изменения покупательского сценария</p>
-</div><div class="audit-placeholder"><span>Вставить скриншот действующего магазина Главная страница сайта до&nbsp;изменений.На этом этапе без&nbsp;аннотаций и&nbsp;указания ошибок — знакомство с&nbsp;продуктом</span></div></section>
-<section class="cs-sec" id="audit2"><div class="cs-side"><h2 class="legal-section-title">02.&nbsp;Анализ коммерческих данных</h2></div><div class="cs-body"><h3>Поиск точек роста</h3>
-<p>Проанализировала отчёты Shop-Script за&nbsp;весь доступный период работы магазина, разделяя совокупные показатели бизнеса и&nbsp;показатели собственных витрин</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>23&nbsp;854</b><p>Заказа</p></article><article class="audit-card audit-metric"><b>27,82 млн ₽</b><p>Объём продаж</p></article><article class="audit-card audit-metric"><b>1&nbsp;166&nbsp;₽</b><p>Средний чек</p></article></div>
-
-</div><div class="audit-placeholder"><span>Вставить скриншот Shop-Script Продажи по&nbsp;источникам за&nbsp;всё время работы магазинаАктуализированный отчёт с&nbsp;23&nbsp;854 заказами</span></div><div class="cs-body audit-continuation">
-<h3>Динамика продаж по&nbsp;всем каналам</h3>
-<div class="audit-table"><table><thead><tr><th scope="col">Показатель</th><th scope="col">2025</th><th scope="col">2026 (11 мес.)</th></tr></thead><tbody><tr><td>Количество заказов</td><td>10&nbsp;693</td><td>6&nbsp;613</td></tr><tr><td>Объём продаж</td><td>8&nbsp;330&nbsp;138&nbsp;₽</td><td>5&nbsp;448&nbsp;007&nbsp;₽</td></tr><tr><td>Средний чек</td><td>779&nbsp;₽</td><td>824&nbsp;₽</td></tr><tr><td>Заказов в&nbsp;месяц</td><td>891</td><td>601</td></tr><tr><td>Оборот в&nbsp;месяц</td><td>694&nbsp;178&nbsp;₽</td><td>495&nbsp;273&nbsp;₽</td></tr></tbody></table></div>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>−28,7%</b><p>Среднемесячный оборот</p></article><article class="audit-card audit-metric"><b>−32,5%</b><p>Заказов в&nbsp;месяц</p></article><article class="audit-card audit-metric"><b>+5,8%</b><p>Средний чек</p></article></div>
-<h3>Аналитика собственного интернет-магазина</h3>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>1&nbsp;812</b><p>Заказов за&nbsp;всё время</p></article><article class="audit-card audit-metric"><b>4,83 млн ₽</b><p>Общий оборот</p></article><article class="audit-card audit-metric"><b>2&nbsp;666&nbsp;₽</b><p>Средний чек</p></article></div>
-<h3>Динамика среднемесячного оборота</h3>
-</div><div class="audit-grid audit-pair"><div class="audit-placeholder"><span>все каналы продаж график</span></div><div class="audit-placeholder"><span>круговая диаграмма по&nbsp;периодам</span></div></div><div class="cs-body audit-continuation">
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>Среднемесячный оборот собственных витрин сократился на&nbsp;69,3% — значительно сильнее совокупного оборота бизнеса. В&nbsp;2026 году на&nbsp;витрины Oblepixa приходится всего 1,81% продаж</p><p>Приоритет развития продукта — восстановление собственного канала продаж и&nbsp;повышение привлекательности покупки непосредственно на&nbsp;сайте</p></aside>
-</div><div class="audit-placeholder"><span>Отчёт по&nbsp;витринам — за&nbsp;всё время</span></div><div class="audit-placeholder"><span>Отчёт по&nbsp;витринам — 2025 год<br>Отчёт по&nbsp;витринам — 2026 год</span></div><div class="cs-body audit-continuation">
-
-<h3>Анализ источников заказов</h3>
-<div class="audit-table"><table><thead><tr><th scope="col">Источник</th><th scope="col">Заказы</th><th scope="col">Средний чек</th></tr></thead><tbody><tr><td>Прямые переходы</td><td>20&nbsp;042</td><td>847&nbsp;₽</td></tr><tr><td>ВКонтакте</td><td>1&nbsp;541</td><td>2&nbsp;970&nbsp;₽</td></tr><tr><td>Яндекс</td><td>766</td><td>2&nbsp;703&nbsp;₽</td></tr><tr><td>Google</td><td>504</td><td>3&nbsp;338&nbsp;₽</td></tr><tr><td>Мобильный ВКонтакте</td><td>82</td><td>3&nbsp;128&nbsp;₽</td></tr></tbody></table></div>
-
-<h3>Средний чек по&nbsp;источникам заказов</h3>
-<div class="audit-bars"><div><span>Прямые переходы</span><b>847&nbsp;₽</b><i style="width:25.37447573397244%"></i></div><div><span>ВКонтакте</span><b>2&nbsp;970&nbsp;₽</b><i style="width:88.97543439185141%"></i></div><div><span>Яндекс</span><b>2&nbsp;703&nbsp;₽</b><i style="width:80.97663271420012%"></i></div><div><span>Google</span><b>3&nbsp;338&nbsp;₽</b><i style="width:100%"></i></div><div><span>Мобильный ВКонтакте</span><b>3&nbsp;128&nbsp;₽</b><i style="width:93.70880766926302%"></i></div></div>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>85%</b><p>Заказов отнесены к&nbsp;прямым переходам</p></article></div>
-<p>850&nbsp;₽ / 3&nbsp;000&nbsp;₽</p>
-<p>Средний чек прямых переходов против поиска и&nbsp;ВКонтакте</p>
-<p>Разница в&nbsp;среднем чеке стала отправной точкой для&nbsp;исследования покупательского сценария и&nbsp;механик допродаж</p>
-<p>Высокий исторический средний чек заказов из&nbsp;поисковых систем дополнительно обосновывает необходимость SEO-оптимизации сайта</p>
-</div><div class="audit-placeholder"><span>Вставить первоначальный отчёт Shop-Script 23&nbsp;629 заказов с&nbsp;выделением строк прямых переходов, ВКонтакте, Яндекса и&nbsp;Google</span></div><div class="cs-body audit-continuation">
-<h3>Структура товарных продаж</h3>
-<p>Дополнительно исследовала распределение продаж по&nbsp;товарным категориям, чтобы определить направления развития существующего ассортимента</p>
-
-</div><div class="audit-placeholder"><span>Вставить скриншоты отчётов по&nbsp;товарам Круговые диаграммы товарных категорий за&nbsp;всё время, 2025 и&nbsp;2026 годы</span></div><div class="cs-body audit-continuation">
-<h3>Ограничения аналитики</h3>
-<p>Отчёты не&nbsp;позволяют полностью разделить заказы сайта и&nbsp;маркетплейсов, определить причины различий в&nbsp;среднем чеке и&nbsp;подтвердить конверсию отдельных этапов покупки</p>
-<p>Для&nbsp;анализа собственных продаж использовала три идентифицируемые витрины Oblepixa, исключив marketclay.ru и&nbsp;неопределённые заказы. Для&nbsp;сравнения периодов использовала среднемесячные показатели</p></div></section>
-<section class="cs-sec" id="audit3"><div class="cs-side"><h2 class="legal-section-title">03.&nbsp;Продуктовая проблема</h2></div><div class="cs-body"><p>Интернет-магазин ориентирован на&nbsp;покупку отдельных товаров и&nbsp;недостаточно поддерживает комплексный выбор инструментов. Отсутствие SEO-оптимизации ограничивает потенциал привлечения аудитории, а&nbsp;технические проблемы доставки создают барьеры при&nbsp;оформлении заказа</p>
-<h3>Пользовательская проблема</h3>
-<p>Покупатель самостоятельно ищет совместимые инструменты, сравнивает характеристики и&nbsp;оценивает условия доставки. В&nbsp;результате может ограничиться одним товаром, оформить дополнительные заказы или&nbsp;приобрести недостающие инструменты у&nbsp;других продавцов</p>
-<h3>Цель проекта</h3>
-<article class="audit-card"><h4>Бизнес-цель</h4><p>Возвращение покупателей на&nbsp;собственный сайт</p></article><article class="audit-card"><h4>Привлечение</h4><p>SEO и&nbsp;поисковая доступность</p></article><article class="audit-card"><h4>Выбор</h4><p>Комплексные покупки и&nbsp;допродажи</p></article><article class="audit-card"><h4>Покупка</h4><p>Стабильное оформление заказа</p></article><article class="audit-card"><h4>Целевые бизнес-показатели</h4><p>Количество заказов · CR · AOV · UPT</p></article>
-</div><div class="audit-placeholder"><span>схема</span></div></section>
-<section class="cs-sec" id="audit4"><div class="cs-side"><h2 class="legal-section-title">04.&nbsp;JTBD</h2></div><div class="cs-body"><h3>Сегменты аудитории</h3>
-<div class="audit-grid audit-audience"><article class="audit-card"><h4>Начинающие мастера</h4><p>Помощь в&nbsp;выборе, подробные характеристики, готовые наборы</p></article><article class="audit-card"><h4>Опытные мастера</h4><p>Точные параметры, детализация и&nbsp;совместимость инструментов</p></article><article class="audit-card"><h4>Мастера, работающие на&nbsp;продажу</h4><p>Оптимизация расходов и&nbsp;ускорение производства</p></article><article class="audit-card"><h4>Мастера, занимающиеся творчеством для&nbsp;себя</h4><p>Вдохновение, новые инструменты и&nbsp;творческие решения</p></article></div>
-
-<h3>Особенности покупательского поведения</h3>
-<ul class="audit-list"><li>целенаправленный поиск конкретного инструмента</li><li>подбор сопутствующих товаров под&nbsp;изделие или&nbsp;коллекцию</li><li>сравнение стоимости товаров и&nbsp;доставки на&nbsp;разных площадках</li><li>дополнительные покупки при&nbsp;обнаружении полезных предложений</li><li>интерес к&nbsp;новинкам и&nbsp;примерам готовых изделий</li></ul>
-<p>Покупателю важен не&nbsp;сам инструмент, а&nbsp;возможность реализовать с&nbsp;его помощью творческую идею. Экспертность специализированного магазина может стать конкурентным преимуществом перед&nbsp;маркетплейсами</p>
-<h3>География покупателей</h3>
-<p>Регион определён у&nbsp;4&nbsp;305 заказов за&nbsp;весь доступный период</p>
-<h3>Регионы с&nbsp;наибольшим количеством заказов</h3>
-<p>Санкт-Петербург</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>839</b><p>Москва</p></article><article class="audit-card audit-metric"><b>496</b><p>Московская область</p></article><article class="audit-card audit-metric"><b>343</b><p>Краснодарский край</p></article><article class="audit-card audit-metric"><b>171</b><p>Нижегородская область</p></article></div>
-<p>Территориально распределённая аудитория усиливает значимость стоимости доставки и&nbsp;возможности объединения нескольких товаров в&nbsp;один заказ</p>
-<p>Ограничение исследования — у&nbsp;82% заказов регион не&nbsp;определён</p>
-</div><div class="audit-placeholder"><span>Вставить отчёт по&nbsp;регионам География заказов за&nbsp;всё время работы магазина</span></div><div class="cs-body audit-continuation">
-<h3>Jobs to be Done</h3>
-<p>Когда я выбираю инструмент для&nbsp;создания изделия, я хочу сразу найти подходящие сопутствующие инструменты, чтобы реализовать свою идею без&nbsp;дополнительных поисков, отдельных заказов и&nbsp;лишних расходов на&nbsp;доставку</p>
-<article class="audit-card"><h4>Функциональная потребность</h4><p>Подобрать совместимые инструменты с&nbsp;нужными характеристиками</p></article><article class="audit-card"><h4>Экономическая потребность</h4><p>Оптимизировать стоимость покупки и&nbsp;доставки</p></article><article class="audit-card"><h4>Эмоциональная потребность</h4><p>Получить вдохновение и&nbsp;уверенность в&nbsp;правильности выбора</p></article></div></section>
-<section class="cs-sec" id="audit5"><div class="cs-side"><h2 class="legal-section-title">05.&nbsp;UX аудит</h2></div><div class="cs-body"><p>Провела экспертный UX-аудит покупательского сценария с&nbsp;использованием эвристик Якоба Нильсена. Оценила информационную архитектуру, визуальную иерархию, когнитивную нагрузку, доступность информации и&nbsp;барьеры оформления заказа</p>
-<p>Дополнительно провела повторную проверку содержимого действующих страниц сайта для&nbsp;подтверждения выявленных проблем</p>
-<h3>5.1. Главная страница и&nbsp;навигация</h3>
-</div><div class="audit-placeholder"><span>Вставить скриншот главной страницы Маркерами 01–05 обозначить проблемные области, Хедер, логотип, баннер, навигация, товарные категории</span></div><div class="cs-body audit-continuation">
-<div class="audit-table"><table><thead><tr><th scope="col">№</th><th scope="col">Наблюдение</th><th scope="col">Рекомендация</th></tr></thead><tbody><tr><td>01</td><td>Перегруженный хедер</td><td>Пересмотреть информационную иерархию</td></tr><tr><td>02</td><td>Баннер без&nbsp;целевого действия</td><td>Добавить CTA</td></tr><tr><td>03</td><td>Недостаточная презентация ассортимента</td><td>Добавить тематические подборки</td></tr><tr><td>04</td><td>Второстепенные элементы навигации</td><td>Пересмотреть необходимость выбора языка и&nbsp;валюты</td></tr><tr><td>05</td><td>Длительная загрузка desktop-версии</td><td>Провести техническую диагностику</td></tr></tbody></table></div>
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>Главная страница недостаточно акцентирует внимание на&nbsp;актуальном ассортименте и&nbsp;основных точках входа в&nbsp;покупательский сценарий. Наличие второстепенных элементов подтверждено, их влияние на&nbsp;удобство навигации требует дополнительной оценки</p></aside>
-<h3>5.2. Каталог и&nbsp;информационная архитектура</h3>
-</div><div class="audit-placeholder"><span>Вставить скриншот раскрытого каталога Отметить вложенность категорий, хештеги и&nbsp;разделение инструментов</span></div><div class="cs-body audit-continuation">
-<div class="audit-table"><table><thead><tr><th scope="col">№</th><th scope="col">Наблюдение</th><th scope="col">Рекомендация</th></tr></thead><tbody><tr><td>01</td><td>Структура каталога не&nbsp;соответствует актуальному ассортименту</td><td>Актуализировать категории</td></tr><tr><td>02</td><td>Наличие пустых разделов</td><td>Скрывать неактуальные категории</td></tr><tr><td>03</td><td>Вайнеры и&nbsp;каттеры находятся в&nbsp;разных разделах</td><td>Обеспечить перекрёстную навигацию</td></tr><tr><td>04</td><td>Многоуровневая структура каталога</td><td>Оптимизировать вложенность</td></tr><tr><td>05</td><td>Хештеги в&nbsp;названиях категорий</td><td>Стандартизировать наименования</td></tr></tbody></table></div>
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>Информационная архитектура организована преимущественно по&nbsp;типам инструментов, а&nbsp;не&nbsp;по&nbsp;творческим задачам покупателя, что создаёт предпосылки для&nbsp;дополнительных поисковых действий при&nbsp;формировании комплексного заказа</p></aside>
-<h3>5.3. Карточка товара</h3>
-<p>Для&nbsp;детального анализа выбрала три основные товарные категории и&nbsp;сравнила расположение характеристик, полноту информации и&nbsp;доступность сопутствующих инструментов</p>
-
-
-
-</div><div class="audit-placeholder"><span>Вставить три имеющихся оригинальных скриншота товарных карточек</span></div><div class="cs-body audit-continuation">
-<div class="audit-table"><table><thead><tr><th scope="col">№</th><th scope="col">Наблюдение</th><th scope="col">Рекомендация</th></tr></thead><tbody><tr><td>01</td><td>Значимые характеристики скрыты в&nbsp;описании</td><td>Вынести параметры в&nbsp;основной товарный блок</td></tr><tr><td>02</td><td>Отсутствие единого стандарта характеристик</td><td>Стандартизировать структуру по&nbsp;категориям</td></tr><tr><td>03</td><td>Не&nbsp;выделена функциональная совместимость инструментов</td><td>Добавить отдельный блок</td></tr><tr><td>04</td><td>Разные размеры представлены отдельными карточками</td><td>Объединить варианты товара</td></tr><tr><td>05</td><td>Недостаточная информация о&nbsp;доставке рядом с&nbsp;основным действием</td><td>Отображать условия покупки</td></tr></tbody></table></div>
-<h3>Пример выявленной проблемы</h3>
-</div><div class="audit-placeholder"><span>Основной товарный блок Доступные характеристики Бренд Габариты — 40 × 30 × 10 мм Вес — 30 г</span></div><div class="audit-placeholder"><span>Раздел «Обзор» Значимые для&nbsp;выбора характеристики Размер элементов — 20–27 мм Материал Вставить скриншот карточки каттеров. Выделить расположение характеристик в&nbsp;основном блоке и&nbsp;описании</span></div><div class="cs-body audit-continuation">
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>Текущая информационная иерархия не&nbsp;учитывает специфику выбора инструментов для&nbsp;творчества — значимые для&nbsp;принятия решения параметры не&nbsp;имеют достаточного визуального приоритета</p></aside>
-<h3>5.4. Товарные рекомендации</h3>
-<p>Исследовала состав существующего блока «С&nbsp;этим товаром покупают» на&nbsp;предмет функциональной совместимости и&nbsp;доступности рекомендуемых товаров</p>
-<h3>Результаты проверки</h3>
-</div><div class="audit-placeholder"><span>Вставить оригинальный скриншот рекомендаций</span></div><div class="cs-body audit-continuation">
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>Существующие рекомендации поддерживают исследование ассортимента, но&nbsp;не&nbsp;выделяют функционально совместимые инструменты и&nbsp;включают недоступные для&nbsp;покупки товары</p></aside>
-<h3>5.5. Корзина и&nbsp;оформление заказа</h3>
-<p>Оценила возможности увеличения суммы заказа, информационную нагрузку формы оформления и&nbsp;доступность способов доставки</p>
-</div><div class="audit-placeholder"><span>Корзина</span></div><div class="audit-placeholder"><span>Товарные позиции и&nbsp;рекомендации</span></div><div class="audit-placeholder"><span>Оформление заказа</span></div><div class="cs-body audit-continuation">
-<p>Поля формы и&nbsp;способы доставки</p>
-<div class="audit-table"><table><thead><tr><th scope="col">№</th><th scope="col">Наблюдение</th><th scope="col">Рекомендация</th></tr></thead><tbody><tr><td>01</td><td>Ограниченное количество рекомендаций</td><td>Учитывать содержимое корзины</td></tr><tr><td>02</td><td>Высокая стоимость отдельных рекомендаций</td><td>Предлагать доступные сопутствующие товары</td></tr><tr><td>03</td><td>Отсутствие выраженной мотивации увеличения заказа</td><td>Рассмотреть порог бесплатной доставки</td></tr><tr><td>04</td><td>Второстепенные поля оформления</td><td>Оптимизировать форму</td></tr><tr><td>05</td><td>Ручной ввод адреса пункта выдачи Ozon</td><td>Автоматизировать выбор ПВЗ</td></tr><tr><td>06</td><td>Отдельная оплата Ozon Доставки</td><td>Интегрировать расчёт в&nbsp;оформление заказа</td></tr></tbody></table></div>
-<h3>Критические барьеры доставки</h3>
-<h3>1. Ozon Доставка</h3>
-<p>P1</p>
-</div><div class="audit-placeholder"><span>Вставить скриншот оформления доставки</span></div><div class="audit-placeholder"><span>Дополнительно — скриншот страницы «Доставка»</span></div><div class="cs-body audit-continuation">
-<p>Проблема: стоимость доставки оплачивается отдельно после&nbsp;оформления, а&nbsp;адрес пункта выдачи необходимо указать в&nbsp;комментариях к&nbsp;заказу</p>
-<p>Рекомендация: автоматизировать расчёт стоимости доставки и&nbsp;выбор пункта выдачи, отображать итоговую сумму до&nbsp;подтверждения заказа</p>
-<p>Результат: клиент оформил покупку плагина и&nbsp;внедрил изменения. Восстановить работоспособность интеграции и&nbsp;предусмотреть альтернативный сценарий при&nbsp;недоступности сервиса</p>
-</div><div class="audit-placeholder"><span>как стало после!</span></div><div class="cs-body audit-continuation">
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>Помимо ограниченных механик допродаж, выявлены барьеры на&nbsp;этапе завершения покупки. Восстановление работоспособности доставки и&nbsp;прозрачность итоговой стоимости заказа являются приоритетными задачами развития продукта</p></aside>
-<h3>5.6. Программа лояльности</h3>
-
-<div class="audit-grid audit-metrics audit-loyalty"><article class="audit-card audit-metric"><b>5–20%</b><p>Накопительная скидка</p></article><article class="audit-card audit-metric"><b>1%</b><p>Начисление бонусов</p></article><article class="audit-card audit-metric"><b>3 месяца</b><p>Срок действия бонусов</p></article><article class="audit-card audit-metric"><b>50%</b><p>Максимальная оплата бонусами</p></article><article class="audit-card audit-metric"><b>4–5%</b><p>Скидка за&nbsp;отзыв</p></article></div>
-</div><div class="audit-placeholder"><span>Вставить скриншот программы лояльности</span></div><div class="audit-placeholder"><span>Условия накопления скидок и&nbsp;начисления бонусов</span></div><div class="cs-body audit-continuation">
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>При&nbsp;низкой частоте покупок накопительная программа может терять привлекательность для&nbsp;клиента из-за&nbsp;длительного достижения порога скидки и&nbsp;ограниченного срока действия бонусов</p></aside>
-<p>Рекомендация: исследовать механики моментальной выгоды, включая порог бесплатной доставки</p>
-
-<h3>Что важно сохранить</h3>
-<ul class="audit-list"><li>быстрый доступ к&nbsp;каталогу и&nbsp;поиску</li><li>добавление товара из&nbsp;каталога</li><li>предварительный просмотр товара</li><li>избранное и&nbsp;сравнение</li><li>ненавязчивое уведомление о&nbsp;добавлении</li><li>возможность продолжить покупки из&nbsp;корзины</li></ul>
-<h3>Дополнительные находки исследования</h3>
-<p>В&nbsp;ходе обсуждения с&nbsp;владельцем выяснилось, что после&nbsp;смены домена в&nbsp;2022 году SEO-оптимизация сайта не&nbsp;проводилась. Проблема была обнаружена только в&nbsp;2026 году во&nbsp;время проведения аудита</p>
-<p>SEO-аудит и&nbsp;восстановление поисковой видимости выделены в&nbsp;отдельное направление развития продукта</p>
-<h3>Итоги UX-аудита</h3>
-<p>Информационная архитектура</p>
-<p>Актуализация структуры каталога и&nbsp;навигации</p>
-<p>Выбор товара</p>
-<p>Информативность карточки и&nbsp;функциональная совместимость инструментов</p>
-<p>Ценность заказа</p>
-<p>Комплекты, контекстные рекомендации и&nbsp;моментальная выгода</p>
-<p>Завершение покупки</p>
-<p>Прозрачная стоимость и&nbsp;работоспособность доставки</p>
-<p>Привлечение покупателей</p>
-<p>SEO-оптимизация и&nbsp;восстановление поисковой доступности</p>
-<p>Для&nbsp;дальнейшего UX/UI-проектирования выбрала карточку товара и&nbsp;корзину как ключевые точки принятия решения о&nbsp;покупке и&nbsp;формирования суммы заказа</p></div></section>
-<section class="cs-sec" id="audit6"><div class="cs-side"><h2 class="legal-section-title">06.&nbsp;Анализ конкурентов</h2></div><div class="cs-body"><p>Проанализировала 6 специализированных интернет-магазинов. Исследовала информационную архитектуру, товарные характеристики, вариативность, комплексные предложения и&nbsp;механики стимулирования покупок</p>
-<h3>Ключевые находки</h3>
-<article class="audit-card"><h4>Polimer Art Market</h4><p>Категоризация инструментов по&nbsp;видам создаваемых изделий</p></article><article class="audit-card"><h4>Lulu Art</h4><p>Объединение вайнеров и&nbsp;каттеров в&nbsp;одном разделе</p></article>
-
-<article class="audit-card"><h4>Kima for Art</h4><p>Комплексные наборы по&nbsp;направлениям творчества</p></article><article class="audit-card"><h4>Fitomold</h4><p>Комплекты функционально связанных инструментов</p></article><article class="audit-card"><h4>Flower Portrait</h4><p>Порог бесплатной доставки</p></article><article class="audit-card"><h4>Школа лепки «Татьянка»</h4><p>Выбор размеров и&nbsp;конфигураций внутри карточки</p></article>
-</div><div class="audit-placeholder"><span>скриншотв конкретных интерфейсных решений конкурентов</span></div><div class="audit-placeholder"><span>Вставить сравнительную матрицу конкурентов 6 магазинов × критерии исследованияКаталог, характеристики, совместимость, наборы, вариативность, доставка</span></div><div class="cs-body audit-continuation">
-<aside class="cs-call audit-conclusion"><i>Вывод</i><p>В&nbsp;условиях ограниченных ресурсов конкурировать с&nbsp;маркетплейсами по&nbsp;широте ассортимента, скидкам и&nbsp;логистике затруднительно. В&nbsp;качестве направления продуктовой дифференциации выбрала экспертный подбор инструментов и&nbsp;комплексные предложения</p></aside></div></section>
-<section class="cs-sec" id="audit7"><div class="cs-side"><h2 class="legal-section-title">07.&nbsp;Направления развития продукта</h2></div><div class="cs-body"><h3>01. Привлечение</h3>
-<p>SEO-оптимизация и&nbsp;восстановление поисковой видимости сайта</p>
-<h3>02. Ценность покупки</h3>
-<p>Совместимые инструменты, комплекты и&nbsp;товарные рекомендации</p>
-<h3>03. Завершение покупки</h3>
-<p>Прозрачная стоимость и&nbsp;стабильная работа сервисов доставки</p>
-<h3>04. Редизайн сайта и&nbsp;проработка пути пользователя</h3>
-<h3>Продуктовые гипотезы</h3>
-<div class="audit-table"><table><thead><tr><th scope="col">Гипотеза</th><th scope="col">Ожидаемый эффект</th><th scope="col">Метрики</th></tr></thead><tbody><tr><td>H1. Функциональная совместимость</td><td>Упрощение подбора инструментов</td><td>Attach Rate, время подбора</td></tr><tr><td>H2. Виртуальные комплекты</td><td>Увеличение количества товаров</td><td>UPT, AOV</td></tr><tr><td>H3. Рекомендации после&nbsp;добавления</td><td>Дополнительные покупки</td><td>Attach Rate</td></tr><tr><td>H4. Допродажи в&nbsp;корзине</td><td>Увеличение суммы заказа</td><td>AOV, UPT</td></tr><tr><td>H5. Бесплатная доставка</td><td>Мотивация увеличения заказа</td><td>AOV, CR, маржинальный доход</td></tr><tr><td>H6. Информационная иерархия</td><td>Упрощение выбора</td><td>Task Success Rate, Add-to-Cart Rate</td></tr><tr><td>H7. Вариативность товара</td><td>Упрощение сравнения размеров</td><td>Время и&nbsp;успешность выбора</td></tr><tr><td>H8. Вдохновляющий контент</td><td>Повышение интереса к&nbsp;товару</td><td>CTR, Add-to-Cart Rate</td></tr></tbody></table></div>
-<p>В&nbsp;рамках UX/UI-проектирования сфокусировалась на&nbsp;карточке товара и&nbsp;корзине. SEO и&nbsp;интеграции доставки выделены в&nbsp;отдельные направления развития, требующие привлечения профильных специалистов</p></div><div class="audit-placeholder"><span>Схема направлений развития продукта</span></div></section>
-<section class="cs-sec" id="audit8"><div class="cs-side"><h2 class="legal-section-title">08.&nbsp;User Flow</h2></div><div class="cs-body"><h3>AS-IS</h3>
-<ul class="audit-list"><li>поиск инструмента</li><li>изучение карточки товара</li><li>самостоятельный поиск сопутствующих инструментов</li><li>проверка характеристик и&nbsp;совместимости</li><li>добавление товаров в&nbsp;корзину</li><li>расчёт и&nbsp;выбор доставки</li><li>оформление заказа</li></ul>
-</div><div class="audit-placeholder"><span>Схема</span></div><div class="cs-body audit-continuation">
-<h3>TO-BE</h3>
-<ul class="audit-list"><li>поиск инструмента</li><li>информативная карточка товара</li><li>выбор совместимых товаров или&nbsp;комплекта</li><li>добавление в&nbsp;корзину</li><li>контекстные рекомендации</li><li>автоматический расчёт доставки</li><li>оформление заказа</li></ul>
-</div><div class="audit-placeholder"><span>Схема</span></div></section>
-<section class="cs-sec" id="audit9"><div class="cs-side"><h2 class="legal-section-title">09.&nbsp;UX/UI решения</h2></div><div class="cs-body"><h3>Решение 01. Информационная иерархия карточки товара</h3>
-<p>Вынесла значимые характеристики в&nbsp;основной товарный блок. Набор параметров адаптируется под&nbsp;товарную категорию, подробное описание сохраняется для&nbsp;инструкций и&nbsp;дополнительной информации</p>
-<p>Цель: упростить принятие решения о&nbsp;покупке</p>
-<p>До</p>
-<p>Исходная карточка товара</p>
-</div><div class="audit-placeholder"><span>Схема</span></div><div class="cs-body audit-continuation">
-<p>После</p>
-<p>Обновлённая карточка</p>
-</div><div class="audit-placeholder"><span>Выделить изменение расположения размеров, материала, назначения, наличия и&nbsp;условий доставки</span></div><div class="cs-body audit-continuation">
-<h3>Решение 02. Совместимые инструменты</h3>
-<p>Предусмотрела отдельный блок функционально совместимых товаров после&nbsp;основной информации о&nbsp;товаре, перед&nbsp;подробным описанием. Рекомендации учитывают назначение, размеры и&nbsp;другие значимые параметры</p>
-<p>Цель: сократить самостоятельный поиск сопутствующих инструментов</p>
-</div><div class="audit-placeholder"><span>Пример функциональной совместимости товаров</span></div><div class="cs-body audit-continuation">
-
-<h3>Решение 03. Комплекты</h3>
-<p>Объединила существующие товарные позиции в&nbsp;виртуальные комплекты без&nbsp;создания дополнительных физических наборов. Покупатель может приобрести отдельные инструменты или&nbsp;весь комплект одним действием</p>
-<p>Цель: увеличить количество товаров в&nbsp;заказе без&nbsp;расширения ассортимента</p>
-</div><div class="audit-placeholder"><span>Интерактивная демонстрация изменения состава комплекта</span></div><div class="audit-placeholder"><span>вставить макет и&nbsp;короткую анимацию выбора товаров с&nbsp;пересчётом стоимости</span></div><div class="cs-body audit-continuation">
-<h3>Решение 04. Разделение товарных рекомендаций</h3>
-<p>Разделила рекомендации по&nbsp;назначению, чтобы поддержать целенаправленные и&nbsp;импульсные покупки</p>
-<div class="audit-table"><table><thead><tr><th scope="col">Блок</th><th scope="col">Назначение</th></tr></thead><tbody><tr><td>Совместимые инструменты</td><td>Подбор товаров под&nbsp;конкретную творческую задачу</td></tr><tr><td>Вам также может понравиться</td><td>Исследование ассортимента и&nbsp;поиск вдохновения</td></tr><tr><td>Дополните заказ</td><td>Предложения с&nbsp;учётом содержимого корзины</td></tr></tbody></table></div>
-</div><div class="audit-placeholder"><span>- Вставить три компонента рекомендаций</span></div><div class="cs-body audit-continuation">
-<h3>Решение 05. Оптимизация корзины</h3>
-<p>Предусмотрела рекомендации доступных по&nbsp;стоимости товаров, дополняющих уже выбранные инструменты. Добавление дополнительных позиций не&nbsp;прерывает оформление заказа</p>
-<p>Цель: создать дополнительную точку роста среднего чека</p>
-<p>До</p>
-<p>Существующая корзина</p>
-</div><div class="audit-placeholder"><span>Схема</span></div><div class="cs-body audit-continuation">
-<p>После</p>
-<p>Корзина с&nbsp;допродажами</p>
-</div><div class="audit-placeholder"><span>Схема</span></div><div class="cs-body audit-continuation">
-<h3>Решение 06. Порог бесплатной доставки</h3>
-<p>Предложила индикатор суммы, необходимой для&nbsp;получения бесплатной доставки, как дополнительное экономическое преимущество покупки через&nbsp;собственный сайт</p>
-<p>В&nbsp;интерфейсной концепции использовала порог 5&nbsp;000&nbsp;₽. на&nbsp;основе анализа конкурентов. Рекомендовано внедрить сразу на&nbsp;сайт</p>
-<p>Цель: мотивировать покупателя объединять несколько товаров в&nbsp;один заказ</p>
-</div><div class="audit-placeholder"><span>Сумма заказа 3&nbsp;500&nbsp;₽ До&nbsp;бесплатной доставки осталось 1&nbsp;500&nbsp;₽</span></div><div class="cs-body audit-continuation">
-
-<h3>Решение 07. Непрерывность покупательского сценария</h3>
-<p>Сохранила ненавязчивое уведомление о&nbsp;добавлении товара вместо обязательного открытия боковой панели корзины. Пользователь самостоятельно выбирает момент перехода к&nbsp;оформлению</p>
-<p>Цель: исключить лишние прерывания при&nbsp;последовательном добавлении товаров</p>
-</div><div class="audit-placeholder"><span>Вставить макет уведомления, Состояние интерфейса после&nbsp;добавления товара в&nbsp;корзину</span></div><div class="cs-body audit-continuation">
-<h3>Дополнительные рекомендации по&nbsp;развитию продукта</h3>
-<p>Помимо интерфейсных изменений сформировала требования к&nbsp;техническому развитию интернет-магазина</p>
-<div class="audit-table"><table><thead><tr><th scope="col">Направление</th><th scope="col">Предлагаемое решение</th></tr></thead><tbody><tr><td>Ozon Доставка</td><td>Автоматический расчёт стоимости и&nbsp;отображение итоговой суммы до&nbsp;подтверждения заказа</td></tr><tr><td>Почта России</td><td>Исправление интеграции, проверка сценариев доставки и&nbsp;обработка ошибок</td></tr><tr><td>SEO</td><td>Технический аудит, проверка индексации, перенаправлений со&nbsp;старых доменов, оптимизация метаданных и&nbsp;структуры каталога</td></tr></tbody></table></div>
-<p>Рекомендации передаются профильным специалистам и&nbsp;не&nbsp;являются реализованными техническими решениями с&nbsp;моей стороны</p></div></section>
-<section class="cs-sec" id="audit10"><div class="cs-side"><h2 class="legal-section-title">10.&nbsp;Команда</h2></div><div class="cs-body"><p>Работала непосредственно с&nbsp;владельцем интернет-магазина. Совместно обсуждали бизнес-модель, ассортимент, коммерческие показатели, обратную связь покупателей и&nbsp;технические ограничения</p>
-<article class="audit-card"><h4>Владелец продукта</h4><p>Коммерческие данные, бизнес-процессы, обратная связь клиентов и&nbsp;операционные ограничения</p></article><article class="audit-card"><h4>UX/UI Designer</h4><p>Исследование, выявление проблем, продуктовые гипотезы, приоритизация и&nbsp;проектирование</p></article>
-</div><div class="audit-placeholder"><span>Вставить материалы взаимодействия, Фрагменты переписки с&nbsp;владельцем, исследовательские вопросы или&nbsp;рабочие материалы При&nbsp;наличии и&nbsp;с&nbsp;соблюдением конфиденциальности</span></div></section>
-<section class="cs-sec" id="audit11"><div class="cs-side"><h2 class="legal-section-title">11.&nbsp;Результаты</h2></div><div class="cs-body"><h3>Результаты исследования</h3>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>23&nbsp;854</b><p>Заказа в&nbsp;расширенной аналитике</p></article><article class="audit-card audit-metric"><b>6</b><p>Исследованных конкурентов</p></article><article class="audit-card audit-metric"><b>8</b><p>Продуктовых гипотез</p></article><article class="audit-card audit-metric"><b>7</b><p>Интерфейсных решений</p></article></div>
-<h3>Ключевые результаты проекта</h3>
-<p>Коммерческая аналитика</p>
-<p>850&nbsp;₽ против 3&nbsp;000&nbsp;₽</p>
-<p>Выявила разницу в&nbsp;среднем чеке между&nbsp;прямыми переходами, поиском и&nbsp;ВКонтакте</p>
-<p>Бизнес-исследование</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>−69,3%</b><p>Определила масштаб сокращения среднемесячного оборота собственных витрин</p></article></div>
-<p>Технические барьеры</p>
-<p>2 Выявила проблемные сценарии доставки, препятствующие оформлению заказа</p>
-<p>Поисковая доступность</p>
-<p>С&nbsp;2022 года выявила отсутствие SEO-оптимизации после&nbsp;смены домена</p>
-<h3>Ожидаемый продуктовый эффект</h3>
-<div class="audit-table"><table><thead><tr><th scope="col">Решение</th><th scope="col">Пользовательский эффект</th><th scope="col">Бизнес-метрика</th></tr></thead><tbody><tr><td>Информативная карточка</td><td>Упрощение выбора</td><td>Add-to-Cart Rate</td></tr><tr><td>Совместимые инструменты</td><td>Сокращение поиска</td><td>Attach Rate</td></tr><tr><td>Виртуальные комплекты</td><td>Комплексная покупка</td><td>UPT, AOV</td></tr><tr><td>Рекомендации в&nbsp;корзине</td><td>Обнаружение полезных товаров</td><td>AOV</td></tr><tr><td>Бесплатная доставка</td><td>Оптимизация расходов</td><td>AOV, CR</td></tr><tr><td>Исправление интеграций</td><td>Успешное оформление заказа</td><td>Checkout Completion Rate</td></tr><tr><td>SEO-оптимизация</td><td>Доступность сайта в&nbsp;поиске</td><td>Organic Traffic</td></tr></tbody></table></div>
-<h3>Моделирование бизнес-эффекта</h3>
-<p>Для&nbsp;оценки потенциала допродаж сформировала сценарную модель на&nbsp;основе первоначальной аналитики</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>850&nbsp;₽</b><p>Исходный средний чек группы прямых переходов</p></article><article class="audit-card audit-metric"><b>350&nbsp;₽</b><p>Стоимость дополнительного инструмента</p></article></div>
-<div class="audit-table"><table><thead><tr><th scope="col">Дополнительная доля заказов с&nbsp;допродажей</th><th scope="col">Расчётный средний чек</th><th scope="col">Рост</th></tr></thead><tbody><tr><td>10%</td><td>885&nbsp;₽</td><td>+4,1%</td></tr><tr><td>20%</td><td>920&nbsp;₽</td><td>+8,2%</td></tr><tr><td>30%</td><td>955&nbsp;₽</td><td>+12,4%</td></tr></tbody></table></div>
-<h3>Потенциал роста среднего чека</h3>
-<p>Исходный показатель</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>850&nbsp;₽</b><p>10% заказов с&nbsp;допродажей</p></article></div>
-<p>885&nbsp;₽</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>+4,1%</b><p>20% заказов с&nbsp;допродажей</p></article></div>
-<p>920&nbsp;₽</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>+8,2%</b><p>30% заказов с&nbsp;допродажей</p></article></div>
-<p>955&nbsp;₽</p>
-<div class="audit-grid audit-metrics"><article class="audit-card audit-metric"><b>+12,4%</b><p>Сценарная модель при&nbsp;неизменном количестве заказов, без&nbsp;учёта себестоимости, скидок и&nbsp;доставки. Не&nbsp;является подтверждённым результатом внедрения или&nbsp;прогнозом исключительно для&nbsp;собственного сайта</p></article></div>
-<h3>Метрики для&nbsp;дальнейшей оценки</h3>
-<div class="audit-table"><table><thead><tr><th scope="col">Метрика</th><th scope="col">Показатель</th><th scope="col">Цель</th></tr></thead><tbody><tr><td>Website Revenue</td><td>Оборот собственного сайта</td><td>Восстановление собственного канала продаж</td></tr><tr><td>AOV</td><td>Средний чек</td><td>Оценка эффективности механик допродаж</td></tr><tr><td>Add-to-Cart Rate</td><td>Конверсия из&nbsp;карточки товара в&nbsp;корзину</td><td>Оценка эффективности изменений карточки товара</td></tr><tr><td>Conversion Rate</td><td>Конверсия в&nbsp;покупку</td><td>Оценка эффективности покупательского сценария</td></tr></tbody></table></div></div><div class="audit-placeholder"><span>Иллюстрация результатов</span></div></section>
 
 <footer class="badge badge-contact" id="contact">
   <div class="badge-in">
     <div class="id">
-      <img class="avatar" src="../assets/img/marina-portrait.png?v=2" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
+      <img class="avatar" src="../assets/img/marina-violet.png" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
       <div class="id-text">
         <p class="who">Марина Ноготкова</p>
-        <p class="role">UX/UI-дизайнер<span class="nw"></span></p>
+        <p class="role">UX/UI‑дизайнер<span class="nw"></span></p>
       </div>
     </div>
     <div class="actions">
       <a class="btn" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-      <a class="btn btn-ghost" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <a class="btn btn-ghost" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <a class="btn-round" href="mailto:marina_designer@inbox.ru" aria-label="Написать на почту"><b>@</b></a>
-          <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div>
-    
   </div>
 </footer>
 </main>
 <script>(function(){var links=[].slice.call(document.querySelectorAll('.cs-nav a')),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.setAttribute('aria-current','true');var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}}})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.cs-sec').forEach(function(s){io.observe(s)})})();</script>
 <script src="../assets/cursor.js?v=standard-2" defer></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61312681ddcedf0',t:'MTc5NTgwMjg0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61312681ddcedf0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script defer src="../assets/marina-diagrams.js?v=contacts-2"></script>
+</body>
 </html>

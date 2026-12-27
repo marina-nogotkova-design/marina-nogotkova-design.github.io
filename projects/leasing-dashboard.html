@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Личный кабинет лизингополучателя — Марина Ноготкова</title>
-<meta name="description" content="Спроектировала кабинет клиента лизинга: ближайший платёж, статус договора, график, историю оплаты, документы и досрочный выкуп">
+<meta name="description" content="Когда у предпринимателя несколько договоров лизинга, легко пропустить платёж или перепутать суммы. Я спроектировала мобильный кабинет, в котором видно, сколько и когда платить по каждому договору и дошли ли деньги до лизинговой компании">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Личный кабинет лизингополучателя — Марина Ноготкова">
-<meta property="og:description" content="Спроектировала кабинет клиента лизинга: ближайший платёж, статус договора, график, историю оплаты, документы и досрочный выкуп">
+<meta property="og:description" content="Когда у предпринимателя несколько договоров лизинга, легко пропустить платёж или перепутать суммы. Я спроектировала мобильный кабинет, в котором видно, сколько и когда платить по каждому договору и дошли ли деньги до лизинговой компании">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/marina-favicon-v2.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/marina-favicon-v2.png">
 <link rel="preload" href="../assets/fonts/manrope-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/manrope-var-lat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=contacts-2">
 <style>
 .cs-hero .kino-status { margin-top:20px; max-width:66ch; line-height:1.45; }
 .cs-hero .kino-status + .cs-fig { margin-top:clamp(44px, 5vw, 72px) !important; }
@@ -49,147 +49,252 @@
 .cs-body .kino-result-note { margin-top:24px; font-size:16px; font-weight:500; line-height:1.45; }
 </style>
 <link rel="stylesheet" href="../assets/case-materials.css">
-<meta property="og:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<meta property="og:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="668">
 <meta property="og:image:alt" content="Марина Ноготкова — UX/UI-дизайн на основе исследований и аналитики">
-<meta name="twitter:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<meta name="twitter:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta name="twitter:image:alt" content="Марина Ноготкова — UX/UI-дизайнер">
-<meta property="og:url" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/projects/kinopoisk">
-<style id="unified-spacing">
-:root{--space-paragraph:16px;--space-related:16px;--space-component:24px;--space-topic:48px;--space-list:8px;--leading-copy:1.45;--leading-heading:1.25}
-html body .cs-body > * + *{margin-top:var(--space-component)!important}
-html body .cs-sec .cs-body > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body > :is(h3,h4){margin-top:var(--space-topic)!important;line-height:var(--leading-heading)}
-html body .cs-sec .cs-body > :is(h3,h4) + *{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > h3 + h4{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > :first-child{margin-top:0!important}
-html body .cs-sec .cs-body :is(p,li){line-height:var(--leading-copy)}
-html body .cs-sec .cs-body :is(h3,h4){line-height:var(--leading-heading)}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > :is(h3,h4) + p{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body .solution-item > h3{margin-bottom:0}
-html body .cs-sec .cs-body :is(.solutions-list,.ux-solutions,.flow-scenarios){gap:var(--space-topic)}
-html body .cs-sec .cs-body :is(.cs-list,.system-principles,.persona-tasks,.priority-card ul,.ux-solution ul,.system-card ul,.result-effect ul,.flow-comparison ol) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]){margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body table{line-height:var(--leading-copy)}
-html body .cs-side h2{margin-top:8px;line-height:var(--leading-heading)}
-html body .cs-body{padding-top:0}
-html body .cs-lead{line-height:var(--leading-copy)}
-html body .marina-job-head h3{line-height:var(--leading-heading);margin-top:8px}
-html body .marina-job-role{margin-top:8px;line-height:var(--leading-copy)}
-html body .marina-job-intro{margin-top:var(--space-paragraph);line-height:var(--leading-copy)}
-html body .marina-project-result span{line-height:var(--leading-copy)}
-html body .case-m span{line-height:var(--leading-copy)}
-@media(max-width:760px){:root{--space-paragraph:12px;--space-related:12px;--space-component:20px;--space-topic:32px;--space-list:8px}}
+<style>
+.cs-metrics.story-numbers{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}
+.story-numbers li{display:flex;flex-direction:column;align-items:flex-start}
+.story-numbers span{max-width:42ch;font-weight:500;font-size:16px;line-height:1.4}
+.cs-body .cs-call i,.cs-body .cs-fixes i{color:#c3aaff}
+.cs-side h2,.cs-body h3,.cs-hero h1{text-wrap:balance;overflow-wrap:anywhere}
+.cs-body p,.cs-body span,.story-numbers span,.cs-lead{text-wrap:pretty}
+.cs-nav a[aria-current]{background:#45385a}
+.cs-sec{scroll-margin-top:108px}
+@media(min-width:1101px) and (max-height:790px){
+ .cs{padding-top:90px}
+ .cs-hero .cs-meta,.cs-hero .story-numbers,.cs-nav{margin-top:24px}
+ .cs-hero .cs-lead{margin-top:16px;max-width:890px}
+}
+@media(max-width:760px){
+ .cs-meta{column-gap:16px;row-gap:6px}
+ .cs-meta div{background:none;border-radius:0;min-height:0;padding:0;gap:6px}
+ .cs-meta dd{font-weight:500}
+ .cs-hero .story-numbers,.cs-nav{margin-top:24px}
+}
+@media(max-width:365px){.cs-hero h1{font-size:28px}}
+@media(max-width:760px){
+ .cs-metrics.story-numbers{grid-template-columns:minmax(0,1fr);gap:10px}
+ .story-numbers li{padding:20px 22px}
+ .story-numbers span{font-size:15px}
+ .cs-sec{scroll-margin-top:120px}
+ .cs-side h2{font-size:26px}
+ .cs-hero h1{hyphens:auto}
+}
 </style>
-<style id="case-image-placeholders">
-.case-image-placeholder{display:block;width:100%;height:auto;background:#656565;border-radius:16px}
-.kino-step .case-image-placeholder{max-width:185px;margin-inline:auto}
-.dodo-step .case-image-placeholder{max-width:200px;margin-inline:auto}
-.mtc-step > .case-image-placeholder{margin-top:26px}
-.case-material-phone > .case-image-placeholder{width:calc(100% - 2 * clamp(20px, 3vw, 36px));max-width:280px;margin:clamp(20px, 3vw, 36px) auto;border-radius:12px}
-.case-detail-viewport > .case-image-placeholder{width:100%;height:100%;aspect-ratio:auto!important}
-</style>
-<style id="legal-section-headings">html body .cs-side h2.legal-section-title{color:#ba9cff;margin-top:0}</style>
-<style id="legal-cover-metrics">
-.cs-hero .cs-metrics.legal-cover-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:none;padding:0;list-style:none}
-.cs-hero .legal-cover-metrics li{min-width:0;background:var(--shell)}
-.cs-hero .legal-cover-metrics li b{color:#ba9cff}
-@media(max-width:760px){.cs-hero .cs-metrics.legal-cover-metrics{grid-template-columns:1fr}}
-</style>
-<style>.cs-hero .cs-meta + .legal-cover-metrics{margin-top:clamp(20px,3vw,28px)!important}</style>
-<style id="leasing-content">
-.cs-sec .leasing-placeholder{grid-column:1/-1;width:100%;aspect-ratio:1440/800;background:#656565;border-radius:20px;min-width:0}
-.cs-sec .leasing-continuation{grid-column:2;min-width:0}
-.leasing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-.leasing-card{background:var(--shell);border-radius:28px;padding:24px;min-width:0}
-.cs-body .leasing-card h4{font-size:20px;font-weight:600;line-height:1.25;margin:0}
-.cs-body .leasing-card p{margin:12px 0 0;font-size:18px;line-height:1.45}
-.cs-body .leasing-list{list-style:none;padding:0;margin:16px 0 0}
-.cs-body .leasing-list li{position:relative;padding-left:1.5em;margin:0}
-.cs-body .leasing-list li:before{content:"—";position:absolute;left:0}
-.cs-body .leasing-list li+li{margin-top:8px}
-.leasing-table{border:1px solid #3d3b4a;border-radius:24px;overflow-x:auto}
-.leasing-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.45;color:#f0edf7;min-width:480px}
-.leasing-table :is(th,td){padding:16px;text-align:left;vertical-align:top;overflow-wrap:break-word}
-.leasing-table thead th{background:rgba(255,255,255,.05);font-weight:600}
-.leasing-table tbody tr{border-top:1px solid #3d3b4a}
-.cs-body .leasing-conclusion > :is(i,p){font-size:18px;font-family:inherit;line-height:1.45;font-style:normal;font-weight:400}
-.cs-body .leasing-conclusion > i{font-weight:600}
-.cs-body .leasing-solution h3{margin:0 0 24px}
-.cs-body .leasing-solution p{margin:16px 0 0}
-.leasing-status{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.leasing-status span{background:var(--shell);border-radius:16px;padding:12px 16px}
-.leasing-results{grid-template-columns:repeat(3,minmax(0,1fr))}
-.leasing-results strong{display:block;color:#ba9cff;font-size:clamp(28px,3vw,48px);font-weight:600;line-height:1.1;margin-top:16px;letter-spacing:-.05em}
-@media(max-width:1100px){.cs-sec .leasing-continuation{grid-column:1/-1}}
-@media(max-width:760px){.leasing-grid,.leasing-results{grid-template-columns:1fr}.leasing-card{padding:20px;border-radius:22px}.cs-body .leasing-card p,.cs-body .leasing-conclusion > :is(i,p){font-size:16px}.leasing-table table{font-size:14px;min-width:360px}.leasing-table :is(th,td){padding:10px}.leasing-table{border-radius:16px}}
-</style></head>
+<link rel="stylesheet" href="../assets/marina-diagrams.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-spacing.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-frames.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-case-layout.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-type.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/artwork.css?v=contacts-2">
+<script src="../assets/artwork.js?v=contacts-2" defer></script>
+</head>
 <body>
 <nav class="dock" aria-label="Навигация">
   <a class="dock-home" href="../index.html" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <a class="dock-link" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener">Резюме</a>
+  <a class="dock-link" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener">Резюме</a>
   <a class="dock-cta" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener">Написать</a>
 </nav>
 <a class="back" href="../index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Назад</span></a>
 <main class="project cs">
-<header class="cs-hero">
-  <h1>Leasing — мобильное приложение для&nbsp;лизингополучателей</h1>
-  <p class="cs-lead">Мобильное приложение для&nbsp;самостоятельного управления финансовыми обязательствами по&nbsp;договорам лизинга. Позволяет предпринимателям контролировать начисления, совершать платежи и&nbsp;отслеживать их поступление без&nbsp;отрыва от&nbsp;операционной деятельности</p>
-  <dl class="cs-meta"><div><dt>Платформа</dt><dd>Mobile App</dd></div><div><dt>Ниша</dt><dd>FinTech / Leasing / B2B</dd></div><div><dt>Роль</dt><dd>UX/UI Designer</dd></div></dl>
-  <ul class="cs-metrics centi-hero-metrics legal-cover-metrics">
-<li><b>3 из&nbsp;3</b><span>участников нашли информацию о&nbsp;ближайшем платеже</span></li>
-<li><b>до&nbsp;30 сек.</b><span>поиск суммы и&nbsp;даты ближайшего платежа у&nbsp;2 из&nbsp;3 участников</span></li>
-<li><b>2 клика</b><span>запрос акта сверки вместо обращения к&nbsp;менеджеру</span></li>
-</ul>
-  <div class="cs-fig"><div class="case-image-placeholder" style="aspect-ratio:1512 / 982" aria-hidden="true"></div></div>
+<header class="cs-hero" id="kino-overview">
+<h1>Личный кабинет лизингополучателя</h1>
+<p class="cs-lead">Когда у предпринимателя несколько договоров лизинга, легко пропустить платёж или перепутать суммы. Я спроектировала мобильный кабинет, в котором видно, сколько и когда платить по каждому договору и дошли ли деньги до лизинговой компании</p>
+<dl class="cs-meta"><div><dt>Формат</dt><dd>Проектная практика</dd></div><div><dt>Ниша</dt><dd>Финансовые сервисы, B2B</dd></div><div><dt>Роль</dt><dd>UX/UI‑дизайнер</dd></div></dl>
+<ul class="cs-metrics story-numbers"><li><b>2 из 3</b><span>участников UX‑теста нашли сумму и дату ближайшего платежа быстрее чем за 30 секунд</span></li><li><b>2 клика</b><span>до запроса акта сверки или счёта на оплату без обращения к менеджеру</span></li></ul>
+<figure class="mn-viz" id="payment-map" data-ink="violet"><div class="mn-lane" style="--n:4" data-count="4"><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18l-2-3V9a7 7 0 1 0-14 0v5zM10 21h4"/></svg><b>Напоминание</b><span class="mn-sub">С учётом срока перевода</span></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M9 12h6M9 16h4"/></svg><b>Договор</b><span class="mn-sub">Дата и сумма взноса</span></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM2 10h20M6 15h3"/></svg><b>Оплата</b><span class="mn-sub">Вся сумма или часть</span></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M8 12l3 3 6-6"/></svg><b>Зачисление</b><span class="mn-sub">Уведомление о поступлении</span></div></div></figure>
+
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-00" id="maket-03-01">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-22 -15h44v35h-44z M-22 -5h44 M-12 -21v12 M12 -21v12 M-11 7h4 M3 7h7" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Личный кабинет с графиком платежей</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/01.png" alt="Личный кабинет с графиком платежей">
+</span>
 </header>
+<nav class="cs-nav" aria-label="Разделы кейса"><a href="#s1">Проблема</a><a href="#research">Интервью</a><a href="#s2">Решение</a><a href="#s3">Платежи</a><a href="#s4">Начисления</a><a href="#s7">Документы</a><a href="#s9">UX‑тест</a><a href="#results">Результаты</a><a href="#next">Дальше</a></nav>
+<section class="cs-sec" id="s1">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">01 · Проблема</p><h2>Почему клиенты пропускали срок оплаты</h2></div>
+<div class="cs-body"><p>Когда я работала юристом в лизинговой компании, клиенты часто обращались к менеджеру за графиком платежей, остатком долга и документами. Иногда о пропущенном платеже они узнавали, когда компания уже начислила неустойку</p><p>Мне нужно было помочь предпринимателю понять, когда отправить деньги, сколько внести по каждому договору и как убедиться, что компания получила перевод</p></div>
+</div>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-01" id="maket-03-02">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M20 0a20 20 0 1 1-40 0 20 20 0 1 1 40 0 M0 -12v13l10 5" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">График взносов и срок поступления денег</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/02.png" alt="График взносов и срок поступления денег">
+</span>
+</section>
+<section class="cs-sec" id="research">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">02 · Интервью</p><h2>Почему даты по договору недостаточно</h2></div>
+<div class="cs-body"><p>Я разобрала обращения и юридическую переписку, провела 3 интервью с предпринимателями и составила карту пути клиента от заключения договора до выкупа имущества</p><p>На этапе оплаты я разделила два события. Сначала клиент отправляет деньги, затем лизинговая компания получает их. Если в кабинете показать только дату по договору, клиенту придётся самому рассчитывать, когда отправить перевод</p><aside class="cs-call"><i>Риск для клиента</i><p>Срок по договору и день, когда нужно отправить деньги, могут не совпадать. Если вспомнить об оплате в последний день, перевод может прийти с опозданием</p></aside></div>
+</div>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-02" id="maket-03-03">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-6 -20h12v10h-12z M0 -10v11 M-21 10v-9h42v9 M0 1v9 M-26 10h10v10h-10z M-5 10h10v10h-10z M16 10h10v10h-10z"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Карта пути клиента по договору лизинга</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/03.png" alt="Карта пути клиента по договору лизинга">
+</span>
+</section>
+<section id="s2" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><span id="s2b" aria-hidden="true"></span><p class="cs-label">03 · Выбор решения</p><h2>Почему я отказалась от автоплатежа</h2></div>
+<div class="cs-body">
+<p>Автоплатёж мог бы решить проблему забытых взносов. Но на интервью предприниматели объяснили, почему им важно самим выбирать момент списания. Платежи крупные, выручка поступает неравномерно, и сегодня на перевод может быть доступна только часть суммы</p>
+<p>Я решила напоминать о взносе заранее, с учётом срока банковского перевода. Получив напоминание, предприниматель сам выбирает, сколько перевести сейчас. В кабинете можно оплатить и часть долга</p>
+<p>А вот назначение платежа я предложила заполнять автоматически. Договор и период уже известны, и клиенту не приходится переносить реквизиты вручную</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-03" id="maket-03-04">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-22 -15h44v35h-44z M-22 -5h44 M-12 -21v12 M12 -21v12 M-11 7h4 M3 7h7" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Напоминание о платеже и выбор даты перевода</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/04.png" alt="Напоминание о платеже и выбор даты перевода">
+</span>
+</section>
+<section id="s3" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><span id="s5" aria-hidden="true"></span><span id="s6" aria-hidden="true"></span><p class="cs-label">04 · Платежи</p><h2>Как понять, какой договор оплатить первым</h2></div>
+<div class="cs-body">
+<p>Если у клиента несколько договоров, ему пришлось бы открывать каждый график и сравнивать даты по памяти. Я вынесла на главный экран список действующих договоров. Напротив каждого показала статус, сумму и дату ближайшего платежа. Задолженность и неустойку выделила отдельно, чтобы их можно было отличить от очередного взноса</p>
+<ul class="cs-cards"><li><b>До оплаты</b><span>Клиент открывает договор, сверяет график и историю платежей, выбирает сумму и способ оплаты</span></li><li><b>После оплаты</b><span>Клиент видит статус перевода. Когда компания получит деньги, приложение отправит уведомление</span></li></ul>
+<h3>Почему разделила отправку и зачисление</h3>
+<p>Даже после списания денег клиенту приходилось звонить менеджеру, чтобы узнать, дошёл ли перевод. Поэтому я разделила путь платежа на 3 состояния, а уведомление привязала к моменту, когда компания получила деньги</p>
+</div>
+</div>
+<figure class="mn-viz" id="payment-state" data-ink="mint"><div class="mn-lane" style="--n:3" data-count="3"><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10L22 2l-8 20-3-9-9-3m9 3L22 2"/></svg><b>Отправлен</b><span class="mn-sub">Банк принял перевод</span></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M12 6v6l4 2"/></svg><b>В обработке</b><span class="mn-sub">Ждём поступления денег</span></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M8 12l3 3 6-6"/></svg><b>Зачислен</b><span class="mn-sub">Деньги на счёте компании</span></div></div></figure>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-s3" id="maket-03-05">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-25 -17h50v39h-50z M-25 -5h50 M-14 -23v12 M14 -23v12 M-14 6h5 M-14 14h5 M2 9l5 5 10-11" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Ближайший платёж и статус зачисления</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/05.png" alt="Ближайший платёж и статус зачисления">
+</span>
+</section>
+<section id="s4" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">05 · Начисления</p><h2>За какой платёж начислили неустойку</h2></div>
+<div class="cs-body">
+<p>Увидев неустойку, клиенту нужно разобраться, какой взнос просрочен и на каком основании начислена эта сумма. Показать подробный расчёт я не могла из‑за внутренних правил компании</p>
+<p>Я связала начисление с конкретным взносом. В карточке клиент видит сумму и период просрочки, а по ссылке открывает нужный пункт договора. Так можно сверить даты с графиком и прочитать условие, по которому начислили неустойку</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-05" id="maket-03-06">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M0 -21l24 41h-48z M0 -5v10 M0 12v1" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Просроченный взнос и сумма неустойки</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/06.png" alt="Просроченный взнос и сумма неустойки">
+</span>
+</section>
+<section id="s7" class="cs-sec">
+<div class="mn-copy">
+<div class="cs-side"><span id="s8" aria-hidden="true"></span><p class="cs-label">06 · Документы</p><h2>Что можно получить сразу, а что нужно запросить</h2></div>
+<div class="cs-body">
+<p>В разделе документов я разделила действия по тому, что произойдёт после нажатия. Договор, график платежей и дополнительные соглашения уже готовы, их можно скачать. Если документ ещё нужно подготовить, я предлагаю отправить запрос</p>
+<ul class="cs-cards"><li><b>Акт сверки и счёт</b><span>За 2 клика клиент отправляет запрос без звонка менеджеру. Акт появится в кабинете, когда его подготовит бухгалтерия</span></li><li><b>Досрочный выкуп</b><span>Сумма зависит от истории платежей и начислений. Клиент подаёт заявку, получает индивидуальный расчёт и переходит к подписанию документов и оплате</span></li></ul>
+</div>
+</div>
+<figure class="mn-viz" id="document-path" data-ink="sky"><div class="mn-duo"><div class="mn-tile"><b><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M12 6v6l4 2"/></svg>Договор</b><div class="mn-walk"><span>Открыть документы</span><span>Выбрать договор</span><span>Скачать файл</span></div></div><div class="mn-tile mn-hot"><b><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M8 12l3 3 6-6"/></svg>Акт сверки</b><div class="mn-walk"><span>Запросить акт</span><span>Дождаться подготовки</span><span>Скачать готовый акт</span></div></div></div></figure>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-s7" id="maket-03-07">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-19 -24h25l13 13v34h-38z M6 -24v14h13 M-10 -2h10 M-10 6h6 M1 12l5 4 10-11" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Запрос акта сверки и счёта</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/07.png" alt="Запрос акта сверки и счёта">
+</span>
+</section>
+<section class="cs-sec" id="s9">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">07 · UX‑тест</p><h2>Как я проверяла главный экран</h2></div>
+<div class="cs-body"><p>На прототипе из вайрфреймов я проверила, смогут ли 3 участника найти сумму и дату ближайшего платежа и запросить акт сверки</p><p>Я отдельно смотрела, сколько времени занимает поиск суммы и даты. Именно эти данные я вынесла из графика на главный экран, чтобы клиенту не приходилось открывать каждый договор</p></div>
+</div>
+<figure class="mn-viz" id="payment-test" aria-label="Результат поиска суммы и даты платежа" data-ink="sky"><div class="mn-ring"><div class="mn-donut" style="--fill:66.6667%"><strong>2 из 3</strong></div><div><b>Нашли сумму и дату быстрее чем за 30 секунд</b><span class="mn-sub">Третий участник тоже справился, но ему понадобилось больше времени и уточняющие вопросы</span></div></div></figure>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-07" id="maket-03-08">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M11 -4a16 16 0 1 1-32 0 16 16 0 1 1 32 0 M7 8l14 14 M-12 -4h14" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Поиск даты и суммы на вайрфрейме</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/08.png" alt="Поиск даты и суммы на вайрфрейме">
+</span>
+</section>
+<section class="cs-sec" id="results">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">08 · Результаты</p><h2>Что получилось найти без менеджера</h2></div>
+<div class="cs-body"><p>2 из 3 участников нашли сумму и дату ближайшего платежа быстрее чем за 30 секунд. Третий участник задал уточняющие вопросы и нашёл данные позже</p>
+<p>Для запроса документов больше не нужно обращаться к менеджеру. В прототипе за 2 клика можно отправить запрос на акт сверки или счёт. Готовый акт появится после того, как его подготовит бухгалтерия</p></div>
+</div>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-08" id="maket-03-09">
+  <svg class="mn-phones" viewBox="0 0 458 264" fill="none" aria-hidden="true"><g transform="translate(6 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="33" width="108" height="74" rx="9" opacity=".22"/><rect x="14" y="122" width="80" height="6" rx="3" opacity=".25"/><rect x="14" y="137" width="105" height="6" rx="3" opacity=".25"/><rect x="14" y="152" width="99" height="6" rx="3" opacity=".25"/><rect x="14" y="167" width="61" height="6" rx="3" opacity=".25"/></g><g transform="translate(160 3)" opacity="1" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><path d="M-16 -22h20l12 12v32h-32z M4 -22v12h12 M-7 0h14 M-7 9h9" transform="translate(68 87) scale(1.1)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="23" y="145" width="90" height="6" rx="3" opacity=".38"/><rect x="35" y="160" width="66" height="5" rx="2.5" opacity=".19"/></g><g transform="translate(314 18)" opacity="0.54" fill="currentColor"><rect width="136" height="242" rx="22" fill="#17151f"/><rect width="136" height="242" rx="22" opacity=".085"/><rect x="49" y="10" width="38" height="5" rx="3" opacity=".32"/><rect x="14" y="193" width="108" height="23" rx="11.5" opacity=".4"/><rect x="46" y="231" width="44" height="3" rx="1.5" opacity=".33"/><rect x="14" y="34" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="38" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="51" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="74" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="78" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="91" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="114" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="118" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="131" width="46" height="5" rx="2.5" opacity=".19"/><rect x="14" y="154" width="27" height="27" rx="6" opacity=".21"/><rect x="49" y="158" width="65" height="6" rx="3" opacity=".39"/><rect x="49" y="171" width="46" height="5" rx="2.5" opacity=".19"/></g></svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Выбор документа без обращения к менеджеру</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/09.png" alt="Выбор документа без обращения к менеджеру">
+</span>
+</section>
+<section class="cs-sec" id="next">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">09 · Что дальше</p><h2>Что клиент решит оплатить первым</h2></div>
+<div class="cs-body"><p>На следующей проверке я бы дала участнику несколько договоров. У одного скоро наступает срок взноса, по другому уже есть долг. Попросила бы назвать сумму очередного платежа и объяснить свой выбор</p>
+<p>Так я смогу проверить, отличает ли человек ближайший взнос от задолженности и неустойки. Если суммы путают, пересмотрю подписи и порядок данных на главном экране</p></div>
+</div>
+<span class="mn-frame" data-kind="lease" data-mockup="lease-block-09" id="maket-03-10">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-23 -18h18v36h-18z M5 -18h18v36h-18z M-17 -9h6 M11 -9h6"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Ближайший взнос и задолженность по разным договорам</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/03-leasing/10.png" alt="Ближайший взнос и задолженность по разным договорам">
+</span>
+</section>
 
-<nav class="cs-nav" aria-label="Разделы кейса"><a href="#s1">01.&nbsp;Исследование</a><a href="#s2">02.&nbsp;Продуктовая проблема</a><a href="#s3">03.&nbsp;JTBD</a><a href="#s4">04.&nbsp;Продуктовая стратегия</a><a href="#s5">05.&nbsp;User Flow</a><a href="#s6">06.&nbsp;UX/UI-решения</a><a href="#s7">07.&nbsp;Системный подход</a><a href="#s8">08.&nbsp;Работа с&nbsp;командой</a><a href="#s9">09.&nbsp;Результаты</a></nav>
-
-<section class="cs-sec" id="s1"><div class="cs-side"><h2 class="legal-section-title">01.&nbsp;Исследование</h2></div><div class="cs-body"><h3>Бизнес-контекст</h3><p>В&nbsp;лизинговой компании существует личный кабинет, обеспечивающий доступ к&nbsp;договорам, графикам платежей, начислениям и&nbsp;финансовым операциям. Однако предприниматели, самостоятельно управляющие финансовыми обязательствами, совмещают эту деятельность с&nbsp;операционными задачами бизнеса. Высокая рабочая нагрузка и&nbsp;необходимость контролировать несколько договоров увеличивают риск несвоевременной оплаты. Для&nbsp;компании просроченная задолженность означает дополнительные расходы на&nbsp;сопровождение клиентов, претензионную работу и&nbsp;судебное взыскание</p><p>В&nbsp;основу исследования легли профессиональный опыт работы в&nbsp;лизинговой компании и&nbsp;анализ реальных сценариев взаимодействия с&nbsp;клиентами</p><h3>Методы исследования</h3><ul class="leasing-list"><li>анализ типовых обращений клиентов</li><li>анализ юридической переписки</li><li>анализ причин просроченной задолженности</li><li>анализ пояснений клиентов в&nbsp;рамках судебных процессов</li><li>интервью с&nbsp;тремя индивидуальными предпринимателями</li><li>CJM от&nbsp;заключения договора до&nbsp;выкупа предмета лизинга</li><li>сегментация аудитории и&nbsp;JTBD</li></ul><h3>Целевая аудитория</h3><p>Индивидуальные предприниматели и&nbsp;владельцы малого бизнеса, самостоятельно контролирующие и&nbsp;оплачивающие лизинговые обязательства</p><h3>Предприниматель</h3><p>Обобщённый портрет на&nbsp;основе интервью</p><div class="leasing-grid"><article class="leasing-card"><h4>2–3 договора лизинга</h4><p>Одновременный контроль нескольких обязательств</p></article><article class="leasing-card"><h4>Высокая операционная нагрузка</h4><p>Совмещает управление бизнесом и&nbsp;непосредственную работу</p></article><article class="leasing-card"><h4>Самостоятельное управление финансами</h4><p>Не&nbsp;всегда имеет возможность нанять бухгалтера</p></article><article class="leasing-card"><h4>Контроль денежных средств</h4><p>Предпочитает ручную оплату автоматическому списанию</p></article></div><h3>Ключевые инсайты</h3><div class="leasing-table"><table><thead><tr><th scope="col">Наблюдение</th><th scope="col">Пользовательская потребность</th></tr></thead><tbody><tr><td>Предприниматели совмещают несколько рабочих ролей</td><td>Быстрое совершение финансовых операций</td></tr><tr><td>Клиенты самостоятельно контролируют даты платежей</td><td>Своевременное информирование</td></tr><tr><td>Автоплатежи нежелательны из-за&nbsp;крупных сумм и&nbsp;кассовых разрывов</td><td>Самостоятельное принятие решения об&nbsp;оплате</td></tr><tr><td>Клиенты управляют несколькими договорами</td><td>Раздельный контроль обязательств</td></tr><tr><td>Юридические условия договора сложны для&nbsp;восприятия</td><td>Понятное представление начислений</td></tr><tr><td>Клиенты не&nbsp;понимают порядок распределения платежей</td><td>Прозрачность финансовых операций</td></tr><tr><td>Не&nbsp;всегда есть возможность нанять бухгалтера</td><td>Самостоятельное управление обязательствами</td></tr></tbody></table></div><aside class="cs-call leasing-conclusion"><i>Вывод</i><p>Пользователям необходимо не&nbsp;расширение функциональности существующего личного кабинета, а&nbsp;сокращение трудозатрат на&nbsp;управление лизинговыми обязательствами</p></aside></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
-
-<section class="cs-sec" id="s2"><div class="cs-side"><h2 class="legal-section-title">02.&nbsp;Продуктовая проблема</h2></div><div class="cs-body"><p>Предприниматели самостоятельно контролируют финансовые обязательства в&nbsp;условиях высокой рабочей нагрузки. Пропуск даты платежа, откладывание оплаты и&nbsp;неучёт сроков банковских переводов создают дополнительные риски возникновения просроченной задолженности. Недостаточная прозрачность начисления неустойки и&nbsp;статусов платежей приводит к&nbsp;повторным обращениям клиентов и&nbsp;увеличивает нагрузку на&nbsp;сотрудников компании</p><h3>Причины просроченной задолженности</h3><div class="leasing-grid"><article class="leasing-card"><h4>Управляемые причины</h4><p>Зона влияния продукта</p><ul class="leasing-list"><li>пропуск даты платежа</li><li>высокая рабочая нагрузка</li><li>откладывание оплаты</li><li>неучёт сроков перевода</li><li>непонимание начислений</li><li>неопределённость статуса платежа</li></ul></article><article class="leasing-card"><h4>Неуправляемые причины</h4><p>За&nbsp;пределами возможностей продукта</p><ul class="leasing-list"><li>кассовые разрывы</li><li>недостаток денежных средств</li><li>финансовая нестабильность</li><li>намеренное неисполнение обязательств</li></ul></article></div><h3>Влияние на&nbsp;бизнес</h3><ul class="leasing-list"><li>просроченная задолженность</li><li>начисление неустойки</li><li>дополнительная нагрузка на&nbsp;менеджеров и&nbsp;бухгалтерию</li><li>претензионная работа</li><li>судебное взыскание</li><li>рост операционных и&nbsp;финансовых издержек</li></ul><aside class="cs-call leasing-conclusion"><i>Вывод</i><p>Продуктовая задача: сократить количество барьеров, препятствующих своевременному исполнению финансовых обязательств, и&nbsp;повысить самостоятельность клиентов</p></aside></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
-
-
-
-<section class="cs-sec" id="s3"><div class="cs-side"><h2 class="legal-section-title">03.&nbsp;JTBD</h2></div><div class="cs-body"><article class="leasing-card"><h4>Основная пользовательская задача</h4><p>Когда я управляю бизнесом и&nbsp;самостоятельно контролирую несколько договоров лизинга, я хочу быстро проверять и&nbsp;оплачивать финансовые обязательства со&nbsp;смартфона, чтобы не&nbsp;отвлекаться от&nbsp;работы, избегать дополнительных расходов и&nbsp;сохранять контроль над&nbsp;финансами</p></article><div class="leasing-table"><table><thead><tr><th scope="col">Когда</th><th scope="col">Я хочу</th><th scope="col">Чтобы</th></tr></thead><tbody><tr><td>Приближается дата платежа</td><td>Быстро совершить оплату</td><td>Избежать просрочки</td></tr><tr><td>У&nbsp;меня несколько договоров</td><td>Видеть обязательства по&nbsp;каждому</td><td>Контролировать финансовую нагрузку</td></tr><tr><td>Возникает задолженность</td><td>Понимать её размер и&nbsp;структуру</td><td>Планировать расходы</td></tr><tr><td>Начисляется неустойка</td><td>Понимать основание начисления</td><td>Не&nbsp;обращаться за&nbsp;разъяснениями</td></tr><tr><td>Я совершил оплату</td><td>Отслеживать статус платежа</td><td>Быть уверенным в&nbsp;поступлении средств</td></tr><tr><td>Хочу досрочно выкупить имущество</td><td>Получить актуальный расчёт</td><td>Планировать завершение договора</td></tr></tbody></table></div></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
-
-<section class="cs-sec" id="s4"><div class="cs-side"><h2 class="legal-section-title">04.&nbsp;Продуктовая стратегия</h2></div><div class="cs-body"><h3>Концепция продукта</h3><p>Мобильное приложение становится дополнительным каналом взаимодействия с&nbsp;лизингополучателями, концентрируясь на&nbsp;наиболее востребованных финансовых сценариях. Продукт не&nbsp;заменяет существующий личный кабинет, а&nbsp;адаптирует управление обязательствами под&nbsp;повседневный контекст предпринимателя и&nbsp;привычные паттерны мобильных финансовых сервисов</p><div class="leasing-grid"><article class="leasing-card"><h4>Скорость</h4><p>Минимизация действий для&nbsp;совершения оплаты</p></article><article class="leasing-card"><h4>Прозрачность</h4><p>Понятное представление начислений и&nbsp;статусов</p></article><article class="leasing-card"><h4>Контроль</h4><p>Самостоятельное управление обязательствами</p></article><article class="leasing-card"><h4>Доступность</h4><p>Финансовые операции без&nbsp;привязки к&nbsp;компьютеру</p></article></div><h3>Продуктовые гипотезы</h3><div class="leasing-table"><table><thead><tr><th scope="col">Гипотеза</th><th scope="col">Ожидаемый эффект</th><th scope="col">Метрика для&nbsp;проверки</th></tr></thead><tbody><tr><td>Упрощение мобильной оплаты</td><td>Снижение количества отложенных платежей</td><td>Доля своевременных оплат</td></tr><tr><td>Персонализированные напоминания</td><td>Сокращение просрочек по&nbsp;человеческому фактору</td><td>Доля просроченных платежей</td></tr><tr><td>Прозрачность начислений</td><td>Повышение собираемости неустойки</td><td>Доля погашенной неустойки</td></tr><tr><td>Отображение статусов платежей</td><td>Снижение повторных обращений</td><td>Количество обращений по&nbsp;статусам</td></tr><tr><td>Самостоятельный запрос документов</td><td>Снижение нагрузки на&nbsp;менеджеров</td><td>Доля запросов через&nbsp;приложение</td></tr><tr><td>Быстрые финансовые сценарии</td><td>Сокращение трудозатрат предпринимателя</td><td>Время выполнения задачи</td></tr></tbody></table></div><h3>Приоритизация MVP</h3><div class="leasing-table"><table><thead><tr><th scope="col">MVP</th><th scope="col">Дальнейшее развитие</th></tr></thead><tbody><tr><td>Управление договорами</td><td>Финансовая аналитика</td></tr><tr><td>Оплата текущих платежей</td><td>Расширенный электронный документооборот</td></tr><tr><td>Погашение задолженности</td><td>Управление страхованием</td></tr><tr><td>Оплата неустойки</td><td>Чат с&nbsp;менеджером</td></tr><tr><td>График и&nbsp;история платежей</td><td>Оформление нового лизинга</td></tr><tr><td>Статусы платежей</td><td>Расширенное управление договорами</td></tr><tr><td>Персонализированные уведомления</td><td>Дополнительные финансовые сервисы</td></tr><tr><td>Запрос и&nbsp;скачивание документов</td><td></td></tr><tr><td>Досрочный выкуп</td><td></td></tr></tbody></table></div><p>Автоматическое списание платежей не&nbsp;включено в&nbsp;MVP, поскольку участники интервью предпочитают самостоятельно контролировать движение денежных средств</p></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
-
-<section class="cs-sec" id="s5"><div class="cs-side"><h2 class="legal-section-title">05.&nbsp;User Flow</h2></div><div class="cs-body"><div class="leasing-grid"><article class="leasing-card"><h4>AS-IS — текущий сценарий</h4><ul class="leasing-list"><li>получение напоминания или&nbsp;самостоятельная проверка графика</li><li>вход в&nbsp;существующий личный кабинет</li><li>проверка обязательств по&nbsp;договору</li><li>совершение оплаты</li><li>повторный вход для&nbsp;проверки поступления платежа</li><li>обращение к&nbsp;сотруднику при&nbsp;необходимости уточнения информации</li></ul></article><article class="leasing-card"><h4>TO-BE — мобильный сценарий</h4><ul class="leasing-list"><li>получение push-уведомления или&nbsp;вход в&nbsp;приложение</li><li>выбор договора и&nbsp;проверка суммы</li><li>подтверждение суммы и&nbsp;способа оплаты</li><li>получение статуса платежа и&nbsp;уведомления о&nbsp;зачислении</li></ul></article></div><aside class="cs-call leasing-conclusion"><i>Вывод</i><p>Основное изменение заключается не&nbsp;только в&nbsp;сокращении количества действий, но&nbsp;и в&nbsp;устранении необходимости повторно проверять поступление денежных средств вручную</p></aside><h3>Платёжный сценарий</h3></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
-
-<section class="cs-sec" id="s6"><div class="cs-side"><h2 class="legal-section-title">06.&nbsp;UX/UI-решения</h2></div><div class="cs-body"><article class="leasing-solution"><h3>01. Управление несколькими договорами</h3><p><strong>Проблема:</strong> предпринимателю необходимо одновременно контролировать обязательства по&nbsp;нескольким договорам</p><p><strong>Решение:</strong> главный экран организован вокруг действующих договоров. По&nbsp;каждому отображаются ближайший платёж, задолженность, неустойка и&nbsp;доступные действия. Предусмотрена отдельная оплата по&nbsp;договору и&nbsp;совокупная оплата всех обязательств</p><p><strong>Ценность:</strong> прозрачность финансовой нагрузки и&nbsp;быстрый переход к&nbsp;целевому действию</p></article></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div><div class="cs-body leasing-continuation"><article class="leasing-solution"><h3>02. Гибкий платёжный сценарий</h3><p><strong>Проблема:</strong> крупные суммы платежей и&nbsp;нестабильный денежный поток требуют самостоятельного контроля расходов</p><p><strong>Решение:</strong> пользователь может скорректировать сумму, совершить частичную оплату и&nbsp;выбрать удобный способ платежа. Назначение платежа формируется автоматически с&nbsp;учётом договора и&nbsp;периода. Распределение средств осуществляется в&nbsp;соответствии с&nbsp;договорными условиями</p><p><strong>Ценность:</strong> сохранение контроля над&nbsp;денежными средствами без&nbsp;усложнения процесса оплаты</p></article></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div><div class="cs-body leasing-continuation"><article class="leasing-solution"><h3>03. Прозрачность начисления неустойки</h3><p><strong>Проблема:</strong> клиенты не&nbsp;понимают основания начисления неустойки, её размер и&nbsp;связь с&nbsp;периодами просрочки</p><p><strong>Решение:</strong> отображение суммы неустойки, просроченных платежей, периодов просрочки и&nbsp;ссылки на&nbsp;соответствующий пункт договора. Детализированный расчёт не&nbsp;раскрывается в&nbsp;соответствии с&nbsp;внутренней политикой компании</p><p><strong>Ценность:</strong> повышение информированности клиента без&nbsp;нарушения бизнес-ограничений</p></article></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div><div class="cs-body leasing-continuation"><article class="leasing-solution"><h3>04. Контроль статусов платежей</h3><p><strong>Проблема:</strong> между&nbsp;отправкой платежа и&nbsp;его зачислением существует временной интервал, в&nbsp;течение которого клиент не&nbsp;всегда понимает состояние операции</p><p><strong>Решение:</strong> отображение жизненного цикла платежа и&nbsp;уведомление о&nbsp;поступлении денежных средств</p><div class="leasing-status"><span>Платёж отправлен</span><span>В&nbsp;обработке</span><span>Платёж зачислен</span></div><p><strong>Ценность:</strong> снижение неопределённости и&nbsp;необходимости повторно обращаться к&nbsp;сотрудникам компании</p></article></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div><div class="cs-body leasing-continuation"><article class="leasing-solution"><h3>05. Персонализированные уведомления</h3><p><strong>Проблема:</strong> высокая рабочая нагрузка увеличивает риск пропуска сроков оплаты</p><p><strong>Решение:</strong> настраиваемые напоминания о&nbsp;предстоящих платежах, возникновении задолженности, начислении неустойки и&nbsp;зачислении денежных средств. При&nbsp;информировании учитываются предполагаемые сроки банковского перевода</p><p><strong>Ценность:</strong> своевременное информирование без&nbsp;необходимости самостоятельно отслеживать каждую дату</p></article></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div><div class="cs-body leasing-continuation"><article class="leasing-solution"><h3>06. Самостоятельная работа с&nbsp;документами</h3><p><strong>Проблема:</strong> получение отдельных документов требует взаимодействия с&nbsp;сотрудниками компании</p><p><strong>Решение:</strong> единый раздел документов с&nbsp;возможностью просмотра и&nbsp;скачивания договоров, графиков платежей и&nbsp;дополнительных соглашений</p><p>Акт сверки запрашивается непосредственно из&nbsp;приложения. После&nbsp;подготовки документ становится доступен пользователю</p><p><strong>Ценность:</strong> сокращение количества коммуникаций и&nbsp;повышение самостоятельности клиента</p></article></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div><div class="cs-body leasing-continuation"><article class="leasing-solution"><h3>07. Досрочный выкуп</h3><p><strong>Проблема:</strong> окончательная стоимость досрочного выкупа требует индивидуального расчёта с&nbsp;учётом истории платежей и&nbsp;дополнительных начислений</p><p><strong>Решение:</strong> сценарий подачи заявки, получения индивидуального расчёта, подписания документов и&nbsp;последующей оплаты. Существующие бухгалтерские и&nbsp;юридические процедуры сохраняются</p><p><strong>Ценность:</strong> прозрачность процесса и&nbsp;возможность контролировать этапы завершения договора</p></article></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
-
-<section class="cs-sec" id="s7"><div class="cs-side"><h2 class="legal-section-title">07.&nbsp;Системный подход</h2></div><div class="cs-body"><h3>Информационная архитектура</h3></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div><div class="cs-body leasing-continuation"><h3>Бизнес-логика и&nbsp;ограничения</h3><div class="leasing-table"><table><thead><tr><th scope="col">Ограничение</th><th scope="col">Проектное решение</th></tr></thead><tbody><tr><td>Договорная очерёдность погашения</td><td>Автоматическое распределение средств</td></tr><tr><td>Возможность частичной оплаты</td><td>Редактирование суммы платежа</td></tr><tr><td>Назначение платежа связано с&nbsp;договором</td><td>Автоматическое формирование назначения</td></tr><tr><td>Отложенное зачисление средств</td><td>Статусы и&nbsp;уведомления</td></tr><tr><td>Ограничение раскрытия расчёта неустойки</td><td>Отображение оснований и&nbsp;периодов просрочки</td></tr><tr><td>Индивидуальный расчёт выкупной стоимости</td><td>Заявительный сценарий</td></tr><tr><td>Индивидуальное снижение неустойки</td><td>Исключение из&nbsp;MVP</td></tr></tbody></table></div></div></section>
-
-<section class="cs-sec" id="s8"><div class="cs-side"><h2 class="legal-section-title">08.&nbsp;Работа с&nbsp;командой</h2></div><div class="cs-body"><h3>Зона ответственности</h3><ul class="leasing-list"><li>исследование пользовательских проблем</li><li>формирование продуктовой стратегии</li><li>определение границ MVP</li><li>информационная архитектура</li><li>User Flow и&nbsp;Wireframes</li><li>проектирование интерфейсов</li><li>UX-тестирование</li></ul></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
-
-<section class="cs-sec" id="s9"><div class="cs-side"><h2 class="legal-section-title">09.&nbsp;Результаты</h2></div><div class="cs-body"><h3>UX-тестирование</h3><p>Проведено тестирование прототипа на&nbsp;основе wireframes с&nbsp;тремя участниками</p><p>Цель — проверить доступность ключевой финансовой информации и&nbsp;сценарий самостоятельного запроса документов</p><div class="leasing-grid leasing-results"><article class="leasing-card"><h4>Выполнение задачи</h4><strong>3 из&nbsp;3</strong><p>Нашли сумму и&nbsp;дату ближайшего платежа</p></article><article class="leasing-card"><h4>Время выполнения</h4><strong>до&nbsp;30 сек.</strong><p>У&nbsp;2 из&nbsp;3 участников</p></article><article class="leasing-card"><h4>Запрос акта сверки</h4><strong>2 клика</strong><p>Вместо обращения к&nbsp;менеджеру</p></article></div><p>Третий участник выполнил задачу поиска ближайшего платежа, однако потребовалось дополнительное время и&nbsp;уточняющие вопросы</p><h3>Ожидаемые продуктовые эффекты</h3><div class="leasing-table"><table><thead><tr><th scope="col">Для&nbsp;пользователя</th><th scope="col">Для&nbsp;бизнеса</th></tr></thead><tbody><tr><td>Сокращение времени на&nbsp;финансовые операции</td><td>Повышение платёжной дисциплины</td></tr><tr><td>Самостоятельное управление обязательствами</td><td>Повышение собираемости платежей</td></tr><tr><td>Снижение административной нагрузки</td><td>Повышение собираемости неустойки</td></tr><tr><td>Понимание начислений и&nbsp;статусов</td><td>Снижение количества обращений</td></tr><tr><td>Возможность выполнять типовые операции без&nbsp;привлечения дополнительных специалистов</td><td>Сокращение операционных расходов</td></tr></tbody></table></div></div><div class="leasing-placeholder" role="img" aria-label="Заглушка изображения"></div></section>
 
 <footer class="badge badge-contact" id="contact">
   <div class="badge-in">
     <div class="id">
-      <img class="avatar" src="../assets/img/marina-portrait.png?v=2" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
+      <img class="avatar" src="../assets/img/marina-violet.png" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
       <div class="id-text">
         <p class="who">Марина Ноготкова</p>
-        <p class="role">UX/UI-дизайнер<span class="nw"></span></p>
+        <p class="role">UX/UI‑дизайнер<span class="nw"></span></p>
       </div>
     </div>
     <div class="actions">
-      <a class="btn" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener"><span>Написать в&nbsp;Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-      <a class="btn btn-ghost" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <a class="btn" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <a class="btn btn-ghost" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
       <a class="btn-round" href="mailto:marina_designer@inbox.ru" aria-label="Написать на почту"><b>@</b></a>
-          <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div>
-    
   </div>
 </footer>
 </main>
 <script>(function(){var links=[].slice.call(document.querySelectorAll('.cs-nav a')),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.setAttribute('aria-current','true');var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}}})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.cs-sec').forEach(function(s){io.observe(s)})})();</script>
 <script src="../assets/cursor.js?v=standard-2" defer></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6131267ef3647cf',t:'MTc5NTgwMjg0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6131267ef3647cf',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script defer src="../assets/marina-diagrams.js?v=contacts-2"></script>
+</body>
 </html>

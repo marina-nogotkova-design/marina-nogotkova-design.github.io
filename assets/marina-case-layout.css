@@ -1,0 +1,96 @@
+/* A sticky heading is confined to the copy above its media. */
+.project.cs .cs-sec:has(>.mn-copy){row-gap:clamp(44px,5vw,72px)}
+.project.cs .cs-sec>.mn-copy{
+ display:grid;grid-template-columns:inherit;column-gap:inherit;row-gap:32px;
+ grid-column:1/-1;align-items:start;min-width:0
+}
+.mn-copy>*{min-width:0}
+.project.cs .cs-sec>.mn-copy:not(:first-child){margin-top:clamp(28px,3vw,48px)}
+.project.cs .cs-sec>:is(.mn-frame,.mn-viz,figure,picture,img,video,.mn-more,.vk-comparison,.cs-fig){
+ grid-column:1/-1;width:100%;min-width:0;max-width:none;height:auto;margin:0;box-shadow:none;border:0
+}
+.project.cs .cs-sec>:is(img,video,picture){display:block}
+.project.cs .cs-sec>.mn-frame,.project.cs .cs-hero>.mn-frame{
+ aspect-ratio:16/10;min-height:244px;align-self:start;position:relative
+}
+.project.cs .mn-frame:is([data-kind="lease"],[data-kind="vk"]){aspect-ratio:3/2}
+.project.cs .mn-frame .mn-sketch{width:clamp(146px,31cqw,330px);margin-bottom:clamp(10px,2cqw,25px)}
+.project.cs .mn-frame .mn-screen{font-size:clamp(17px,2.4cqw,26px)}
+.project.cs .mn-frame .mn-scope{font-size:14px}
+.project.cs .mn-frame:has(.mn-phones) .mn-sketch {display:none}
+.project.cs .mn-phones{width:clamp(172px,47cqw,490px);max-width:100%;height:auto;margin-bottom:clamp(12px,3cqw,32px)}
+/* Bare diagram surfaces, retaining lines, labels and controls. */
+.project.cs .vk-comparison>div,.project.cs .vk-delivery>div,.project.cs .vk-path li,.project.cs .vk-tabs li {background:none;border:none;border-radius:0;box-shadow:none;padding:0}
+.project.cs .mn-viz figcaption,.project.cs .vk-delivery figcaption,.project.cs .mn-more>h3{
+ display:block;font-size:14px;line-height:1.45;letter-spacing:.005em;color:#aaa5bc;font-weight:500;
+ text-align:left;margin:0 0 clamp(22px,2.4vw,32px);text-wrap:balance
+}
+.project.cs .mn-ring{gap:clamp(26px,5cqw,62px)}
+.project.cs .mn-ring .mn-sub {max-width:58ch}
+.project.cs .mn-ring .mn-donut{width:clamp(138px,18cqw,188px)}
+.project.cs .mn-donut::before{inset:8%}
+.project.cs .mn-donut strong{font-size:clamp(27px,3.5cqw,39px);white-space:nowrap;letter-spacing:-.045em}
+.project.cs .mn-viz .mn-track {height:10px}
+.mn-durations,.mn-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,94px)}
+.mn-duration>div {display:grid;grid-template-columns:102px 1fr 62px;align-items:center;gap:12px;margin-top:16px;font-size:15px;color:#c7c1d4}
+.mn-duration i{height:9px;border-radius:9px;background:#312e3e}
+.mn-duration i::before{content:"";display:block;width:var(--pct);height:100%;border-radius:inherit;background:#9289ae}
+.mn-duration>div:last-child i::before{background:var(--glow)}
+.mn-duration strong{color:var(--text);text-align:right;white-space:nowrap;font-size:15px;font-weight:550}
+.mn-counts>div{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;align-items:end}
+.mn-counts strong{grid-row:span 2;align-self:center;font-size:clamp(54px,7vw,84px);color:var(--glow);font-weight:500;letter-spacing:-.045em;line-height:1}
+.mn-counts>div:first-child strong{color:#b3a6ce}
+.mn-counts span{font-size:18px;font-weight:550}
+.mn-counts p{font-size:15px;line-height:1.5;align-self:start;color:#c7c1d4}
+.project.cs .vk-delivery>div{font-size:16px;font-weight:500}
+.project.cs .vk-delivery figcaption{margin:12px 0 0}
+.project.cs .vk-delivery progress{margin:14px 0 8px}
+.project.cs .mn-viz .vk-bars{gap:17px}
+.project.cs .mn-viz .vk-bars li{grid-template-columns:minmax(105px,21%) 1fr 58px;gap:15px;font-size:15px}
+.project.cs .mn-viz .vk-bars+p{margin:22px 0 0}
+@media(min-width:1101px){
+ .project.cs .mn-copy>.cs-side{position:sticky;top:96px;align-self:start}
+ .project.cs .mn-copy>.cs-side:not(:has(.cs-label)) h2{margin-top:0}
+}
+@media(max-width:1100px){
+ .project.cs .cs-sec>.mn-copy{grid-template-columns:minmax(0,1fr)}
+ .project.cs .mn-copy>.cs-side{position:relative;top:auto}
+}
+@media(max-width:800px){
+ .mn-durations,.mn-counts{grid-template-columns:1fr}
+ .project.cs .cs-sec:has(>.mn-copy){row-gap:36px}
+ .project.cs .cs-sec>.mn-copy{row-gap:24px}
+ .project.cs .cs-sec>.mn-frame,.project.cs .cs-hero>.mn-frame{min-height:246px;padding:22px 14px}
+ .project.cs .mn-frame:has(.mn-phones){min-height:288px}
+ .project.cs .mn-counts span{font-size:16px}
+}
+@container(max-width:550px){
+ .project.cs .mn-duration>div{grid-template-columns:85px 1fr 51px;gap:8px;font-size:13px}
+ .project.cs .mn-duration strong{font-size:13px}
+ .project.cs .mn-viz .mn-ring{align-items:center;text-align:center}
+ .project.cs .mn-viz .mn-donut{width:150px}
+ .project.cs .mn-viz .vk-bars li{grid-template-columns:100px 1fr 46px;gap:10px;font-size:14px}
+}
+.project.cs.vk-case .cs-hero .mn-viz + .vk-metrics {margin-top:var(--mn-break)}
+.project.cs.vk-case .cs-body .vk-metrics {margin-block:24px}
+.project.cs .cs-sec .mn-copy .cs-body>article:first-child{margin-top:0}
+.project.cs .cs-sec .mn-copy .cs-body>article:first-child>p:first-child{margin-top:0}
+.project.cs .mn-ring .mn-sub {line-height:1.55}
+.project.cs .mn-duration>div {font-variant-numeric:tabular-nums}
+
+/* The longer contents list stays on one line, with all sections reachable by touch. */
+@media(min-width:1101px){
+ .project.cs .cs-nav:has(a:nth-child(8)){max-width:min(100%,calc(100vw - 308px))}
+ .project.cs .cs-nav:has(a:nth-child(8)) a{padding-inline:clamp(8px,calc(3vw - 25px),15px);font-size:clamp(14px,1.2vw,15px)}
+}
+.project.cs .cs-sec:target,.project.cs .cs-body [id]:is(h3,aside){scroll-margin-top:112px}
+@media(max-width:760px){.project.cs .cs-sec:target{scroll-margin-top:126px}}
+
+.project.cs .cs-sec>.vk-comparison{max-width:760px;margin-inline:auto}
+@media(min-width:761px) and (max-width:1100px){
+ .project.cs .cs-nav:has(a:nth-child(8)) a{padding-inline:10px;font-size:14px}
+}
+@media(max-width:760px){
+ .project.cs.vk-case .cs-nav{display:flex;flex-wrap:nowrap;position:sticky;top:62px;overflow-x:auto;border-radius:26px}
+ .project.cs.vk-case .cs-nav a{display:grid;min-height:38px;height:38px}
+}

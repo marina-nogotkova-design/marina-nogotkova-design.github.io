@@ -1,0 +1,160 @@
+/* Shared spacing for Marina's portfolio */
+:root {
+  --mn-section:clamp(144px,12vw,184px);
+  --mn-break:clamp(54px,5vw,80px);
+  --mn-gutter:clamp(20px,2vw,32px);
+}
+.home .concepts {margin-top:var(--mn-section);padding-top:0}
+.home .concepts-head {margin-bottom:34px}
+.home .cases[data-v="3"],.home .marina-experience,
+main .badge-contact,main.project .badge-contact {margin-top:var(--mn-section)}
+.home .cases[data-v="3"] {gap:clamp(30px,3.3vw,54px)}
+.home .cases[data-v="3"] .case-ms {row-gap:22px;margin-bottom:36px}
+.home .marina-exp-heading {margin:64px 0 40px}
+.home .marina-exp-list {gap:36px}
+.home .marina-job {padding:clamp(32px,4vw,56px)}
+.home .marina-job-projects a {padding-block:32px;gap:16px}
+.home .marina-job-projects li:first-child a {padding-top:0}
+.home .marina-job-projects li:last-child a {padding-bottom:0}
+.home .marina-project-result {gap:8px}
+.home .marina-job-intro,.home .marina-project-result span {line-height:1.6}
+@media(min-width:1101px){
+  .home .cases[data-v="3"] .case {grid-template-columns:minmax(0,1fr) minmax(0,57%);min-height:496px}
+  .home .cases[data-v="3"] .case-info {padding:clamp(34px,3vw,48px)}
+  .home .case-h {line-height:1.18;margin-top:32px}
+  .home .case-ms {margin-top:40px}
+  .home .case-m span {line-height:1.45}
+}
+.project-concepts .gal {gap:var(--mn-section);margin-top:var(--mn-break)}
+.project-concepts .marina-concept-media {gap:clamp(22px,3.4vw,46px)}
+.project-concepts .marina-concept h2 {margin-bottom:28px}
+
+/* Independent blocks have larger gaps than text within them */
+.project.cs .cs-hero .cs-lead {max-width:66ch;line-height:1.55;margin-top:28px}
+.project.cs .cs-hero .cs-lead + .cs-lead {margin-top:16px}
+.project.cs .cs-hero .cs-meta {margin-top:38px;gap:20px 42px;flex-wrap:wrap;overflow:visible}
+.project.cs .cs-hero .cs-meta>div {background:none;display:grid;align-content:start;gap:6px;padding:0;min-height:0;border-radius:0;white-space:normal;max-width:100%}
+.project.cs .cs-meta dt {font-weight:400;color:#b2abc3;font-size:14px}
+.project.cs .cs-meta dd {line-height:1.4;font-size:16px}
+.project.cs .cs-hero .cs-metrics {gap:var(--mn-gutter);margin-top:48px!important}
+.project.cs .cs-hero .cs-metrics>li {background:none;border-radius:0;padding:0}
+.project.cs .cs-hero .cs-metrics b {font-size:clamp(40px,4.2vw,56px);font-weight:550;line-height:1.08}
+.project.cs .cs-hero .cs-metrics span {margin-top:12px;line-height:1.48;max-width:38ch;font-size:16px;font-weight:500}
+.project.cs .cs-hero .centi-hero-metrics,.project.cs .cs-hero .ya-metrics {max-width:790px}
+.project.cs .cs-hero :is(.centi-status,.ya-status) {margin-top:30px;line-height:1.55;max-width:68ch;color:#c9c5d6}
+.project.cs .cs-hero>.mn-viz,.project.cs .cs-hero>.mn-viz+.cs-fig {margin-top:var(--mn-break)}
+.project.cs :is(.ya-overview,.centi-overview) {margin-top:calc(var(--mn-section)*.78);margin-bottom:0}
+.project.cs :is(.ya-steps,.centi-grid,.ya-shots,.case-gallery-grid,.mx-slots) {gap:var(--mn-gutter)}
+.project.cs :is(.ya-steps,.centi-overview-steps) {margin-top:42px}
+.project.cs .cs-nav {margin-top:var(--mn-break)}
+.project.cs .cs-sec {margin-top:var(--mn-section);padding-top:0;border-top:none;row-gap:36px}
+.project.cs .cs-nav+.cs-sec {margin-top:calc(var(--mn-section)*.68)}
+.project.cs .cs-side h2 {line-height:1.16;text-wrap:balance}
+.project.cs .cs-label {letter-spacing:.01em}
+.project.cs .cs-side .cs-label+h2 {margin-top:14px}
+.project.cs .cs-body>p,.project.cs .cs-step p,.project.cs .cs-list li {line-height:1.62;max-width:68ch}
+.project.cs .cs-body>p+p {margin-top:24px}
+.project.cs .cs-body>h3 {margin-top:var(--mn-break);line-height:1.25}
+.project.cs .cs-body>h3+p {margin-top:14px!important}
+.project.cs .cs-body>:is(.cs-cards,.cs-fixes,.cs-opts,.mn-viz,.cs-fig,.cs-call,.mx-board,.mx-table,.mx-slots,.cs-metrics):not(:first-child) {margin-top:calc(var(--mn-break)*.78)!important}
+.project.cs .cs-body>h3+:is(.cs-cards,.cs-fixes,.cs-opts,.mn-viz,.cs-fig,.cs-call,.mx-board,.mx-table,.mx-slots,.cs-metrics):not(:first-child) {margin-top:24px!important}
+.project.cs .cs-body>:is(.cs-cards,.cs-fixes,.cs-opts,.mn-viz,.cs-fig,.cs-call,.mx-board,.mx-table,.mx-slots,.cs-metrics)+p {margin-top:calc(var(--mn-break)*.76)!important}
+.project.cs :is(.cs-cards,.cs-fixes,.cs-opts,.cs-metrics,.vk-comparison,.vk-metrics,.vk-facts) {gap:var(--mn-gutter)}
+.project.cs .cs-cards li {padding:var(--mn-gutter)}
+.project.cs .cs-cards span,.project.cs .cs-fixes span,.project.cs .cs-fixes li>p {line-height:1.55}
+.project.cs .cs-call {padding:4px 0 4px clamp(20px,2.6vw,36px);background:none;border-radius:0;border-left:2px solid #b69af8;max-width:740px}
+.project.cs .cs-call i {color:#c9b3fc}
+.project.cs .cs-call p {line-height:1.45;margin-top:12px;font-size:clamp(20px,1.7vw,25px);font-weight:500}
+.project.cs .cs-body>.cs-step {margin-top:var(--mn-break)!important}
+.project.cs .cs-step p {margin:16px 0 30px}
+.project.cs .case-gallery {margin-top:var(--mn-break)}
+.project.cs .case-material figcaption {margin-top:16px;line-height:1.5}
+.project.cs .mn-viz figcaption {gap:12px}
+.project.cs .mn-duo {gap:var(--mn-gutter)}
+.project.cs .mn-plot,.project.cs .mn-source {row-gap:18px}
+.project.cs .mn-viz:has(.mn-ring,.mn-plot,.mn-leaves) {background:none;padding:0;border-radius:0}
+.project.cs .mn-viz:has(.mn-ring,.mn-plot,.mn-leaves)::before {display:none}
+.project.cs .mn-leaves {grid-template-columns:1fr 60px 1fr 60px 1fr}
+.project.cs .mn-leaves .mn-tile {background:none;border:none;padding:0;gap:12px}
+.project.cs .mn-leaves .mn-leaf {width:min(100%,200px)}
+.project.cs .mn-leaves>span {font-size:36px}
+.project.cs .mn-viz:has(.mn-leaves) figcaption {align-items:center;text-align:center}
+.project.cs .mn-viz .mn-donut::before {background:#111016}
+.project.cs .mn-viz .mn-track {background:#312e3e}
+.project.cs .vk-facts>div,.project.cs .vk-metrics>div {padding:22px}
+.project.cs .vk-cover+.vk-metrics {margin-top:32px}
+.project.cs .cs-body article+article {margin-top:var(--mn-break)}
+.project.cs .cs-body article h3 {margin-bottom:16px}
+@media(min-width:1101px){
+  .project.cs .cs-sec {column-gap:clamp(72px,7vw,112px)}
+  .project.cs .cs-body:has(>.mn-viz:first-child) {padding-top:0}
+  .project.cs .cs-side h2 {font-size:30px}
+  .project.cs .cs-body>.cs-cards:not(.cs-3):not(.mx-c4) {column-gap:42px;row-gap:36px}
+  .project.cs .cs-body>.cs-cards:not(.cs-3):not(.mx-c4) li {border-radius:0;border-top:1px solid #494454;padding:22px 0 0;background:none}
+}
+@media(max-width:1100px){
+  :root {--mn-section:120px;--mn-break:52px}
+  .project.cs .cs-sec {row-gap:32px}
+}
+@container(max-width:550px){
+  .project.cs .mn-viz .mn-leaves {grid-template-columns:1fr;gap:10px}
+  .project.cs .mn-leaves .mn-tile {grid-template-columns:minmax(56px,25%) 1fr;gap:6px 18px}
+  .project.cs .mn-leaves .mn-leaf {max-width:88px}
+  .project.cs .mn-leaves>span {font-size:23px}
+  .project.cs .mn-duo {gap:18px}
+}
+@media(max-width:760px){
+  :root {--mn-section:96px;--mn-break:44px;--mn-gutter:16px}
+  .home .concepts-head {margin-bottom:22px}
+  .home .cases[data-v="3"] {gap:26px}
+  .home .cases[data-v="3"] .case-info {padding:24px 18px 20px}
+  .home .cases[data-v="3"] .case-ms {margin-bottom:28px;margin-top:24px}
+  .home .marina-job {padding:24px}
+  .home .marina-exp-list {gap:26px}
+  .home .marina-exp-heading {margin:48px 0 30px}
+  .home .marina-job-projects a {padding-block:24px}
+  .project.cs .cs-hero .cs-meta {gap:20px 28px;margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project.cs .cs-meta dd {font-size:14px}
+  .project.cs .cs-hero .cs-meta div:nth-child(3):last-child {grid-column:1/-1}
+  .project.cs .cs-hero .cs-metrics {margin-top:36px!important;gap:24px 14px}
+  .project.cs .cs-hero .cs-metrics b {font-size:32px}
+  .project.cs .cs-hero .cs-metrics span {font-size:15px;margin-top:8px}
+  .project.cs .cs-hero :is(.centi-status,.ya-status) {font-size:15px}
+  .project.cs .cs-sec {row-gap:24px}
+  .project.cs .cs-body>p+p {margin-top:20px}
+  .project.cs .cs-hero .cs-lead {margin-top:20px}
+  .project.cs .cs-body .cs-call p {font-size:18px}
+  .project.cs .cs-call {padding-left:18px}
+  .project.cs .cs-side .cs-label+h2 {margin-top:10px}
+  .project.cs .cs-body .cs-cards li {padding:22px}
+  .project.cs .cs-body .cs-fixes li {gap:12px}
+  .project.cs .mn-source {row-gap:10px}
+  .project.cs .mn-leaves .mn-leaf {height:auto}
+  .project-concepts .marina-concept h2 {margin-bottom:18px}
+}
+@media(max-width:380px){
+  .project.cs .cs-hero .cs-meta {grid-template-columns:1fr;gap:16px}
+  .home .cases[data-v="3"] .case-info {padding-inline:12px}
+  .project.cs .cs-hero .cs-metrics b {font-size:28px}
+}
+@media(min-width:1101px){
+  .project.cs .cs-sec {grid-template-columns:300px minmax(0,1fr);column-gap:clamp(52px,5vw,76px)}
+}
+.project.cs .cs-side h2 {hyphens:auto;overflow-wrap:anywhere}
+
+/* Surface colour already separates panels. Keep diagram connectors and focus outlines. */
+body .badge, .home .case, .home .case-info .case-logo,
+.project.cs .mn-viz .mn-tile, .project.cs .cs-fig,
+.project.cs .cs-fixes > li, .project.cs .vk-comparison > div,
+.project.cs .vk-cover, .project.cs .vk-delivery > div,
+.project.cs .cs-body .cs-cards li, .project.cs .vk-metrics > div {
+  border:none;box-shadow:none
+}
+.project.cs .vk-comparison > div {background:#232732}
+@media(min-width:1101px){
+  .project.cs .cs-body>.cs-cards:not(.cs-3):not(.mx-c4) li {border-top:1px solid #494454}
+}
+/* Keep the home folder's original two layers. */
+body .badge-contact {background:#13121a}
+
+.home .badge-contact, .home .badge-contact .badge-in {background:none;box-shadow:none;border:0}

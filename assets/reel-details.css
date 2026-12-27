@@ -1,0 +1,51 @@
+/* Fade the track at the viewport edge without blurring the screens. */
+.marina-concept-reel .reel-item { position:relative }
+.home .marina-concept-reel {
+  --edge:clamp(12px,3.2vw,52px);
+  --fade:linear-gradient(90deg,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);
+  -webkit-mask-image:var(--fade);mask-image:var(--fade);
+}
+@media(prefers-reduced-motion:reduce){
+  .screen-fx{display:none}
+  .home .marina-concept-reel{-webkit-mask-image:none;mask-image:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .screen-fx,.screen-fx::before,.screen-fx::after{position:absolute;pointer-events:none;display:block}
+  /* Home light and device presets */
+  .fx1{left:46%;top:35%;width:78%;height:31%;background:radial-gradient(ellipse,#fff4b7e0,#ffb84560 27%,transparent 69%);mix-blend-mode:screen;animation:mn-light 4.6s ease-in-out infinite}
+  @keyframes mn-light{0%,16%,100%{opacity:.03}44%,74%{opacity:1}}
+  .fx2{left:8.2%;top:38.5%;width:11.6%;aspect-ratio:1;border-radius:50%;color:#7c83ff}
+  .fx2::before{content:"";inset:0;border-radius:inherit;animation:mn-preset 4.6s ease-in-out infinite}
+  .fx2::after{content:"";inset:0;border-radius:inherit;color:#a071ef;left:404%;width:100%;animation:mn-preset 4.6s -2.3s ease-in-out infinite}
+  @keyframes mn-preset{0%,50%,100%{box-shadow:0 0 0 0 transparent}22%,28%{box-shadow:0 0 0 4px currentColor;opacity:.38}}
+  /* Reflection follows the active card. */
+  .fx3{inset:14.7% 4% 61.2%;overflow:hidden;border-radius:10px}
+  .fx3::before{content:"";inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff32 48%,#ffffff14 54%,transparent 73%);animation:mn-shine 5s ease-in-out infinite}
+  @keyframes mn-shine{0%,15%{transform:translateX(-105%)}66%,100%{transform:translateX(105%)}}
+  /* Recipient carousel and amount field */
+  .fx4{width:14.8%;aspect-ratio:1;left:6.5%;top:67.7%;border:2px solid #3459ca;border-radius:50%;animation:mn-contact 6s ease-in-out infinite}
+  @keyframes mn-contact{
+    0%,100%{opacity:0}
+    8%,25%{opacity:1;transform:translateX(0)}
+    35%,52%{opacity:1;transform:translateX(117%)}
+    62%,84%{opacity:1;transform:translateX(234%)}
+    92%,99%{opacity:0;transform:translateX(234%)}
+  }
+  .fx5{inset:32% 0 57%;overflow:hidden;animation:mn-amount 6s steps(1,end) infinite}
+  .fx5::after{content:'';left:0;width:100%;top:45.455%;height:9.09%;background:url(img/marina-concepts/concept-05.jpg) center 30.3%/100% 10000% no-repeat;transform:scaleY(13)}
+  @keyframes mn-amount{0%,85%,100%{opacity:0}10%{opacity:1;clip-path:inset(0 21% 0 38%)}22%{clip-path:inset(0 21% 0 44.7%)}30%{clip-path:inset(0 21% 0 52.7%)}38%{clip-path:inset(0 21% 0 60.8%)}46%,84%{opacity:0}}
+  /* Catalogue tiles, mix artwork and silent playback indicator */
+  .fx6{left:50%;top:17.45%;width:49.5%;height:67.45%;overflow:hidden;border-radius:7% / 2.4%}
+  .fx6::before,.fx6::after{content:'';inset:0;background:url(img/marina-concepts/concept-06.jpg) 99.01% 53.61%/202.02% 148.258% no-repeat;animation:mn-swap 8s ease-in-out infinite}
+  .fx6::after{left:0;top:100%;height:100%}
+  @keyframes mn-swap{0%,20%,100%{transform:none}33%,75%{transform:translateY(-33.33333%)}}
+  .fx7{left:1.25%;top:40.5%;width:44%;aspect-ratio:1;background:url(img/marina-concepts/concept-07.jpg) 2.23% 50.85%/227.27% 491.84%;border-radius:50%;animation:mn-spin 20s linear infinite}
+  @keyframes mn-spin{to{transform:rotate(1turn)}}
+  .fx8{left:80%;top:83.35%;width:17.5%;height:6.8%;display:flex;align-items:end;justify-content:space-evenly;background:url(img/marina-concepts/concept-08.jpg) 96.97% 80%/571.43% 1470.59% no-repeat}
+  .fx8 b{height:93%;width:5.5%;background:#74140b;border-radius:2px;transform-origin:bottom;animation:mn-level .68s ease-in-out infinite alternate}
+  .fx8 b:nth-child(2n){animation-duration:.43s;animation-delay:-.3s}
+  .fx8 b:nth-child(3n){animation-duration:.55s;animation-delay:-.74s}
+  .fx8 b:nth-child(4n+1){animation-duration:.39s;animation-delay:-.16s}
+  .fx8 b:nth-child(5n){animation-duration:.52s;animation-delay:-.23s}
+  @keyframes mn-level{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+}

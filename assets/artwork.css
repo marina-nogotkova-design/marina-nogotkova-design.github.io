@@ -1,0 +1,14 @@
+/* The original SVG label remains visible until its replacement has loaded. */
+.mn-frame[data-mockup] {position:relative;scroll-margin-top:112px}
+.mn-frame img.artwork {position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;object-fit:contain}
+.mn-frame.has-artwork > :not(.artwork) {display:none!important}
+.mn-frame.has-artwork img.artwork {opacity:1}
+.project.cs :is(.cs-hero,.cs-sec) > .mn-frame.has-artwork[data-mockup] {
+ display:block;padding:0;aspect-ratio:auto;min-height:0;height:auto;background:transparent;border-radius:0;container-type:normal
+}
+.project.cs .mn-frame.has-artwork img.artwork {position:static;display:block;height:auto;width:100%;max-width:100%}
+.home .cases[data-v="3"] .case-cover.has-artwork {padding:0}
+@media(max-width:760px){
+ .home .cases[data-v="3"] .case-cover.mn-frame.has-artwork {min-height:0;aspect-ratio:auto}
+ .home .case-cover.has-artwork img.artwork {position:static;display:block;width:100%;height:auto}
+}

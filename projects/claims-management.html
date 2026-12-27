@@ -3,408 +3,319 @@
 <head><!-- /frame-runtime -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legal Claims — система управления претензионной работой — Марина Ноготкова</title>
-<meta name="description" content="Автоматизация досудебной претензионной работы юридического отдела розничной компании">
+<title>Красное&amp;Белое — портал претензионной работы — Марина Ноготкова</title>
+<meta name="description" content="Спроектировала претензионный модуль для юридического отдела: запрос документов с дедлайном, статусы дел и шаблоны документов">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Legal Claims — система управления претензионной работой — Марина Ноготкова">
-<meta property="og:description" content="Автоматизация досудебной претензионной работы юридического отдела розничной компании">
+<meta property="og:title" content="Красное&amp;Белое — портал претензионной работы — Марина Ноготкова">
+<meta property="og:description" content="Спроектировала претензионный модуль для юридического отдела: запрос документов с дедлайном, статусы дел и шаблоны документов">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/marina-favicon-v2.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/marina-favicon-v2.png">
 <link rel="preload" href="../assets/fonts/manrope-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/manrope-var-lat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css">
-<style>
-.cs-hero .ya-metrics { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-@media (max-width:760px) { .cs-hero .ya-metrics { grid-template-columns:1fr; } }
-.cs-hero .ya-status { max-width:65ch; margin-top:20px; line-height:1.45; }
-.cs-hero .ya-metrics + .cs-fig { margin-top:clamp(44px, 5vw, 72px) !important; }
-#s2 .mx-loop { padding:0; background:transparent; }
-#s2 .mx-loop .cs-flow { margin-top:0 !important; }
-#s2 .mx-loop .cs-flow li { background:#1f1c26; }
-.ya-overview { max-width:1200px; margin:56px auto 40px; }
-.ya-overview h2 { font-size:clamp(28px, 4vw, 46px); letter-spacing:-.04em; }
-.ya-steps, .ya-shots { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(20px, 3vw, 36px); margin-top:28px; }
-.ya-step { padding:clamp(22px, 3vw, 36px); border-radius:28px; background:var(--shell); }
-.ya-step h3 { margin:0 0 8px; font-size:20px; }
-.ya-step p { margin:0 0 28px; font-size:16px; line-height:1.4; }
-.ya-step img { display:block; width:100%; max-width:200px; height:auto; margin:0 auto; border-radius:16px; }
-.ya-step .mx-slot, .ya-shots .mx-slot { min-height:125px; aspect-ratio:4 / 5; }
-.ya-examples { grid-column:1 / -1; min-width:0; margin-top:32px; }
-#s7 .mx-dec { gap:clamp(26px, 4vw, 56px); padding:clamp(24px, 4vw, 44px); }
-#s7 .mx-dec + .mx-dec { margin-top:28px !important; }
-#s7 .cs-body > .cs-fig { margin-block:clamp(32px, 4vw, 52px) !important; }
-#s8 .mx-slots { gap:clamp(20px, 3vw, 36px); margin-block:28px 36px; }
-.cs-body .ya-outcome { margin-top:24px; font-size:16px; font-weight:500; line-height:1.45; }
-@media (max-width: 760px) {
-  .ya-overview { margin-top:36px; }
-  .ya-steps { grid-template-columns:1fr; }
-  .ya-shots { grid-template-columns:repeat(2, minmax(0, 1fr)); }
-  #s7 .mx-dec-s { width:100%; margin-inline:auto; }
-}
-.claims-placeholder {display:block;width:100%;background:#777;border-radius:16px;}
-.ya-step .claims-placeholder {max-width:200px;margin-inline:auto;}
-.case-material-phone .claims-placeholder {max-width:390px;margin-inline:auto;}
-</style>
-<link rel="stylesheet" href="../assets/case-materials.css">
-<meta property="og:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<link rel="stylesheet" href="../assets/style.css?v=contacts-2">
+
+
+<meta property="og:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="668">
-<meta property="og:image:alt" content="Марина Ноготкова — UX/UI-дизайн на основе исследований и аналитики">
-<meta name="twitter:image" content="https://marina-nogotkova-design.adroitbanjo4.chatgpt.site/assets/img/marina-social-preview-v5.png">
+<meta property="og:image:alt" content="Марина Ноготкова — UX/UI-дизайн на основе исследований и аналитики">
+<meta name="twitter:image" content="https://marina-nogotkova-design.github.io/assets/img/marina-social-preview-v5.png">
 <meta name="twitter:image:alt" content="Марина Ноготкова — UX/UI-дизайнер">
-<meta property="og:url" content="https://marina-nogotkova-design.github.io/projects/claims-management.html">
-<style id="case-metric-color">
-.cs .cs-metrics li b, .cs .mx-method-n b, .cs .mx-res li > b, .cs #results .result-metric strong { color: #ba9cff; }
-</style>
-<style id="claims-discovery">
-#s1 .cs-body > h3{margin-top:48px}
-#s1 .cs-body > h3 + p{margin-top:16px!important}
-#s1 .cs-body > p + p{margin-top:16px}
-#s1 .discovery-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-#s1 .discovery-metrics article,#s1 .discovery-insights article{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
-#s1 .discovery-metrics strong{display:block;font-size:clamp(36px,4vw,56px);font-weight:600;line-height:1.1;letter-spacing:-.05em;color:#ba9cff;white-space:nowrap}
-#s1 .discovery-metrics p,#s1 .discovery-insights p{font-size:18px;line-height:1.45;color:#f0edf7;margin:12px 0 0}
-#s1 .discovery-table{margin-top:16px;border:1px solid #3d3b4a;border-radius:24px;overflow-x:auto}
-#s1 .discovery-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.45;color:#f0edf7}
-#s1 .discovery-table :is(th,td){padding:16px;text-align:left;vertical-align:top;word-break:normal;overflow-wrap:normal}
-#s1 .discovery-table :is(th,td):first-child{width:36%}
-#s1 .discovery-table thead th{background:rgba(255,255,255,.05);font-weight:600}
-#s1 .discovery-table tbody th{font-weight:400}
-#s1 .discovery-table tbody tr{border-top:1px solid #3d3b4a}
-#s1 .discovery-insights{display:grid;gap:16px;margin-top:24px}
-#s1 .discovery-insights h4{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.03em;margin:0}
-#s1 .discovery-insights h4 span{color:#ba9cff}
-#s1 .discovery-insights + .cs-call{margin-top:36px!important}
-@media(max-width:700px){#s1 .cs-body > h3{margin-top:32px}#s1 .discovery-metrics{grid-template-columns:1fr}#s1 .discovery-metrics article,#s1 .discovery-insights article{padding:20px;border-radius:22px}#s1 .discovery-metrics p,#s1 .discovery-insights p{font-size:16px}#s1 .discovery-table table{font-size:14px;min-width:360px}#s1 .discovery-table :is(th,td){padding:10px}#s1 .discovery-table{border-radius:16px}#s1 .discovery-table :is(th,td):first-child{width:42%}}
-</style>
-<style id="claims-problem">
-#s2 .cs-body > h3{margin-top:48px}
-#s2 .cs-body > h3.problem-intro{margin-top:0}
-#s2 .cs-body > h3 + p{margin-top:16px!important}
-#s2 .problem-figure{margin:24px 0 0}
-#s2 .problem-figure figcaption{font-size:16px;font-weight:600;line-height:1.4;margin-bottom:12px}
-#s2 .problem-figure .claims-placeholder{background:#656565;border-radius:20px}
-#s2 .problem-table{margin-top:16px;border:1px solid #3d3b4a;border-radius:24px;overflow-x:auto}
-#s2 .problem-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.45;color:#f0edf7}
-#s2 .problem-table :is(th,td){padding:16px;text-align:left;vertical-align:top;word-break:normal;overflow-wrap:normal}
-#s2 .problem-table thead th{background:rgba(255,255,255,.05);font-weight:600}
-#s2 .problem-table tbody th{font-weight:400}
-#s2 .problem-table tbody tr{border-top:1px solid #3d3b4a}
-#s2 .problem-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-#s2 .problem-metrics article{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
-#s2 .problem-metrics h4{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.03em;margin:0}
-#s2 .problem-metrics strong{display:block;font-size:clamp(32px,3.5vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.05em;color:#ba9cff;margin-top:16px;white-space:nowrap}
-#s2 .cs-body > p.problem-caption{font-size:14px;color:#b2b0c2;margin-top:12px}
-@media(max-width:700px){#s2 .cs-body > h3{margin-top:32px}#s2 .problem-metrics{grid-template-columns:1fr}#s2 .problem-metrics article{padding:20px;border-radius:22px}#s2 .problem-table table{font-size:14px}#s2 .problem-table :is(th,td){padding:10px}#s2 .problem-table{border-radius:16px}}
-</style>
-<style id="claims-baseline-chain">
-#s2 .problem-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:24px}
-#s2 .problem-metrics article{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 10px;border-radius:16px}
-#s2 .problem-metrics article:not(:last-child)::after{content:"→";position:absolute;left:100%;top:50%;transform:translateY(-50%);width:18px;text-align:center;color:#ba9cff;font-size:16px}
-#s2 .problem-metrics h4{font-size:13px;line-height:1.35;overflow-wrap:normal}
-#s2 .problem-metrics strong{font-size:clamp(15px,1.35vw,22px);margin:0;white-space:nowrap}
-@media(max-width:1000px){#s2 .problem-metrics{grid-template-columns:repeat(5,minmax(116px,1fr));overflow-x:auto;padding-bottom:8px}#s2 .problem-metrics strong{font-size:16px}}
-</style>
-<style id="claims-jtbd">
-#s3 .jtbd-roles{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}
-#s3 .jtbd-roles article{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
-#s3 .jtbd-roles h3{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.03em;margin:0}
-#s3 .jtbd-roles p{font-size:18px;line-height:1.45;color:#f0edf7;margin:16px 0 0}
-#s3 .cs-body > .jtbd-conclusion{margin-top:24px}
-@media(max-width:700px){#s3 .jtbd-roles article{padding:20px;border-radius:22px}#s3 .jtbd-roles h3{font-size:20px}#s3 .jtbd-roles p{font-size:16px}}
-</style>
-<style id="claims-strategy">
-#s4 .cs-body > h3{margin-top:48px}
-#s4 .cs-body > h3 + p{margin-top:16px!important}
-#s4 .strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-#s4 .strategy-grid article{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
-#s4 .strategy-grid h4{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.03em;margin:0}
-#s4 .strategy-grid p{font-size:18px;line-height:1.45;color:#f0edf7;margin:12px 0 0}
-#s4 .strategy-table{margin-top:16px;border:1px solid #3d3b4a;border-radius:24px;overflow-x:auto}
-#s4 .strategy-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.45;color:#f0edf7}
-#s4 .strategy-table :is(th,td){padding:16px;text-align:left;vertical-align:top;word-break:normal;overflow-wrap:normal}
-#s4 .strategy-table thead th{background:rgba(255,255,255,.05);font-weight:600}
-#s4 .strategy-table tbody tr{border-top:1px solid #3d3b4a}
-#s4 .strategy-table + p{margin-top:24px}
-@media(max-width:700px){#s4 .cs-body > h3{margin-top:32px}#s4 .strategy-grid{grid-template-columns:1fr}#s4 .strategy-grid article{padding:20px;border-radius:22px}#s4 .strategy-grid p{font-size:16px}#s4 .strategy-table table{font-size:14px;min-width:360px}#s4 .strategy-table :is(th,td){padding:10px}#s4 .strategy-table{border-radius:16px}}
-</style>
-<style id="claims-user-flow">
-#s5 .cs-body > h3{margin-top:48px}
-#s5 .cs-body > h3.flow-intro{margin-top:0}
-#s5 .flow-figure{margin:24px 0 0}
-#s5 .flow-figure .claims-placeholder{aspect-ratio:16/9;background:#656565;border-radius:20px}
-#s5 .flow-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-#s5 .flow-comparison article{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
-#s5 .flow-comparison h4{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.03em;margin:0}
-#s5 .flow-comparison h4 strong{display:block;font-size:clamp(36px,4vw,56px);font-weight:600;line-height:1.1;letter-spacing:-.05em;color:#ba9cff;margin-bottom:8px}
-#s5 .flow-comparison ol{list-style:decimal outside;padding-left:1.5em;margin:20px 0 0;font-size:18px;line-height:1.45;color:#f0edf7}
-#s5 .flow-comparison li + li{margin-top:12px}
-#s5 .cs-body > .flow-conclusion{margin-top:24px}
-@media(max-width:700px){#s5 .cs-body > h3{margin-top:32px}#s5 .flow-comparison{grid-template-columns:1fr}#s5 .flow-comparison article{padding:20px;border-radius:22px}#s5 .flow-comparison ol{font-size:16px}}
-</style>
-<style id="claims-solutions">
-#s6 .solutions-list{display:grid;gap:56px}
-#s6 .solution-item{min-width:0}
-#s6 .solution-item h3{margin:0 0 24px}
-#s6 .solution-item p{margin:16px 0 0;line-height:1.5}
-#s6 .solution-item p strong{font-weight:600}
-#s6 .solution-figure{margin:24px 0 0}
-#s6 .solution-figure .claims-placeholder{aspect-ratio:16/9;background:#656565;border-radius:20px}
-#s6 .solution-table{margin-top:16px;border:1px solid #3d3b4a;border-radius:24px;overflow-x:auto}
-#s6 .solution-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.45;color:#f0edf7}
-#s6 .solution-table :is(th,td){padding:16px;text-align:left;vertical-align:top;word-break:normal;overflow-wrap:normal}
-#s6 .solution-table thead th{background:rgba(255,255,255,.05);font-weight:600}
-#s6 .solution-table tbody tr{border-top:1px solid #3d3b4a}
-@media(max-width:700px){#s6 .solutions-list{gap:36px}#s6 .solution-table table{font-size:14px;min-width:360px}#s6 .solution-table :is(th,td){padding:10px}#s6 .solution-table{border-radius:16px}}
-</style>
-<style id="claims-system">
-#s7 .system-intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-#s7 .system-intro p,#s7 .system-intro figure{margin:0}
-#s7 .system-intro .claims-placeholder{aspect-ratio:4/3;background:#656565;border-radius:20px}
-#s7 .cs-body > h3{margin-top:40px}
-#s7 .system-principles{list-style:none;padding:0;margin:16px 0 0;font-size:18px;line-height:1.45;color:#f0edf7}
-#s7 .system-principles li{position:relative;padding-left:1.5em;margin:0}
-#s7 .system-principles li::before{content:'—';position:absolute;left:0;top:0}
-#s7 .system-principles li+li{margin-top:8px}
-@media(max-width:700px){#s7 .system-intro{grid-template-columns:1fr}#s7 .system-principles{font-size:16px}}
-</style>
-<style id="claims-team">
-#s8 .cs-body > h3{margin-top:48px}
-#s8 .cs-body > h3 + p{margin-top:16px!important}
-#s8 .team-table{margin-top:16px;border:1px solid #3d3b4a;border-radius:24px;overflow-x:auto}
-#s8 .team-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.45;color:#f0edf7}
-#s8 .team-table :is(th,td){padding:16px;text-align:left;vertical-align:top;word-break:normal;overflow-wrap:normal}
-#s8 .team-table thead th{background:rgba(255,255,255,.05);font-weight:600}
-#s8 .team-table tbody tr{border-top:1px solid #3d3b4a}
-#s8 .team-figure{margin:24px 0 0}
-#s8 .team-figure .claims-placeholder{aspect-ratio:16/9;background:#656565;border-radius:20px}
-@media(max-width:700px){#s8 .cs-body > h3{margin-top:32px}#s8 .team-table table{font-size:14px;min-width:360px}#s8 .team-table :is(th,td){padding:10px}#s8 .team-table{border-radius:16px}}
-</style>
-<style id="claims-results">
-#s9 .cs-body > h3{margin-top:48px}
-#s9 .cs-body > p{margin-top:16px}
-#s9 .result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-#s9 .result-card,#s9 .result-comparisons article{min-width:0;background:var(--shell);border-radius:28px;padding:24px}
-#s9 .result-card p{font-size:18px;line-height:1.45;margin:0;color:#f0edf7}
-#s9 .result-card strong{display:block;color:#ba9cff;font-size:clamp(32px,4vw,56px);line-height:1.1;letter-spacing:-.05em;font-weight:600;margin:16px 0}
-#s9 .result-card strong:last-child{margin-bottom:0}
-#s9 .result-inputs .result-card strong{font-size:clamp(28px,3vw,42px)}
-#s9 .result-totals{grid-template-columns:1fr}
-#s9 .result-comparisons{display:grid;gap:12px;margin-top:32px}
-#s9 .result-comparisons h4{font-size:18px;margin:0 0 16px}
-#s9 .result-legend{display:flex;justify-content:space-between;padding:0 24px;color:#c3becd;font-size:14px}
-#s9 .result-pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;font-size:clamp(20px,3vw,36px);line-height:1.2}
-#s9 .result-pair strong{color:#ba9cff;text-align:right;font-weight:600}
-#s9 .result-note{font-size:15px;color:#c3becd}
-#s9 .result-table{margin-top:24px;border:1px solid #3d3b4a;border-radius:24px;overflow-x:auto}
-#s9 .result-table table{width:100%;border-collapse:collapse;min-width:560px;font-size:16px;line-height:1.45;color:#f0edf7}
-#s9 .result-table :is(th,td){padding:14px;text-align:left;vertical-align:top;word-break:normal;overflow-wrap:normal}
-#s9 .result-table thead th{background:rgba(255,255,255,.05);font-weight:600}
-#s9 .result-table tbody tr{border-top:1px solid #3d3b4a}
-@media(max-width:700px){#s9 .result-grid{grid-template-columns:1fr}#s9 .result-card,#s9 .result-comparisons article{padding:20px;border-radius:22px}#s9 .result-card p{font-size:16px}#s9 .result-table table{font-size:14px}#s9 .result-table :is(th,td){padding:10px}#s9 .cs-body > h3{margin-top:32px}}
-</style><style id="unified-spacing">
-:root{--space-paragraph:16px;--space-related:16px;--space-component:24px;--space-topic:48px;--space-list:8px;--leading-copy:1.45;--leading-heading:1.25}
-html body .cs-body > * + *{margin-top:var(--space-component)!important}
-html body .cs-sec .cs-body > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body > :is(h3,h4){margin-top:var(--space-topic)!important;line-height:var(--leading-heading)}
-html body .cs-sec .cs-body > :is(h3,h4) + *{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > h3 + h4{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body > :first-child{margin-top:0!important}
-html body .cs-sec .cs-body :is(p,li){line-height:var(--leading-copy)}
-html body .cs-sec .cs-body :is(h3,h4){line-height:var(--leading-heading)}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > p + p{margin-top:var(--space-paragraph)!important}
-html body .cs-sec .cs-body :is(.solution-item,.ux-solution,.flow-scenario,.system-card,.persona-card) > :is(h3,h4) + p{margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body .solution-item > h3{margin-bottom:0}
-html body .cs-sec .cs-body :is(.solutions-list,.ux-solutions,.flow-scenarios){gap:var(--space-topic)}
-html body .cs-sec .cs-body :is(.cs-list,.system-principles,.persona-tasks,.priority-card ul,.ux-solution ul,.system-card ul,.result-effect ul,.flow-comparison ol) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]) > li + li{margin-top:var(--space-list)}
-html body .cs-sec .cs-body > :is(ul,ol):not([class]){margin-top:var(--space-related)!important}
-html body .cs-sec .cs-body table{line-height:var(--leading-copy)}
-html body .cs-side h2{margin-top:8px;line-height:var(--leading-heading)}
-html body .cs-body{padding-top:0}
-html body .cs-lead{line-height:var(--leading-copy)}
-html body .marina-job-head h3{line-height:var(--leading-heading);margin-top:8px}
-html body .marina-job-role{margin-top:8px;line-height:var(--leading-copy)}
-html body .marina-job-intro{margin-top:var(--space-paragraph);line-height:var(--leading-copy)}
-html body .marina-project-result span{line-height:var(--leading-copy)}
-html body .case-m span{line-height:var(--leading-copy)}
-@media(max-width:760px){:root{--space-paragraph:12px;--space-related:12px;--space-component:20px;--space-topic:32px;--space-list:8px}}
-</style>
-<style id="discovery-conclusion-type">
-.cs .cs-body .discovery-conclusion{font-size:18px}
-.cs .cs-body .discovery-conclusion > :is(i,p){font-family:inherit;font-size:inherit;line-height:1.45;letter-spacing:inherit;font-weight:400;font-style:normal}
-.cs .cs-body .discovery-conclusion > i{font-weight:600}
-@media(max-width:760px){.cs .cs-body .discovery-conclusion{font-size:16px}}
-</style>
-<style id="legal-section-headings">
-html body .cs-side h2.legal-section-title{color:#ba9cff;margin-top:0}
-</style>
-<style id="claims-before-after">
-#s2 .research-before-after{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;min-width:0}
-#s2 .research-note-placeholder{aspect-ratio:16/9;background:#656565;border-radius:20px;display:grid;place-items:center;padding:16px;text-align:center;color:#ff3030;font-size:clamp(16px,2vw,24px);font-weight:700}
-#s2 .problem-continuation{grid-column:2;min-width:0}
-@media(max-width:1100px){#s2 .problem-continuation{grid-column:1/-1}}
-@media(max-width:700px){#s2 .research-before-after{grid-template-columns:1fr}}
-</style>
-<style id="system-full-width">
-#s7 > .system-full-width{grid-column:1/-1;width:100%;margin:0;min-width:0}
-#s7 > .system-full-width .claims-placeholder{width:100%;aspect-ratio:1440/800;background:#656565;border-radius:20px}
-</style>
+<link rel="stylesheet" href="../assets/marina-diagrams.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-spacing.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-frames.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-case-layout.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/marina-type.css?v=contacts-2">
+<link rel="stylesheet" href="../assets/artwork.css?v=contacts-2">
+<script src="../assets/artwork.js?v=contacts-2" defer></script>
 </head>
 <body>
 <nav class="dock" aria-label="Навигация">
-  <a class="dock-home" href="../index.html" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <a class="dock-link" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener">Резюме</a>
+  <a class="dock-home" href="../index.html" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 4l8.5 6.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="dock-link" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener">Резюме</a>
   <a class="dock-cta" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener">Написать</a>
 </nav>
 <a class="back" href="../index.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Назад</span></a>
 <main class="project cs">
 <header class="cs-hero">
-  <h1>Legal Claims — система управления претензионной работой</h1>
-  <p class="cs-lead">Автоматизация досудебной претензионной работы юридического отдела розничной компании. Единое рабочее пространство для обработки заявок, формирования юридических документов и контроля исполнения</p>
-  <dl class="cs-meta"><div><dt>Компания</dt><dd>ООО «Килобайт»</dd></div><div><dt>Ниша</dt><dd>LegalTech, внутренний сервис</dd></div><div><dt>Роль</dt><dd>UX/UI Designer</dd></div></dl>
-  <ul class="cs-metrics ya-metrics">
-    <li><b>2 клика</b><span>получение документов по претензии<br>вместо 4 запросов в отделы</span></li>
-    <li><b>3 минуты</b><span>сбор и комплектация документов<br>вместо 10 минут</span></li>
-    <li><b>5 минут</b><span>подготовка типовой претензии<br>вместо 10–15 минут</span></li>
-  </ul>
-  <div class="cs-fig"><div class="claims-placeholder" style="aspect-ratio:2080 / 1170" aria-hidden="true"></div></div>
+<h1>Красное&amp;Белое — портал претензионной работы</h1>
+<p class="cs-lead">Для подготовки претензии юрист запрашивал документы по почте и вручную отслеживал ответы. Я спроектировала портал, где у каждого запроса есть срок, а ответы отделов собраны в карточке претензии</p>
+<dl class="cs-meta"><div><dt>Компания</dt><dd>ООО «Килобайт»</dd></div><div><dt>Ниша</dt><dd>LegalTech, внутренний сервис</dd></div><div><dt>Роль</dt><dd>Юрисконсульт, помощник дизайнера</dd></div></dl>
+<ul class="cs-metrics legal-metrics"><li><b>2 клика</b><span>до собранных документов в прототипе</span></li>
+<li><b>4 запроса</b><span>юрист раньше отправлял в разные отделы</span></li>
+</ul>
+<span class="mn-frame" data-kind="claim" data-mockup="overview" id="maket-04-01">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3.2" d="M-19 -24h25l13 13v34h-38z M6 -24v14h13 M-10 -2h10 M-10 6h6 M1 12l5 4 10-11"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Карточка претензии с ответами отделов</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/01.png" alt="Карточка претензии с ответами отделов">
+</span>
 </header>
-
-<nav class="cs-nav" aria-label="Разделы кейса"><a href="#s1">01.&nbsp;Исследование</a><a href="#s2">02.&nbsp;Проблемы</a><a href="#s3">03.&nbsp;JTBD</a><a href="#s4">04.&nbsp;Продуктовая стратегия</a><a href="#s5">05.&nbsp;User Flow</a><a href="#s6">06.&nbsp;UX/UI решения</a><a href="#s7">07.&nbsp;Системный подход</a><a href="#s8">08.&nbsp;Команда</a><a href="#s9">09.&nbsp;Результаты</a></nav>
-
+<nav class="cs-nav" aria-label="Разделы кейса"><a href="#s1">Проблема</a><a href="#s2b">Исследование</a><a href="#s3">Решение</a><a href="#s5">Запрос</a><a href="#s7">Контроль</a><a href="#s6">Шаблоны</a><a href="#s9">Результат</a><a href="#next">Дальше</a></nav>
 <section class="cs-sec" id="s1">
-  <div class="cs-side"><h2 class="legal-section-title">01.&nbsp;Исследование</h2></div>
-  <div class="cs-body">
-    <p>Претензионная работа была распределена между&nbsp;коммерческим и&nbsp;юридическим подразделениями, что не&nbsp;обеспечивало необходимой эффективности досудебного урегулирования. Передача всего функционала и&nbsp;процесса юристам увеличила операционную нагрузку, а&nbsp;существующая инфраструктура не&nbsp;была адаптирована к&nbsp;новому объёму задач</p>
-    <h3>Масштаб</h3>
-    <div class="discovery-metrics"><article><strong>8</strong><p>Юристов претензионного отдела</p></article><article><strong>10–15</strong><p>Типовых претензий на юриста в загруженный день</p></article><article><strong>70–80 ₽</strong><p>Стоимость одного почтового отправления</p></article><article><strong>70–80%</strong><p>Споров урегулировались добровольно</p></article></div>
-    <h3>Моя роль</h3>
-    <p>Я инициировала проект на основе собственного опыта работы в юридическом отделе и самостоятельно определила продуктовую стратегию, функциональные границы и приоритеты MVP</p>
-    <p>Моя зона ответственности охватывает полный дизайн-цикл: от исследования бизнес-процесса и формирования гипотез до проектирования пользовательских сценариев, интерфейсов и проверки решений</p>
-    <h3>Методы исследования</h3>
-    <div class="discovery-table"><table><thead><tr><th scope="col">Метод</th><th scope="col">Цель</th></tr></thead><tbody><tr><th scope="row">Domain Expertise</th><td>Изучение юридических требований и предметной области</td></tr><tr><th scope="row">Contextual Observation</th><td>Наблюдение за рабочими процессами коллег</td></tr><tr><th scope="row">User Interviews</th><td>Интервью с 2 юристами для проверки выявленных проблем</td></tr><tr><th scope="row">Stakeholder Interview</th><td>Изучение процесса распределения задач с заместителем руководителя</td></tr><tr><th scope="row">Process Mapping</th><td>Анализ существующего процесса AS-IS</td></tr><tr><th scope="row">Quantitative Estimation</th><td>Оценка временных и операционных затрат</td></tr><tr><th scope="row">Usability Testing</th><td>Предварительная проверка ключевого сценария</td></tr></tbody></table></div>
-    <h3>Ключевые инсайты</h3>
-    <div class="discovery-insights"><article><h4><span>01.</span> Основная нагрузка приходится на повторяющиеся операции</h4><p>Значительную часть работы составляют типовые претензии, не требующие сложного правового анализа</p></article><article><h4><span>02.</span> Проблема заключается не в поиске шаблона, а в его адаптации</h4><p>Юристы вручную заменяют реквизиты, даты, договорные условия и суммы требований</p></article><article><h4><span>03.</span> Фрагментация информации увеличивает время обработки</h4><p>Документы, переписка, договоры и шаблоны находятся в разных системах и папках</p></article><article><h4><span>04.</span> Ручной перенос данных создаёт юридические риски</h4><p>Повторное заполнение однотипных документов повышает вероятность опечаток и ошибок</p></article><article><h4><span>05.</span> Пользователи уже самостоятельно оптимизируют процессы</h4><p>Юристы используют электронную почту для сокращения расходов компании, но существующий процесс отправки требует дополнительных ручных действий</p></article></div>
-    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Автоматизировать операции через инструмент, который сокращает рутинную работу, сохраняя самостоятельность в&nbsp;принятии юридически значимых решений</p></aside>
-  </div>
+<div class="mn-copy">
+<div class="cs-side"><span id="s2" class="old-position" aria-hidden="true"></span><p class="cs-label">01 · Проблема</p><h2>Как собирали документы для претензии</h2></div>
+<div class="cs-body">
+<p>Когда я работала юрисконсультом в розничной сети, для подготовки одной претензии мне нужны были первичные документы из бухгалтерии, закупок и эксплуатации. У каждого отдела была своя переписка с юристом</p>
+<p>Пока один отдел готовил ответ, другой уже присылал файлы. Чтобы понять, можно ли приступать к претензии, приходилось заново просматривать несколько цепочек писем и сверять даты</p>
+</div>
+</div>
+<figure class="mn-viz" id="claim-map" data-ink="rose"><div class="mn-merge"><div class="mn-source"><span><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2h1m8 0v6h5M9 12h6M9 16h4"/></svg>Бухгалтерия</span><span><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7m4 2V6a4 4 0 0 1 8 0v3"/></svg>Закупки</span><span><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h8l2 3h10v12H2zM2 11h20"/></svg>Эксплуатация</span></div><div class="mn-connect"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16.666666666666668 C54 16.666666666666668 46 50 82 50 H98"/><path d="M0 50.0 C54 50.0 46 50 82 50 H98"/><path d="M0 83.33333333333333 C54 83.33333333333333 46 50 82 50 H98"/></svg></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h8l2 3h10v12H2zM2 11h20"/></svg><b>Карточка претензии</b><span class="mn-sub">Ответы отделов и документы</span></div><div class="mn-connect"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50.0 C54 50.0 46 50 82 50 H98"/></svg></div><div class="mn-tile"><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></svg><b>Юрист</b><span class="mn-sub">Проверяет комплект и готовит претензию</span></div></div></figure>
+<span class="mn-frame" data-kind="claim" data-mockup="claim-block-01" id="maket-04-02">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-22 -17h44v29h-27l-10 9v-9h-7z M-11 -6h22 M-11 2h15"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Переписка с отделами по одной претензии</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/02.png" alt="Переписка с отделами по одной претензии">
+</span>
 </section>
-
-<section class="cs-sec" id="s2">
-  <div class="cs-side"><h2 class="legal-section-title">02.&nbsp;Проблемы</h2></div>
-  <div class="cs-body">
-    <h3 class="problem-intro">Рост операционной нагрузки без соответствующей оптимизации процессов</h3>
-    <p>До появления концепции продукта претензионная работа осуществлялась с использованием нескольких независимых инструментов</p>
-    </div>
-  <div class="research-before-after"><div class="research-note-placeholder"><span>До (Excel / папки / скриншоты папок)</span></div><div class="research-note-placeholder"><span>После (что стало после)</span></div></div>
-  <div class="cs-body problem-continuation">
-    <h3>Основные проблемные точки</h3>
-    <div class="problem-table"><table><thead><tr><th scope="col">Проблема</th><th scope="col">Влияние на&nbsp;бизнес</th></tr></thead><tbody><tr><th scope="row">Неполные заявки от менеджеров</th><td>Дополнительные коммуникационные издержки</td></tr><tr><th scope="row">Разрозненное хранение документов</th><td>Увеличение времени обработки</td></tr><tr><th scope="row">Ручное заполнение шаблонов</th><td>Риск ошибок в юридических документах</td></tr><tr><th scope="row">Отсутствие единой библиотеки</th><td>Недостаточная стандартизация</td></tr><tr><th scope="row">Ручной контроль сроков</th><td>Дополнительная операционная нагрузка</td></tr><tr><th scope="row">Бумажная корреспонденция</th><td>Финансовые и временные затраты</td></tr><tr><th scope="row">Отсутствие прозрачных статусов</th><td>Повторные запросы между подразделениями</td></tr></tbody></table></div>
-    <h3>Исходные показатели</h3>
-    <div class="problem-metrics"><article><h4>Сбор документов</h4><strong>≈ 10 мин</strong></article><article><h4>Поиск шаблона</h4><strong>≈ 2 мин</strong></article><article><h4>Подготовка типовой претензии</h4><strong>10–15 мин</strong></article><article><h4>Электронная отправка</h4><strong>3–5 мин</strong></article><article><h4>Нестандартная претензия</h4><strong>30–60+ мин</strong></article></div>
-    
-    <h3>Проблемы</h3>
-    <p>Юрист собирал первичные документы от&nbsp;бухгалтерии, закупок и&nbsp;эксплуатации по&nbsp;почте и&nbsp;вручную следил за&nbsp;сроками по&nbsp;каждому делу</p>
-    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Продуктовая задача — обеспечить масштабирование претензионной работы без увеличения штата за счёт автоматизации повторяющихся операций</p></aside>
-  </div>
+<section class="cs-sec" id="s2b">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">02 · Исследование</p><h2>Как я определила границы модуля</h2></div>
+<div class="cs-body"><p>Я разобрала путь документа от запроса в отдел до подготовки претензии. Свой опыт сопоставила с результатами общего исследования системы для юротдела, в котором участвовали 5 юристов из двух компаний</p>
+<p>В первую версию системы вошли два модуля — судебные дела и претензии. В претензионном модуле я связала три этапа работы через карточку претензии</p><ul class="cs-cards cs-3"><li><b>Запросить</b><span>Указать отдел, нужные документы и срок ответа</span></li><li><b>Сверить</b><span>Проверить, какие файлы пришли и от кого ещё нужен ответ</span></li><li><b>Подготовить</b><span>Открыть собранные материалы и выбрать шаблон документа</span></li></ul></div>
+</div>
+<span class="mn-frame" data-kind="claim" data-mockup="claim-block-02" id="maket-04-03">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-6 -20h12v10h-12z M0 -10v11 M-21 10v-9h42v9 M0 1v9 M-26 10h10v10h-10z M-5 10h10v10h-10z M16 10h10v10h-10z"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Путь документа от запроса до претензии</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/03.png" alt="Путь документа от запроса до претензии">
+</span>
 </section>
-
 <section class="cs-sec" id="s3">
-  <div class="cs-side"><h2 class="legal-section-title">03.&nbsp;JTBD</h2></div>
-  <div class="cs-body">
-    <p>В продукте выделены три основные пользовательские роли с различными задачами и уровнями доступа</p>
-    <div class="jtbd-roles"><article><h3>Юрист</h3><p>Когда мне поступает заявка на подготовку претензии, я хочу получить все необходимые материалы и быстро сформировать юридически корректный документ, чтобы не тратить время на сбор информации и повторяющиеся операции</p></article><article><h3>Менеджер</h3><p>Когда возникает нарушение со стороны контрагента, я хочу передать информацию юристам и отслеживать результат рассмотрения, чтобы контролировать ситуацию без дополнительных звонков и запросов</p></article><article><h3>Руководитель</h3><p>Когда поступают новые заявки, я хочу видеть текущую нагрузку сотрудников и распределять задачи, чтобы обеспечить своевременную обработку претензий</p></article></div>
-    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Основная работа в отделе — это подготовка, направление и контроль исполнения юридически обоснованной претензии с минимальными операционными затратами</p></aside>
-  </div>
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">03 · Выбор решения</p><h2>Почему у запроса свой срок</h2></div>
+<div class="cs-body"><p>К одной претензии относятся несколько запросов. Например, бухгалтерия уже прислала файлы, а закупки ещё собирают документы. Общий статус претензии не объясняет, кому пора напомнить о сроке</p>
+<p>Я разделила информацию между делом и запросом. В деле собран весь комплект документов. У каждого запроса есть свой отдел, перечень нужных файлов и срок ответа. Юрист видит, чего не хватает для подготовки претензии</p></div>
+</div>
+<span class="mn-frame" data-kind="claim" data-mockup="claim-block-03" id="maket-04-04">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-22 -15h44v35h-44z M-22 -5h44 M-12 -21v12 M12 -21v12 M-11 7h4 M3 7h7"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Отдельные сроки ответов для каждого отдела</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/04.png" alt="Отдельные сроки ответов для каждого отдела">
+</span>
 </section>
-
-<section class="cs-sec" id="s4">
-  <div class="cs-side"><h2 class="legal-section-title">04.&nbsp;Продуктовая стратегия</h2></div>
-  <div class="cs-body">
-    <p>Продуктовая стратегия строится вокруг сокращения операционной нагрузки без изменения профессиональной логики юридической работы</p>
-    <h3>Стратегические направления</h3>
-    <div class="strategy-grid"><article><h4>Централизация</h4><p>Объединение документов, задач, истории и коммуникации в едином рабочем пространстве.</p></article><article><h4>Стандартизация</h4><p>Единая структура заявок и библиотека переиспользуемых юридических шаблонов.</p></article><article><h4>Автоматизация</h4><p>Подстановка реквизитов, расчёт штрафов, формирование и отправка документов.</p></article><article><h4>Контроль</h4><p>Управление сроками, статусами, полномочиями и историей изменений.</p></article></div>
-    <h3>Продуктовая гипотеза</h3>
-    <p>Если стандартизировать входящие заявки, централизовать документы и автоматизировать подготовку типовых претензий, юридический отдел сможет обрабатывать больший объём задач без увеличения численности сотрудников</p>
-    <h3>MVP</h3>
-    <div class="strategy-table"><table><thead><tr><th scope="col">MVP</th><th scope="col">Последующие итерации</th></tr></thead><tbody><tr><td>Создание и распределение заявок</td><td>AI-анализ документов</td></tr><tr><td>Единая карточка претензии</td><td>Расширенная аналитика руководителя</td></tr><tr><td>Автозаполнение документов</td><td>Автоматическое распознавание договоров</td></tr><tr><td>Расчёт штрафных санкций</td><td>Уведомления о новых шаблонах</td></tr><tr><td>Библиотека шаблонов</td><td>Интеграция с документооборотом</td></tr><tr><td>Электронная отправка</td><td>Делегирование бумажных отправлений</td></tr><tr><td>Контроль сроков</td><td>Автоматическое отслеживание бумажной корреспонденции</td></tr><tr><td>Ролевой доступ</td><td></td></tr><tr><td>Базовые показатели нагрузки</td><td></td></tr><tr><td>История изменений</td><td></td></tr></tbody></table></div>
-    <p>Приоритет получили функции, непосредственно влияющие на продолжительность обработки претензии, качество документов и операционные расходы</p>
-  </div>
-</section>
-
 <section class="cs-sec" id="s5">
-  <div class="cs-side"><h2 class="legal-section-title">05.&nbsp;User Flow</h2></div>
-  <div class="cs-body">
-    <h3 class="flow-intro">Проектировала полный жизненный цикл претензии</h3>
-    <h3>Основной бизнес-процесс (AS-IS)</h3>
-    <figure class="flow-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка схемы основного бизнес-процесса AS-IS"></div></figure>
-    <div class="flow-comparison">
-      <article><h4><strong>5–6</strong> операций (AS-IS)</h4><ol><li>Запрос документов</li><li>Изучение материалов</li><li>Поиск шаблона</li><li>Ручное редактирование</li><li>Подготовка письма и&nbsp;вложений</li><li>Отправка и&nbsp;сохранение отчёта</li></ol></article>
-      <article><h4><strong>3–4</strong> операции (TO-BE)</h4><ol><li>Принятие заявки с&nbsp;документами</li><li>Изучение материалов</li><li>Формирование и&nbsp;проверка претензии</li><li>Отправка из&nbsp;системы</li></ol></article>
-    </div>
-    <aside class="cs-call discovery-conclusion"><i>Вывод</i><p>Сокращение сценария достигается за&nbsp;счёт исключения повторных запросов, ручного переноса данных и&nbsp;переключения между независимыми инструментами. При&nbsp;этом правовой анализ и&nbsp;проверка документа остаются обязательными этапами</p></aside>
-  </div>
+<div class="mn-copy">
+<div class="cs-side"><span id="s4" class="old-position" aria-hidden="true"></span><p class="cs-label">04 · Запрос</p><h2>Как связать запрос с претензией</h2></div>
+<div class="cs-body">
+<p>По почте юристу приходилось по теме письма и вложениям определять, к какому делу относится ответ. В прототипе он начинает с самой претензии и уже из неё отправляет запрос в нужный отдел</p>
+<p>В форме я выделила получателя, перечень документов и срок ответа. Когда отдел присылает материалы, они оказываются в той же карточке, из которой ушёл запрос</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="claim" data-mockup="request" id="maket-04-05">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3.2" d="M-27 -17h54v34h-54z M-27 -17L0 4l27-21 M-27 17l17-19 M27 17L10-2"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Запрос документов в отдел и срок ответа</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/05.png" alt="Запрос документов в отдел и срок ответа">
+</span>
 </section>
-
-<section class="cs-sec" id="s6">
-<div class="cs-side"><h2 class="legal-section-title">06.&nbsp;UX/UI решения</h2></div>
-<div class="cs-body"><div class="solutions-list">
-<article class="solution-item"><h3>Решение 01. Структурированная заявка</h3><p><strong>Проблема: менеджеры передают неполные данные, из-за&nbsp;чего юристы вынуждены самостоятельно запрашивать документы и&nbsp;уточнять обстоятельства</strong></p><p><strong>Решение: форма регистрации инцидента с&nbsp;обязательными полями, подтверждающими материалами и&nbsp;коммерческим контекстом. Валидация обязательных полей предотвращает передачу неполной заявки в&nbsp;юридический отдел</strong></p><p><strong>Продуктовый эффект: сокращение дополнительных запросов и&nbsp;времени сбора документов</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 1"></div></figure></article>
-<article class="solution-item"><h3>Решение 02. Единое рабочее пространство юриста</h3><p><strong>Проблема: информация о&nbsp;претензии распределена между&nbsp;электронной почтой, 1С, сетевыми папками и&nbsp;персональными документами</strong></p><p><strong>Решение: единая карточка претензии, объединяющая все необходимые материалы и&nbsp;контекст</strong></p><p><strong>Продуктовый эффект: доступ к&nbsp;материалам в&nbsp;два клика вместо&nbsp;трёх-четырёх запросов в&nbsp;смежные подразделения</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 2"></div></figure></article>
-<article class="solution-item"><h3>Решение 03. Автоматизированное формирование претензии</h3><p><strong>Проблема: ручная адаптация Word-шаблонов занимает 10–15&nbsp;минут и&nbsp;повышает вероятность ошибок</strong></p><p><strong>Решение: структурированная форма с&nbsp;автоматическим заполнением данных, расчётом штрафных санкций и&nbsp;предварительным просмотром документа. Юрист сохраняет контроль над содержанием документа и&nbsp;может редактировать его перед&nbsp;отправкой</strong></p><p><strong>Продуктовый эффект: целевое сокращение времени подготовки типовой претензии с&nbsp;10–15 до&nbsp;5&nbsp;минут</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 3"></div></figure></article>
-<article class="solution-item"><h3>Решение 04. Библиотека юридических шаблонов</h3><p><strong>Проблема: персональные шаблоны юристов не&nbsp;имеют единой структуры и&nbsp;механизма контроля актуальности.</strong></p><p><strong>Решение: централизованная библиотека юридических документов и&nbsp;вспомогательных материалов</strong></p><p><strong>Продуктовый эффект: стандартизация документов и&nbsp;переиспользование накопленной юридической экспертизы</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 4"></div></figure></article>
-<article class="solution-item"><h3>Решение 05. Интегрированная отправка документов</h3><p><strong>Проблема: электронная отправка требует ручного поиска адреса, подготовки письма, прикрепления документов и&nbsp;сохранения отчёта</strong></p><p><strong>Решение: отправка претензии непосредственно из&nbsp;системы. Отчёт об&nbsp;отправке сохраняется в&nbsp;карточке претензии. При возникновении ошибки доставки система уведомляет юриста и&nbsp;предоставляет альтернативные варианты отправки</strong></p><p><strong>Продуктовый эффект: сокращение ручных действий и&nbsp;расходов на&nbsp;бумажную корреспонденцию при&nbsp;допустимости электронного направления документов</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 5"></div></figure></article>
-<article class="solution-item"><h3>Решение 06. Управление сроками и&nbsp;задачами</h3><p><strong>Проблема: контроль движения претензий осуществляется вручную с&nbsp;использованием персонального календаря</strong></p><p><strong>Решение: интегрированный календарь задач, связанный с&nbsp;карточками претензий. Юрист видит задачи на&nbsp;конкретный день, ближайшие сроки и&nbsp;просроченные действия. Предусмотрена возможность назначать даты контроля и&nbsp;переносить рабочие задачи</strong></p><p><strong>Продуктовый эффект: снижение когнитивной нагрузки и&nbsp;повышение прозрачности текущей работы</strong></p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 6"></div></figure></article>
-<article class="solution-item"><h3>Решение 07. Предотвращение ошибок</h3><div class="solution-table"><table><thead><tr><th scope="col">Потенциальная ошибка</th><th scope="col">Интерфейсное решение</th></tr></thead><tbody><tr><td>Неполная заявка</td><td>Валидация обязательных полей и&nbsp;вложений</td></tr><tr><td>Ошибка в&nbsp;реквизитах</td><td>Автоматическое заполнение</td></tr><tr><td>Некорректный расчёт штрафа</td><td>Расчёт по&nbsp;выбранному условию договора</td></tr><tr><td>Неверный получатель</td><td>Подтверждение адресата</td></tr><tr><td>Просроченная доверенность</td><td>Проверка актуальности полномочий</td></tr><tr><td>Потеря незавершённого документа</td><td>Сохранение черновика</td></tr><tr><td>Использование устаревшего шаблона</td><td>История версий</td></tr><tr><td>Ошибка доставки</td><td>Уведомление и&nbsp;повторная отправка</td></tr></tbody></table></div><p>Вместо исправления ошибок после&nbsp;совершения действия интерфейс предусматривает механизмы их&nbsp;предотвращения</p><figure class="solution-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка макета решения 7"></div></figure></article>
-</div></div></section>
-
 <section class="cs-sec" id="s7">
-<div class="cs-side"><h2 class="legal-section-title">07.&nbsp;Системный подход</h2></div>
-<div class="cs-body"><p>В&nbsp;основу проектирования заложена компонентная архитектура, позволяющая поддерживать консистентность интерфейса при&nbsp;расширении функциональности продукта</p>
-<h3>Принципы системного проектирования</h3><ul class="system-principles"><li>переиспользуемые компоненты, формы и&nbsp;карточки</li><li>единая семантика статусов</li><li>последовательная визуальная иерархия</li><li>умеренная плотность информации</li><li>контекстные быстрые действия</li><li>разграничение прав доступа</li><li>проработка альтернативных состояний интерфейса</li></ul></div><figure class="system-full-width"><div class="claims-placeholder" role="img" aria-label="Заглушка компонентной архитектуры"></div></figure></section>
+<div class="mn-copy">
+<div class="cs-side"><span id="ya-overview" class="old-position" aria-hidden="true"></span><span id="ya-overview-title" class="old-position" aria-hidden="true"></span><p class="cs-label">05 · Контроль</p><h2>Как найти запрос, который требует внимания</h2></div>
+<div class="cs-body">
 
-<section class="cs-sec" id="s8">
-<div class="cs-side"><h2 class="legal-section-title">08.&nbsp;Команда</h2></div>
-<div class="cs-body"><p>В&nbsp;процессе исследования я&nbsp;взаимодействовала с&nbsp;юристами претензионного отдела и&nbsp;заместителем руководителя, отвечающим за&nbsp;организацию и&nbsp;распределение задач. Продуктовые решения принимались самостоятельно с&nbsp;учётом пользовательских потребностей, юридических требований и&nbsp;существующей инфраструктуры компании</p>
-<h3>Юридические и&nbsp;технические ограничения</h3>
-<div class="team-table"><table><thead><tr><th scope="col">Ограничение</th><th scope="col">Влияние на&nbsp;продукт</th></tr></thead><tbody><tr><td>Условия договора об&nbsp;электронной переписке</td><td>Доступность электронного способа отправки</td></tr><tr><td>Срок действия доверенности</td><td>Проверка полномочий сотрудника</td></tr><tr><td>Конфиденциальность</td><td>Разграничение доступа</td></tr><tr><td>Юридическая значимость документов</td><td>Сохранение истории изменений</td></tr><tr><td>Индивидуальные условия договора</td><td>Гибкость параметров формирования претензии</td></tr><tr><td>Ошибки интеграций</td><td>Альтернативные сценарии и&nbsp;обработка ошибок</td></tr></tbody></table></div>
-<figure class="team-figure"><div class="claims-placeholder" role="img" aria-label="Заглушка материалов Design Handoff"></div></figure></div></section>
-
-<section class="cs-sec" id="s9"><div class="cs-side"><h2 class="legal-section-title">09.&nbsp;Результаты</h2></div><div class="cs-body">
-<p>Проведено UX-тестирование с&nbsp;1 юристом. Проверялись принятие входящей заявки, ознакомление с&nbsp;материалами и&nbsp;формирование типовой претензии</p>
-<div class="result-grid "><article class="result-card"><p>Выполнение сценария</p><strong>1 из&nbsp;1</strong><p>Пользователь самостоятельно сформировал документ</p></article><article class="result-card"><p>Время выполнения задачи</p><strong>≈ 10 мин</strong><p>От&nbsp;принятия заявки до&nbsp;формирования претензии</p></article></div>
-<h3>Пользовательская обратная связь</h3><p>Пользователь положительно оценил получение структурированной заявки с&nbsp;готовым комплектом документов, понятность сценария формирования претензии и&nbsp;возможность отправки без&nbsp;дополнительных ручных операций</p>
-<div class="result-comparisons"><div class="result-legend"><span>AS-IS</span><span>TO-BE</span></div><article><h4>Сбор и&nbsp;комплектация документов</h4><div class="result-pair"><span>10 мин</span><span aria-hidden="true">→</span><strong>3 мин</strong></div></article><article><h4>Поиск шаблона</h4><div class="result-pair"><span>2 мин</span><span aria-hidden="true">→</span><strong>0,5–1 мин</strong></div></article><article><h4>Подготовка типовой претензии</h4><div class="result-pair"><span>10–15 мин</span><span aria-hidden="true">→</span><strong>5 мин</strong></div></article></div>
-
-<div class="result-table"><table><thead><tr><th scope="col">Операция</th><th scope="col">AS-IS</th><th scope="col">TO-BE</th><th scope="col">Потенциальный эффект</th></tr></thead><tbody><tr><td>Сбор и&nbsp;комплектация документов</td><td>10 мин</td><td>3 мин</td><td>−70%</td></tr><tr><td>Поиск шаблона</td><td>2 мин</td><td>30–60 сек</td><td>−50–75%</td></tr><tr><td>Подготовка претензии</td><td>10–15 мин</td><td>5 мин</td><td>−50–67%</td></tr><tr><td>Получение материалов</td><td>3–4 запроса</td><td>2 клика</td><td>Исключение повторных коммуникаций</td></tr><tr><td>Электронная отправка</td><td>3–5 мин</td><td>Несколько кликов</td><td>Сокращение ручных операций</td></tr><tr><td>Основной сценарий</td><td>5–6 операций</td><td>3–4 операции</td><td>Упрощение рабочего процесса</td></tr></tbody></table></div>
-<p><strong>Важно:</strong> сбор документов в&nbsp;новом процессе частично переносится на&nbsp;менеджера. Поэтому три минуты нельзя напрямую считать замером экономии времени исключительно юриста или всей компании</p>
-<h3>Модель экономии</h3><p>Эффект при&nbsp;заданных параметрах нагрузки</p>
-<div class="result-grid result-inputs"><article class="result-card"><p>Количество юристов</p><strong>8</strong></article><article class="result-card"><p>Среднее число типовых претензий в&nbsp;день</p><strong>10</strong></article><article class="result-card"><p>Экономия на&nbsp;одной претензии</p><strong>5 мин</strong></article><article class="result-card"><p>Рабочих дней в&nbsp;месяц</p><strong>21</strong></article></div>
-<div class="result-grid result-totals"><article class="result-card"><p>Высвобождаемое рабочее время отдела в&nbsp;месяц</p><strong>140 часов</strong><p>Эквивалент 18 восьмичасовых рабочих дней</p></article><article class="result-card"><p>Заменяемых бумажных писем в&nbsp;месяц</p><strong>200</strong></article><article class="result-card"><p>Потенциальная экономия на&nbsp;корреспонденции</p><strong>15&nbsp;000&nbsp;₽</strong><p>При средней стоимости отправления 75&nbsp;₽. Количество заменяемых писем — условный параметр</p></article></div>
-</div></section>
-
+<p>Для ежедневной проверки я предусмотрела 2 уровня. Сначала юрист просматривает статусы дел в списке. Затем открывает конкретную претензию и проверяет, по какой задаче подходит срок</p>
+<p>Если часть файлов уже пришла, можно сверить их с запросом и обратиться только в тот отдел, от которого ещё нужен ответ</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="claim" data-mockup="status" id="maket-04-06">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3.2" d="M-25 -17h50v39h-50z M-25 -5h50 M-14 -23v12 M14 -23v12 M-14 6h5 M-14 14h5 M2 9l5 5 10-11"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Статусы запросов и задач</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/06.png" alt="Статусы запросов и задач">
+</span>
+</section>
+<section class="cs-sec" id="s6">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">06 · Шаблоны</p><h2>Как перейти от сбора к подготовке документа</h2></div>
+<div class="cs-body">
+<p>После сбора материалов юрист сверяет комплект и готовит претензию. Для этого этапа я добавила шаблоны документов. Юрист выбирает подходящий шаблон, а исходные файлы для сверки остаются в карточке дела</p>
+</div>
+</div>
+<span class="mn-frame" data-kind="claim" data-mockup="templates" id="maket-04-07">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3.2" d="M-19 -24h25l13 13v34h-38z M6 -24v14h13 M-10 -2h10 M-10 6h6 M1 12l5 4 10-11"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Выбор шаблона для подготовки претензии</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/07.png" alt="Выбор шаблона для подготовки претензии">
+</span>
+</section>
+<section class="cs-sec" id="s9">
+<div class="mn-copy">
+<div class="cs-side"><span id="s8" class="old-position" aria-hidden="true"></span><p class="cs-label">07 · Результат</p><h2>До собранных документов за два клика</h2></div>
+<div class="cs-body">
+<p>Раньше, чтобы собрать материалы по претензии, юрист отправлял 4 запроса в разные отделы. В прототипе он открывает претензию и переходит к документам — это 2 клика до уже полученных файлов</p><p>Если документа ещё нет, юрист по‑прежнему запрашивает его у отдела. В карточке видно, кому уже отправили запрос и когда ждать ответ</p>
+</div>
+</div>
+<figure class="mn-viz" id="claim-requests" data-ink="violet"><div class="mn-duo"><div class="mn-tile"><b><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M12 6v6l4 2"/></svg>Было</b><div class="mn-walk"><span>Написать в отделы</span><span>Найти ответы в почте</span><span>Сверить сроки вручную</span><span>Собрать файлы в папку</span></div></div><div class="mn-tile mn-hot"><b><svg class="mn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M8 12l3 3 6-6"/></svg>В прототипе</b><div class="mn-walk"><span>Открыть претензию</span><span>Запросить документы со сроком</span><span>Проверить ответы в карточке</span></div></div></div></figure>
+<figure class="mn-viz" id="claim-access" data-ink="rose"><div class="mn-counts"><div><strong>4</strong><span>запроса в отделы</span><p>Чтобы собрать документы по почте</p></div><div><strong>2</strong><span>клика в прототипе</span><p>Чтобы открыть уже собранные файлы</p></div></div></figure>
+<span class="mn-frame" data-kind="claim" data-mockup="claim-block-07" id="maket-04-08">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M-24 -14h18l5 6h25v27h-48z M-24 -4h48 M-13 6h18"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Документы в карточке претензии</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/08.png" alt="Документы в карточке претензии">
+</span>
+</section>
+<section class="cs-sec" id="next">
+<div class="mn-copy">
+<div class="cs-side"><p class="cs-label">08 · Что дальше</p><h2>Как проверить контроль сроков</h2></div>
+<div class="cs-body"><p>В прототипе видно, за сколько кликов открываются документы. Чтобы понять, помогает ли портал вовремя заметить задержку, нужна отдельная проверка</p>
+<p>Я бы показала юристу несколько претензий с разными сроками и неполными ответами. Попросила бы выбрать, кому написать сегодня и каких документов не хватает. Отдельно отметила бы пропущенные запросы и случаи, когда юрист повторно запросил уже полученный файл</p></div>
+</div>
+<span class="mn-frame" data-kind="claim" data-mockup="claim-block-08" id="maket-04-09">
+  <svg class="mn-sketch" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="50" y="17" width="143" height="102" rx="14" transform="rotate(-10 121 68)" opacity=".14"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" fill="#17151f"/>
+      <rect x="43" y="24" width="154" height="106" rx="13" opacity=".09"/>
+      <path d="M43 37Q43 24 56 24H184Q197 24 197 37V44H43Z" opacity=".19"/>
+      <circle cx="56" cy="34" r="2.3"/><circle cx="64" cy="34" r="2.3" opacity=".68"/><circle cx="72" cy="34" r="2.3" opacity=".37"/>
+      <rect x="88" y="31.5" width="72" height="5" rx="2.5" opacity=".23"/>
+      <circle cx="216" cy="89" r="3" opacity=".6"/><circle cx="32" cy="51" r="2" opacity=".7"/>
+    </g>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path transform="translate(120 86)" stroke-width="3" d="M0 -21l24 41h-48z M0 -5v10 M0 12v1"/>
+      <path stroke-width="2" d="M208 20v16m-8-8h16 M22 99v10m-5-5h10"/>
+    </g>
+  </svg>
+  <span class="mn-scope">Место для макета</span>
+  <span class="mn-screen">Запросы с истекающим сроком ответа</span>
+  <img class="artwork" loading="lazy" decoding="async" src="../makety/04-pretenzii/09.png" alt="Запросы с истекающим сроком ответа">
+</span>
+</section>
 <footer class="badge badge-contact" id="contact">
   <div class="badge-in">
     <div class="id">
-      <img class="avatar" src="../assets/img/marina-portrait.png?v=2" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
+      <img class="avatar" src="../assets/img/marina-violet.png" width="81" height="81" alt="Марина Ноготкова" loading="lazy">
       <div class="id-text">
         <p class="who">Марина Ноготкова</p>
-        <p class="role">UX/UI-дизайнер<span class="nw"></span></p>
+        <p class="role">UX/UI‑дизайнер<span class="nw"></span></p>
       </div>
     </div>
     <div class="actions">
       <a class="btn" href="https://t.me/Marina_Marina_N" target="_blank" rel="noopener"><span>Написать в Telegram</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-      <a class="btn btn-ghost" href="https://cloud.mail.ru/public/rZpY/qtKursfq2" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-      <a class="btn-round" href="mailto:marina_designer@inbox.ru" aria-label="Написать на почту"><b>@</b></a>
-          <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="btn btn-ghost" href="https://buildin.ai/share/c2cc5008-f527-4365-b729-bab33c5da4d3?code=T4UKJH" target="_blank" rel="noopener"><span>Резюме</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+      <a class="btn-round" href="mailto:marina_designer@inbox.ru" aria-label="Написать на почту"><b>@</b></a>
+      <a class="btn-round" href="https://www.linkedin.com/in/марина-ноготкова-a4076044a/" target="_blank" rel="noopener noreferrer" aria-label="Профиль LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v10M10 20V10m0 4a4.5 4.5 0 0 1 9 0v6"/><circle cx="5" cy="5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div>
-    
   </div>
 </footer>
 </main>
 <script>(function(){var links=[].slice.call(document.querySelectorAll('.cs-nav a')),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.setAttribute('aria-current','true');var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2}}})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.cs-sec').forEach(function(s){io.observe(s)})})();</script>
 <script src="../assets/cursor.js?v=standard-2" defer></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61312680c83951a',t:'MTc5NTgwMjg0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61312680c83951a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script defer src="../assets/marina-diagrams.js?v=contacts-2"></script>
+</body>
 </html>
